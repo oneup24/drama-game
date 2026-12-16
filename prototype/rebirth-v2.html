@@ -84,8 +84,9 @@ footer{max-width:680px;margin:22px auto 0;font-size:11px;color:var(--muted);text
 </head>
 <body>
 <main class="wrap" id="app"></main>
-<footer>v2 完整版 · 16 地方 × 20 人設 × 4 開局 · 33 個事件 × 99 個選項</footer>
+<footer>v2 · 16 地方 × 20 人設 × 4 開局 · 24 個場面任抽 10 · 33 個事件</footer>
 <script src="events-data.js"></script>
+<script src="scenes-data.js"></script>
 <script>
 (function(){
 'use strict';
@@ -163,116 +164,35 @@ const SECRET = ["你唔係親生","你有上一世嘅記憶","你係系統揀中
 const SYSGREET = ["「宿主，開機。」","「又一個。」","「天命已載入。宿主，唔好令我失望。」"];
 
 // ================= 十二集主線（每集四個選擇） =================
-const BEATS = [
- {ep:1, age:0, title:"出生", where:"產房", scene:"ward",
-  text:"{前世塊}護士叫你「{稱}」。你阿爸{爸}企喺床邊，你阿媽{媽}仲未拔喉。旁邊個保溫箱，{妹}喺入面望住你。",
-  sys:"{greet}", narr:"{open}",
-  opts:[
-   {label:"用成年人嘅眼神望返你阿爸", tag:"穿越", res:"你阿爸退後半步，然後笑到喊：「呢個仔，識嘢。」", e:{fame:8, family:4}},
-   {label:"放聲大喊，扮一個正常嬰兒", tag:"扮豬", res:"全醫院鬆一口氣。三個月後，你已經用眼神同你阿爸傾完第一筆生意。", e:{fame:-3, money:400}},
-   {label:"舉高手，指住保溫箱", tag:"狗血", res:"{妹}喺保溫箱度對你笑。護士打咗個冷顫。", e:{fame:6, family:-4}, f:"sister"},
-   {label:"喊住叫佢一聲「爸爸」", tag:"煽情", res:"你阿爸當場崩潰。你阿媽話：「佢連自己個仔都認唔出。」", e:{family:8, fame:-2}}
-  ]},
- {ep:2, age:3, title:"天才測試", where:"祖屋大廳", scene:"hall",
-  text:"家族為你安排咗第一個測試：背《孫子兵法》。你背咗《抖音熱門一百首》前三十秒。\n\n太爺坐喺正中，九十二歲，等你開口。",
-  sys:"任務：令全屋人相信你是天才。獎勵：未知。", narr:"九十二歲嘅太爺坐喺正中，等你開口。全屋人都在等你。",
-  opts:[
-   {label:"當場背真嘅，仲順手改咗兩句", tag:"開掛", res:"太爺聽完，把家傳玉璽交咗畀你。第二日，佢安心走咗。", e:{fame:10, family:2}},
-   {label:"扮蠢，流口水", tag:"扮豬", res:"家族放鬆咗對你嘅期待。你得到人生最珍貴嘅嘢：無人管。", e:{fame:-6, money:200}, f:"free"},
-   {label:"背到一半停低，問：『點解要爭？』", tag:"中二", res:"全場靜咗。你阿爸第一次覺得自己個仔有啲嘢。", e:{family:6, fame:2}},
-   {label:"問可唔可以背英文版", tag:"裝逼", res:"你背到莎士比亞版本。太爺懷疑自己請錯老師。", e:{fame:4, money:200}}
-  ]},
- {ep:3, age:6, title:"一張紙巾", where:"幼稚園", scene:"school",
-  text:"隔籬位女仔遞咗張紙巾畀你。你塊面有鼻涕。\n\n你上一世，冇人遞過紙巾畀你。",
-  sys:"提示：呢個女仔會出現三次。呢次係第一次。", narr:"隔籬位女仔遞咗張紙巾畀你。你上一世冇人遞過。",
-  opts:[
-   {label:"即場簽一張支票畀佢", tag:"霸總", res:"佢望住張支票，再望住你：「你係咪有病？」", e:{money:-300, fame:-2}, f:"tissue"},
-   {label:"送一粒鑽石", tag:"狗血", res:"佢吞咗粒鑽石。救護車嚟嗰陣，你第一次覺得心痛。", e:{fame:4, family:-2}, f:"tissue"},
-   {label:"記住佢個名，唔出聲", tag:"深情", res:"你記住咗。二十年後你會後悔自己當時冇講嘢。", e:{family:2}, f:"tissue", love:1},
-   {label:"接過紙巾，再遞返一張畀佢", tag:"溫柔", res:"你哋互相抹鼻。全班同學覺得你哋有病。", e:{family:4, fame:-1}, f:"tissue", love:1}
-  ]},
- {ep:4, age:12, title:"綁架", where:"貨車尾", scene:"truck",
-  text:"你被綁喺貨車尾，膠紙封口。綁匪除口罩——係你阿爸個司機。\n\n佢手震。你反而冷靜。",
-  sys:"任務：活住返去。失敗懲罰：刪檔。", narr:"綁匪手震。你反而冷靜。呢一刻冇人幫到你。",
-  opts:[
-   {label:"談判：我幫你加人工", tag:"談判", res:"佢真係考慮咗。你哋喺貨車尾傾咗兩個鐘合約條款，最後佢放你走，仲幫你開車門。", e:{fame:6, money:200}, f:"driver"},
-   {label:"扮窮，話自己只係司機個仔", tag:"扮豬", res:"佢信咗，仲請你食飯。你食完之後報警。", e:{fame:4, family:-2}},
-   {label:"反收買：我出雙倍", tag:"霸總", res:"佢收咗錢。三年後佢做咗你私人保鑣，救過你一次。", e:{money:-600, family:4}, f:"guard"},
-   {label:"同綁匪講：你老婆打過電話嚟", tag:"攻心", res:"佢手一鬆。你跳車，仲記得幫佢關門。", e:{fame:4, family:2, sanity:-4}}
-  ]},
- {ep:5, age:16, title:"一杯咖啡", where:"校園走廊", scene:"corridor",
-  text:"一個窮學生撞跌你杯咖啡，濺到你件二十萬嘅西裝。全校靜晒，等緊你嗰一巴掌。\n\n呢一巴掌，會上熱搜。",
-  sys:"提示：全校三千人拎住手機。", narr:"全校靜晒，等緊你嗰一巴掌。",
-  opts:[
-   {label:"潑返佢", tag:"打臉", res:"你潑得比佢更準。全場拍手。你阿爸喺報紙見到，買起咗間學校。", e:{fame:8, family:-4, money:200}},
-   {label:"原諒佢，仲幫佢交學費", tag:"洗白", res:"全校話你扮嘢。三個月後佢考咗全年第一，企喺你隔籬。", e:{fame:-4, family:6}, f:"poor"},
-   {label:"捉住佢隻手，問佢叫咩名", tag:"狗血", res:"佢叫{窮}。你記住咗。你上一世都係咁樣識人。", e:{fame:-2, family:2}, f:"poor", love:2},
-   {label:"用西裝抹乾佢塊面", tag:"反差", res:"你件二十萬嘅西裝變成抹布。全校傳咗三個月。", e:{family:5, fame:3}}
-  ]},
- {ep:6, age:18, title:"一份報告", where:"書房", scene:"study",
-  text:"你阿爸叫你入書房。佢遞咗一份 DNA 報告。\n\n你唔係親生。",
-  sys:"任務：決定你要唔要呢個姓。", narr:"你阿爸遞咗份報告過嚟。你唔係親生。",
-  opts:[
-   {label:"驗多次，驗到係為止", tag:"執著", res:"你驗咗七次。第七次嗰份報告，簽名係你阿爸自己。", e:{fame:6, family:-6, money:-200}},
-   {label:"認，繼續做少爺", tag:"現實", res:"你阿爸拍你膊頭。你哋兩個都知，呢件事以後唔會再提。", e:{family:8, fame:-2}, f:"keepName"},
-   {label:"離家，自己創業", tag:"逆襲", res:"你拎住一張卡走。卡入面有八千億，你阿爸冇停過你。", e:{money:400, family:-8}, f:"selfmade"},
-   {label:"問佢：你其實想我係唔係親生", tag:"直球", res:"你阿爸沉默咗一分鐘，然後講：「我想。」", e:{family:10, money:-400}}
-  ]},
- {ep:7, age:20, title:"主席位", where:"集團總部", scene:"office",
-  text:"你坐上主席位。第一個決定：集團要裁三千人。\n\n會議室得你一個。窗外落雨。",
-  sys:"提示：呢個決定會跟你到最後一集。", narr:"會議室得你一個。窗外落雨。",
-  opts:[
-   {label:"裁，全部裁", tag:"霸總", res:"股價升 18%。三千個家庭嘅燈，當晚同時熄咗。", e:{money:1000, family:-2, fame:4, chaos:6}, f:"layoff"},
-   {label:"全部加薪，錢我出", tag:"洗白", res:"你賣咗兩架私人飛機。股東罵咗你三個鐘，員工叫你老闆。", e:{money:-800, family:8, fame:6}},
-   {label:"宣佈集團轉做短劇平台", tag:"中二", res:"全城覺得你癲。半年後，全城都在拍短劇。", e:{money:200, fame:10}, f:"drama"},
-   {label:"宣佈總部搬去你屋企樓下", tag:"荒謬", res:"全城記者去到你屋企樓下。你阿媽好開心。", e:{family:6, fame:6, chaos:4}}
-  ]},
- {ep:8, age:22, title:"訂婚宴", where:"{城}會所", scene:"banquet",
-  text:"你阿爸幫你訂咗婚。對方係另一個家族嘅女，你未見過。\n\n今晚就見。你可以帶另一個人去。",
-  sys:"提示：宴會廳有十七部手機在直播。", narr:"今晚就見。你可以帶另一個人去。",
-  opts:[
-   {label:"照訂，門當戶對", tag:"現實", res:"你喺宴會上第一次見到佢。佢同你講嘅第一句：「我唔會愛你。」", e:{money:800, family:4, fame:2}},
-   {label:"當場逃婚", tag:"甩門", res:"你由二樓跳落泳池。全城記者追咗你三條街。", e:{fame:6, family:-8, money:-200}, f:"runaway"},
-   {label:"帶{窮}出席", tag:"狗血", res:"你阿爸塊面由紅變白。{窮}反而同佢傾得好好。", e:{family:-6, fame:8}, f:"poorPublic"},
-   {label:"台上宣佈：我要收購你間公司", tag:"霸總", res:"對方阿爸心臟病發。你阿爸第一次拍手。", e:{fame:10, family:-6, money:400}}
-  ]},
- {ep:9, age:25, title:"失憶", where:"醫院", scene:"hospital",
-  text:"你撞車。醒返之後，醫生話你失憶。\n\n你其實記得晒——記得撞你嗰架車係邊個嘅。",
-  sys:"任務：唔好畀人知你記得。", narr:"你其實記得晒。問題係，你要唔要扮唔記得？",
-  opts:[
-   {label:"真失憶，乜都扮唔記得", tag:"逃避", res:"你放低咗好多事。包括你阿妹做過嘅事。", e:{family:-2, fame:-4, sanity:6}, f:"amnesia"},
-   {label:"扮失憶，暗中查", tag:"懸疑", res:"查到第三日，你發現撞你嗰架車，登記喺你阿妹名下。", e:{fame:6, sanity:-4}, f:"truth"},
-   {label:"即刻攤牌，開記招", tag:"硬碰", res:"你喺病床開咗個記者會：「我知邊個做。」", e:{fame:10, family:-10}},
-   {label:"叫醫生幫你寫一份假報告", tag:"心機", res:"報告寫你失憶。你自己睇咗三次，笑咗。", e:{fame:2, chaos:8}, f:"fakeReport"}
-  ]},
- {ep:10, age:28, title:"董事會", where:"總部頂樓", scene:"office2",
-  text:"你阿妹召開緊急董事會，話你精神有問題，要求你交出主席位。\n\n她坐喺長桌對面，位置係你以前坐嘅。",
-  sys:"警告：宿主信任度下降。建議：唔好再扮失憶。", narr:"你阿妹坐喺你以前個位，笑住望住你。",
-  opts:[
-   {label:"反擊，公開佢嘅 DNA", tag:"打臉", res:"你投影咗份報告上大螢幕。{妹}冇否認，佢只係笑。", e:{fame:10, family:-10}, f:"war"},
-   {label:"讓位，去環遊世界", tag:"放手", res:"你交出印章，買咗一張單程機票。你阿妹喺你背後講：「多謝。」", e:{family:6, fame:-6, money:-200}},
-   {label:"同佢合作，一人一半", tag:"成熟", res:"你哋簽咗份合同。第七條：任何一方唔准死。", e:{family:10, fame:2}, f:"pact"},
-   {label:"提議：我哋一齊拆咗間公司", tag:"瘋", res:"你阿妹第一次笑到收唔到聲。", e:{family:4, chaos:10, money:-400}}
-  ]},
- {ep:11, age:30, title:"系統", where:"你自己間房", scene:"room",
-  text:"你耳邊把聲，第一次講完整句：\n\n「任務：放棄你所有財產，換一個願望。限時三十秒。」",
-  sys:"係我。我一直都在。", narr:"你把聲講完之後，間房靜到聽到雪櫃聲。",
-  opts:[
-   {label:"放棄，換一個願望", tag:"開掛", res:"你戶口清零。你把聲講：「願望已記錄。」你唔知自己許咗乜。", e:{money:-3000, fame:6}, f:"wish"},
-   {label:"談判：我要兩個願望", tag:"談判", res:"沉默咗七秒。然後：「……批准。你呢個人類，有啲嘢。」", e:{money:-400, fame:4}, f:"wish2"},
-   {label:"無視佢，繼續做人", tag:"拒絕", res:"你把聲冇再出現。你突然覺得間屋好靜。", e:{fame:-2, family:2, sanity:8}, f:"ignore"},
-   {label:"問系統：你係邊個", tag:"中二", res:"沉默咗三十秒。然後：「我係你上一世嘅客人。」", e:{fame:2, sanity:-6}, f:"who"}
-  ]},
- {ep:12, age:33, title:"最後一集", where:"天台", scene:"rooftop",
-  text:"最後一集。編劇、系統、你阿妹、你阿爸，同埋那個遞紙巾嘅女仔，全部企喺同一個場景。\n\n你要揀一個結尾。",
-  sys:"提示：呢個選擇唔可以撤銷。", narr:"所有人企喺同一個場景。冇人走開。",
-  opts:[
-   {label:"宣佈呢個世界由今日起歸我", tag:"王朝", res:"", e:{fame:10}},
-   {label:"放低一切，同{窮}走", tag:"真愛", res:"", e:{family:10, money:-1000}},
-   {label:"接受系統嘅願望，消失喺呢個世界", tag:"飛升", res:"", e:{}, f:"ascend"},
-   {label:"乜都唔做，等世界自己收尾", tag:"留白", res:"", e:{sanity:10}}
-  ]}
-];
+// ================= 每局砌 12 集：出生 → 抽 10 個場面 → 大結局 =================
+const SCHEDULE = [3, 6, 9, 12, 15, 18, 21, 24, 27, 30];
+
+function buildRun(id){
+  const beats = [];
+  const opens = (window.SD_OPEN && (window.SD_OPEN[id.mode.id] || window.SD_OPEN.rebirth)) || [];
+  const o = opens.length ? pick(opens) : { text:"{前世塊}護士叫你「{稱}」。", opts:[] };
+  beats.push({ ep:1, age:0, title:"出生", where:"產房", scene:"ward",
+    text:o.text, narr:"{open}", sys:"{greet}", opts:o.opts });
+
+  const pool = window.SD_SCENES || [];
+  const used = {};
+  let lastAge = 0;
+  SCHEDULE.forEach(function(base, i){
+    let age = base + (Math.floor(Math.random() * 3) - 1);
+    if(age <= lastAge) age = lastAge + 1;
+    lastAge = age;
+    const fit = pool.filter(function(s){ return !used[s.id] && age >= s.band[0] && age <= s.band[1]; });
+    const s = pick(fit.length ? fit : pool);
+    used[s.id] = true;
+    beats.push({ ep:i+2, age:age, title:s.title, where:s.where, scene:s.scene,
+      text:s.text, narr:s.narr, sys:s.sys, opts:s.opts });
+  });
+
+  const f = window.SD_FINAL;
+  beats.push({ ep:12, age:33, title:"最後一集", where:"天台", scene:"rooftop",
+    text:f.text, narr:f.narr, sys:f.sys, opts:f.opts });
+  return beats;
+}
 
 const ENDINGS = {
   immortal:{name:"永生", sub:"你唔會老", text:"你把願望用咗喺一件好簡單嘅事：唔好死。\n\n全城換咗三代人，你仲係嗰個樣。你企喺自己嘅雕像下面，睇住有人喺度影相。你已經唔記得自己原本姓乜。"},
@@ -683,7 +603,7 @@ function mountScene(sceneKey, seed){
 function startRun(){
   const tr = idcard.trope, m = idcard.mode;
   state = {
-    id: idcard, ep: 1, age: 0,
+    id: idcard, ep: 1, age: 0, beats: buildRun(idcard),
     fame: pct(52 + tr.face + m.face),
     money: pct(50 + tr.money),
     family: pct(50 + tr.fam),
@@ -725,7 +645,7 @@ function renderBorn(){
 
 // ================= 一集 =================
 function renderEp(){
-  const S = state, b = BEATS[S.ep-1], id = S.id, isFinal = b.ep === 12;
+  const S = state, b = S.beats[S.ep-1], id = S.id, isFinal = b.ep === 12;
   S.age = b.age;
   app.innerHTML =
     '<div class="card">'+
@@ -771,7 +691,7 @@ function deltasHtml(list){
 }
 
 function chooseBeat(i){
-  const S = state, b = BEATS[S.ep-1], o = b.opts[i];
+  const S = state, b = S.beats[S.ep-1], o = b.opts[i];
   const d = applyEffects(o.e);
   if(o.love) S.love += o.love;
   if(o.f) S.flags[o.f] = true;
@@ -797,7 +717,7 @@ function chooseBeat(i){
 
 function nextEp(){
   state.ep++;
-  state.age = BEATS[state.ep-1].age;
+  state.age = state.beats[state.ep-1].age;
   renderEp();
 }
 
@@ -948,7 +868,7 @@ function renderEnd(){
 }
 
 renderBorn();
-window.__proto = { state: () => state, EV, BEATS, ENDINGS };
+window.__proto = { state: () => state, EV, ENDINGS, buildRun: buildRun };
 })();
 </script>
 </body>
