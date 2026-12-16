@@ -91,6 +91,7 @@
         for(var k in DEFAULT_STATE.flags){ state.flags[k] = DEFAULT_STATE.flags[k]; }
         if(s.flags){ for(var k in s.flags){ state.flags[k] = s.flags[k]; } }
         state.collection = state.collection || JSON.parse(JSON.stringify(COLLECTION_INIT));
+        if(state.origin === "system_holder") state.origin = "system";
         return state;
       }
     }catch(e){}
@@ -217,8 +218,8 @@
     }
     if(colItem && !colItem.discovered){
       colItem.discovered = 1;
-      colItem.collection_name = ev.reveal_name;
-      colItem.collection_theme = ev.reveal_theme;
+      colItem.collection_name = ev.event_name;
+      colItem.collection_theme = ev.theme;
     }
 
     saveState(state);
@@ -247,7 +248,7 @@
     if(ev.trigger_flag && !state.flags[ev.trigger_flag]) return false;
     if(ev.is_reincarnation_only && state.origin !== "reincarnator") return false;
     if(ev.is_transmigration_only && state.origin !== "transmigrator") return false;
-    if(ev.is_system_only && state.origin !== "system_holder") return false;
+    if(ev.is_system_only && state.origin !== "system" && state.origin !== "system_holder") return false;
     if(ev.prerequisite_event_id && state.completed_events.indexOf(ev.prerequisite_event_id) < 0) return false;
     if(state.completed_events.indexOf(ev.event_id) >= 0) return false;
     return true;
@@ -305,6 +306,8 @@
         btn.onmouseenter = function(){ desc.textContent = descMap[k]; };
         btn.onclick = function(){
           state.origin = k;
+          var originFlag = { reincarnator: "reincarnator", transmigrator: "transmigrator", system: "system_holder" }[k];
+          if(originFlag) state.flags[originFlag] = true;
           saveState(state);
           modal.remove();
         };

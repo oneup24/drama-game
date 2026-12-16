@@ -1,37 +1,19 @@
 {
- "id": "/zh/",
- "name": "80億分之1",
- "short_name": "80億分之1",
- "description": "80億分之1（1in8b）官方網站。隨機出生為今天誕生的嬰兒之一，在177個國家與地區的真實統計（聯合國、WHO、世界銀行）中，把一次的人生活到最後的免費人生模擬遊戲。不需註冊。你會在哪裡出生？",
+ "id": "../",
+ "name": "我的短劇人生（幽默的）",
+ "short_name": "我的短劇人生",
+ "description": "我的短劇人生（幽默的）：隨機選角為今天開機的短劇之一，在177個劇組的真實統計中，演完那個角色一生的免費短劇模擬遊戲。不需註冊。你會在哪個劇組開拍？",
  "lang": "zh-Hant",
  "dir": "ltr",
- "start_url": "/zh/?ref=home",
- "scope": "/zh/",
+ "start_url": "../",
+ "scope": "../",
  "display": "standalone",
- "background_color": "#EBF0ED",
+ "background_color": "#2B0A0A",
  "theme_color": "#8C1D3C",
- "categories": [
-  "games",
-  "education"
- ],
+ "categories": ["games", "entertainment"],
  "icons": [
-  {
-   "src": "/icon-192.png",
-   "sizes": "192x192",
-   "type": "image/png",
-   "purpose": "any"
-  },
-  {
-   "src": "/icon-512.png",
-   "sizes": "512x512",
-   "type": "image/png",
-   "purpose": "any"
-  },
-  {
-   "src": "/icon-maskable-512.png",
-   "sizes": "512x512",
-   "type": "image/png",
-   "purpose": "maskable"
-  }
+  { "src": "../icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+  { "src": "../icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+  { "src": "../icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
  ]
 }
