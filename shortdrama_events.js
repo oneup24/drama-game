@@ -412,6 +412,7 @@
       showToast("新的一齣短劇開拍");
     }
     if(age === d.lastAge){ return d; }
+    if(age <= 0){ d.episode = 0; return d; } // 第 0 集先不派橋段
 
     var prev = d.trope;
     var prevTrope = tropeById(prev);
@@ -520,6 +521,7 @@
     var lv = $("#lifeview");
     var hud = ensureHud();
     if(lv && lv.hidden){ hud.style.display = "none"; return; }
+    if($("#sd-origin-modal")){ hud.style.display = "none"; return; } // 未選人設前先收起
     hud.style.display = "block";
     var d = state.director || directorDefaults();
     var rules = originRules(state);
