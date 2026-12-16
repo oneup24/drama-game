@@ -59,6 +59,29 @@
   // ---------- 遊戲狀態（短劇專屬）----------
   var STORAGE_KEY = "shortdrama_state_v1";
 
+  // ---------- 導演層初始狀態 -----------
+  function directorDefaults(){
+    return {
+      episode: 0,
+      lastAge: -1,
+      rating: 50,
+      heat: 0,
+      crew: 50,
+      bestRating: 50,
+      trope: "",
+      tropeName: "",
+      history: [],
+      preview: null,
+      rewindUsed: false,
+      cdNormal: 0,
+      cdTrans: 0,
+      mission: null,
+      missionsDone: 0,
+      reportShown: false,
+      milestone: {}
+    };
+  }
+
   var DEFAULT_STATE = {
     origin: "normal",
     age: 0,
@@ -73,7 +96,8 @@
     },
     flags: {},
     completed_events: [],
-    collection: JSON.parse(JSON.stringify(COLLECTION_INIT))
+    collection: JSON.parse(JSON.stringify(COLLECTION_INIT)),
+    director: null
   };
 
   function loadState(){
@@ -92,6 +116,9 @@
         if(s.flags){ for(var k in s.flags){ state.flags[k] = s.flags[k]; } }
         state.collection = state.collection || JSON.parse(JSON.stringify(COLLECTION_INIT));
         if(state.origin === "system_holder") state.origin = "system";
+        var dd = directorDefaults();
+        state.director = state.director || {};
+        for(var dk in dd){ if(state.director[dk] === undefined) state.director[dk] = dd[dk]; }
         return state;
       }
     }catch(e){}
@@ -101,6 +128,7 @@
     for(var k in DEFAULT_STATE.attrs){ st.attrs[k] = DEFAULT_STATE.attrs[k]; }
     st.flags = {};
     st.collection = JSON.parse(JSON.stringify(COLLECTION_INIT));
+    st.director = directorDefaults();
     return st;
   }
 
@@ -161,6 +189,8 @@
   }
 
   function openEvent(event){
+    var sc = $("#sd-scene-modal");
+    if(sc){ sc.remove(); sceneOpen = false; } // 一次只開一個視窗
     currentEvent = event;
     createEventModal();
     $("#sd-title").textContent = event.event_name;
@@ -266,6 +296,7 @@
 
   // ---------- 開局選擇（外掛類型）----------
   function showOriginPicker(){
+    if($("#sd-origin-modal")) return; // 已經開著就不要重複開
     var state = loadState();
     if(state.origin !== "normal") return;
 
@@ -273,14 +304,15 @@
     modal.id = "sd-origin-modal";
     modal.className = "scrim";
     modal.style.display = "flex";
-    var html = '<div class="sd-card" style="background:#1a0a0a;color:#fff;padding:24px;border-radius:16px;max-width:400px;width:90%;text-align:center;">';
+    var html = '<div class="sd-card" style="background:#1a0a0a;color:#fff;padding:24px;border-radius:16px;max-width:420px;width:90%;text-align:center;">';
     html += '<h2 style="margin-top:0;color:#ffd700;">選擇你的開局人設</h2>';
-    html += '<p style="color:#ccc;margin-bottom:20px;">這將決定你可能觸發的短劇橋段</p>';
+    html += '<p style="color:#ccc;margin-bottom:6px;">人設會改變你在短劇裡能做的事，不是只有劇情彩蛋。</p>';
+    html += '<p style="color:#a98;font-size:12px;margin:0 0 16px;">選了才會開拍。每個人設都有不同的收視玩法。</p>';
     html += '<div style="display:flex;flex-direction:column;gap:10px;">';
-    html += '<button id="sd-origin-normal" style="padding:12px;background:#8C1D3C;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:15px;">普通人（無外掛）</button>';
-    html += '<button id="sd-origin-reincarnator" style="padding:12px;background:#8C1D3C;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:15px;">重生者（記得前世一切）</button>';
-    html += '<button id="sd-origin-transmigrator" style="padding:12px;background:#8C1D3C;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:15px;">穿越者（現代靈魂入異世界）</button>';
-    html += '<button id="sd-origin-system" style="padding:12px;background:#8C1D3C;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:15px;">系統持有者（大腦裡有外掛系統）</button>';
+    html += '<button id="sd-origin-normal" style="padding:12px;background:#8C1D3C;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:15px;">普通人<br><small style="color:#f0c9cf;">穩定收視＋即興演出</small></button>';
+    html += '<button id="sd-origin-reincarnator" style="padding:12px;background:#8C1D3C;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:15px;">重生者<br><small style="color:#f0c9cf;">每齣可重拍一次，救回收視</small></button>';
+    html += '<button id="sd-origin-transmigrator" style="padding:12px;background:#8C1D3C;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:15px;">穿越者<br><small style="color:#f0c9cf;">先爆雷看下一集，換熱度</small></button>';
+    html += '<button id="sd-origin-system" style="padding:12px;background:#8C1D3C;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:15px;">系統持有者<br><small style="color:#f0c9cf;">定期任務，達標加收視</small></button>';
     html += '</div>';
     html += '<div id="sd-origin-desc" style="margin-top:12px;font-size:12px;color:#888;"></div>';
     html += '</div>';
@@ -289,10 +321,10 @@
 
     var desc = $("#sd-origin-desc");
     var descMap = {
-      normal: "沒有外掛，純靠運氣與選擇活出一生。",
-      reincarnator: "回到過去，記得前世所有事，可預知未來事件。",
-      transmigrator: "現代靈魂附身到另一個世界/身體，知道書裡劇情。",
-      system: "大腦裡住著強制發任務的系統，完成任務獲獎勵。"
+      normal: "每集穩定加收視，還能用「即興演出」救場。",
+      reincarnator: "每一齣可以「重拍這一集」一次，把演壞的集數救回來。",
+      transmigrator: "可以用「先爆雷」提前看到下一集橋段，換取熱度。",
+      system: "系統會定期發任務，達標就加收視與熱度，逾期會被扣分。"
     };
     var btns = [
       ["normal","普通人（無外掛）"],
@@ -308,12 +340,384 @@
           state.origin = k;
           var originFlag = { reincarnator: "reincarnator", transmigrator: "transmigrator", system: "system_holder" }[k];
           if(originFlag) state.flags[originFlag] = true;
+          var dd = state.director || (state.director = directorDefaults());
+          dd.milestone = dd.milestone || {};
           saveState(state);
           modal.remove();
+          renderHud(state);
         };
       })(btns[i][0], btns[i][1]);
     }
-    modal.onclick = function(e){ if(e.target===modal) modal.remove(); };
+    // 一定要選：點背景不會關閉，避免玩家默默落回原版玩法
+  }
+
+  // ---------- 短劇導演層：收視、熱度、每集橋段、人設能力 -----------
+  var TROPES = [
+    { id: "chaebol",  name: "豪門認親",     tag: "身份" },
+    { id: "amnesia",  name: "失憶",         tag: "反轉" },
+    { id: "fakeheir", name: "假千金",       tag: "身份" },
+    { id: "contract", name: "契約婚姻",     tag: "感情" },
+    { id: "ceo",      name: "霸道總裁",     tag: "感情" },
+    { id: "firstlove",name: "白月光回歸",   tag: "感情" },
+    { id: "greentea", name: "綠茶陷害",     tag: "衝突" },
+    { id: "slap",     name: "巴掌名場面",   tag: "衝突" },
+    { id: "birth",    name: "身世之謎",     tag: "身份" },
+    { id: "illness",  name: "絕症",         tag: "虐心" },
+    { id: "twins",    name: "雙胞胎梗",     tag: "反轉" },
+    { id: "timeslip", name: "時空穿越",     tag: "奇幻" },
+    { id: "system",   name: "系統覺醒",     tag: "奇幻" },
+    { id: "revenge",  name: "復仇回歸",     tag: "衝突" },
+    { id: "country",  name: "鄉村愛情",     tag: "甜寵" },
+    { id: "workplace",name: "職場逆襲",     tag: "逆襲" },
+    { id: "sweet",    name: "甜寵日常",     tag: "甜寵" },
+    { id: "triangle", name: "狗血三角戀",   tag: "感情" },
+    { id: "car",      name: "車禍失憶",     tag: "虐心" },
+    { id: "finale",   name: "大結局反轉",   tag: "反轉" }
+  ];
+
+  var ORIGIN_RULES = {
+    normal:       { label: "普通人",     power: "即興演出",     ratingBonus: 1, heatBonus: 0 },
+    reincarnator: { label: "重生者",     power: "重拍這一集",   ratingBonus: 0, heatBonus: 1 },
+    transmigrator:{ label: "穿越者",     power: "先爆雷",       ratingBonus: 0, heatBonus: 2 },
+    system:       { label: "系統持有者", power: "領取系統任務", ratingBonus: 0, heatBonus: 1 }
+  };
+
+  function clampNum(v, lo, hi){ return v < lo ? lo : (v > hi ? hi : v); }
+
+  function originRules(state){
+    return ORIGIN_RULES[state.origin] || ORIGIN_RULES.normal;
+  }
+
+  function pickTrope(prevId){
+    var pick = TROPES[Math.floor(Math.random() * TROPES.length)];
+    for(var i = 0; i < 6 && pick.id === prevId; i++){
+      pick = TROPES[Math.floor(Math.random() * TROPES.length)];
+    }
+    return pick;
+  }
+
+  function tropeById(id){
+    for(var i = 0; i < TROPES.length; i++){ if(TROPES[i].id === id) return TROPES[i]; }
+    return null;
+  }
+
+  // 每集推進：只有在年齡真的改變時呼叫
+  function directorAdvance(state, age, silent){
+    var d = state.director || (state.director = directorDefaults());
+
+    // 新的一齣：年齡回到開頭
+    if(age <= 1 && d.lastAge > 5){
+      var fresh = directorDefaults();
+      for(var fk in fresh){ d[fk] = fresh[fk]; }
+      showToast("新的一齣短劇開拍");
+    }
+    if(age === d.lastAge){ return d; }
+
+    var prev = d.trope;
+    var prevTrope = tropeById(prev);
+    var t = d.preview || pickTrope(prev);
+    d.preview = null;
+
+    var gain = 0;
+    if(prev === t.id){
+      gain -= 7; // 同一招連用，觀眾看膩
+    } else if(prevTrope && prevTrope.tag === t.tag){
+      gain -= 1; // 同類型，換了花樣也只能撐一下
+    } else {
+      gain += 3; // 換類型，觀眾新鮮
+    }
+    gain -= 2; // 每集自然流失，不經營就會掉收視
+    var rules = originRules(state);
+    gain += rules.ratingBonus; // 普通人 +1，靠穩定演出
+
+    d.rating = clampNum(d.rating + gain, 5, 99);
+    d.heat = clampNum(d.heat + (prev === t.id ? 0 : 2 + rules.heatBonus), 0, 999);
+    d.crew = clampNum(d.crew + (prev === t.id ? -3 : 1), 0, 100);
+    d.bestRating = Math.max(d.bestRating, d.rating);
+
+    d.trope = t.id;
+    d.tropeName = t.name;
+    d.episode = age;
+    d.lastAge = age;
+
+    d.history.unshift({ age: age, trope: t.name, gain: gain, rating: d.rating });
+    if(d.history.length > 10){ d.history.length = 10; }
+
+    if(d.cdNormal > 0){ d.cdNormal--; }
+    if(d.cdTrans > 0){ d.cdTrans--; }
+
+    // 系統任務：每 6 集派一次
+    if(state.origin === "system" && !d.mission && age > 0 && age % 6 === 0){
+      d.mission = { target: Math.min(99, d.rating + 8), reward: 10, due: age + 4, born: age };
+      showToast("系統發布新任務：第 " + d.mission.due + " 集前把收視拉到 " + d.mission.target + "%");
+    }
+    if(d.mission && d.rating >= d.mission.target){
+      d.rating = clampNum(d.rating + 5, 5, 99);
+      d.heat += d.mission.reward;
+      d.missionsDone++;
+      showToast("任務完成！收視 +5、熱度 +" + d.mission.reward);
+      d.mission = null;
+    } else if(d.mission && age > d.mission.due){
+      d.rating = clampNum(d.rating - 4, 5, 99);
+      d.crew = clampNum(d.crew - 5, 0, 100);
+      showToast("任務逾期，劇組扣分");
+      d.mission = null;
+    }
+
+    // 里程碑提示（每齣只提示一次）
+    if(d.rating >= 80 && !d.milestone["r80"]){ d.milestone["r80"] = 1; showToast("收視破 80%！電視台來談續集"); }
+    if(d.heat >= 50 && !d.milestone["h50"]){ d.milestone["h50"] = 1; showToast("熱度 50，衝上熱搜"); }
+    if(d.crew <= 20 && !d.milestone["c20"]){ d.milestone["c20"] = 1; showToast("劇組好感太低，開始有人想把你寫掉"); }
+
+    if(!silent){
+      saveState(state);
+      renderHud(state);
+    }
+    return d;
+  }
+
+  // ---------- 導演 HUD -----------
+  var hudCollapsed = false;
+
+  function ensureHud(){
+    var hud = $("#sd-hud");
+    if(hud) return hud;
+    hud = document.createElement("div");
+    hud.id = "sd-hud";
+    hud.style.cssText = "position:fixed;left:14px;bottom:14px;z-index:8000;max-width:250px;background:rgba(26,10,10,.94);color:#fff;border:1px solid #8C1D3C;border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.5;box-shadow:0 6px 20px rgba(0,0,0,.45);";
+    hud.innerHTML =
+      '<div id="sd-hud-head" style="display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;">' +
+        '<b style="color:#ffd700;font-size:13px;">第 <span id="sd-ep">0</span> 集</b>' +
+        '<span id="sd-hud-toggle" style="color:#b98;">收起</span>' +
+      '</div>' +
+      '<div id="sd-hud-body" style="margin-top:6px;">' +
+        '<div style="color:#ffd700;font-weight:700;" id="sd-trope">本集：—</div>' +
+        '<div style="margin-top:4px;">收視 <b id="sd-rating">50</b>% · 熱度 <b id="sd-heat">0</b></div>' +
+        '<div>劇組好感 <b id="sd-crew">50</b> · <span id="sd-origin">普通人</span></div>' +
+        '<button type="button" id="sd-power" style="margin-top:8px;width:100%;padding:6px 8px;background:#8C1D3C;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:12px;">能力</button>' +
+        '<div id="sd-cd" style="margin-top:4px;color:#a98;font-size:11px;"></div>' +
+      '</div>';
+    document.body.appendChild(hud);
+    if(window.innerWidth <= 520){
+      hud.style.maxWidth = "180px";
+      hud.style.fontSize = "11px";
+      hud.style.padding = "8px 10px";
+      hud.style.bottom = "72px";
+      hudCollapsed = true;
+      $("#sd-hud-body").style.display = "none";
+      $("#sd-hud-toggle").textContent = "展開";
+    }
+    $("#sd-hud-head").onclick = function(){
+      hudCollapsed = !hudCollapsed;
+      $("#sd-hud-body").style.display = hudCollapsed ? "none" : "block";
+      $("#sd-hud-toggle").textContent = hudCollapsed ? "展開" : "收起";
+    };
+    $("#sd-power").onclick = useOriginPower;
+    return hud;
+  }
+
+  function renderHud(state){
+    var lv = $("#lifeview");
+    var hud = ensureHud();
+    if(lv && lv.hidden){ hud.style.display = "none"; return; }
+    hud.style.display = "block";
+    var d = state.director || directorDefaults();
+    var rules = originRules(state);
+    $("#sd-ep").textContent = d.episode;
+    $("#sd-trope").textContent = "本集：" + (d.tropeName || "—");
+    $("#sd-rating").textContent = d.rating;
+    $("#sd-heat").textContent = d.heat;
+    $("#sd-crew").textContent = d.crew;
+    $("#sd-origin").textContent = rules.label;
+    var btn = $("#sd-power");
+    btn.textContent = rules.power;
+    var cd = "";
+    if(state.origin === "normal" && d.cdNormal > 0){ cd = "冷卻 " + d.cdNormal + " 集"; }
+    if(state.origin === "transmigrator" && d.cdTrans > 0){ cd = "冷卻 " + d.cdTrans + " 集"; }
+    if(state.origin === "reincarnator" && d.rewindUsed){ cd = "這一齣已用過"; }
+    $("#sd-cd").textContent = cd;
+    btn.disabled = (state.origin === "normal" && d.cdNormal > 0) ||
+                   (state.origin === "transmigrator" && d.cdTrans > 0) ||
+                   (state.origin === "reincarnator" && d.rewindUsed);
+    btn.style.opacity = btn.disabled ? "0.5" : "1";
+  }
+
+  function useOriginPower(){
+    var state = loadState();
+    var d = state.director || (state.director = directorDefaults());
+    if(state.origin === "normal"){
+      if(d.cdNormal > 0){ showToast("還要等 " + d.cdNormal + " 集"); return; }
+      d.cdNormal = 3;
+      d.rating = clampNum(d.rating + 4, 5, 99);
+      d.heat += 2;
+      showToast("即興演出：收視 +4、熱度 +2");
+    } else if(state.origin === "reincarnator"){
+      if(d.rewindUsed){ showToast("這一齣已經重拍過了"); return; }
+      d.rewindUsed = true;
+      d.preview = null;
+      d.trope = "";
+      directorAdvance(state, d.lastAge, true);
+      d.rating = clampNum(d.rating + 6, 5, 99);
+      showToast("重拍這一集：收視 +6");
+    } else if(state.origin === "transmigrator"){
+      if(d.cdTrans > 0){ showToast("還要等 " + d.cdTrans + " 集"); return; }
+      d.cdTrans = 4;
+      d.heat += 8;
+      d.rating = clampNum(d.rating + 2, 5, 99);
+      var next = pickTrope(d.trope);
+      d.preview = next;
+      showToast("先爆雷：下一集是「" + next.name + "」，熱度 +8");
+    } else if(state.origin === "system"){
+      if(!d.mission){
+        d.mission = { target: Math.min(99, d.rating + 8), reward: 10, due: d.episode + 4, born: d.episode };
+        showToast("系統任務：第 " + d.mission.due + " 集前收視達 " + d.mission.target + "%");
+      } else if(d.rating >= d.mission.target){
+        d.rating = clampNum(d.rating + 5, 5, 99);
+        d.heat += d.mission.reward;
+        d.missionsDone++;
+        showToast("回報成功：收視 +5、熱度 +" + d.mission.reward);
+        d.mission = null;
+      } else {
+        showToast("還沒達標：目前 " + d.rating + "%，目標 " + d.mission.target + "%");
+        return;
+      }
+    }
+    saveState(state);
+    renderHud(state);
+  }
+
+  // ---------- 導演臨時加戲 -----------
+  var SCENES = [
+    { id: "crash", title: "導演臨時加戲：街頭車禍",
+      text: "編劇說這集收視太平，想加一場車禍。你要怎麼演？",
+      options: [
+        { label: "真的撞下去，收視要緊", rating: 8, heat: 4, crew: -6 },
+        { label: "只擦傷，點到為止", rating: 3, heat: 1, crew: 2 },
+        { label: "不撞，改成雨中告白", rating: -2, heat: 3, crew: 5 }
+      ] },
+    { id: "press", title: "導演臨時加戲：認親記者會",
+      text: "記者全到了。你要當眾認親，還是再拖一集？",
+      options: [
+        { label: "當眾認親，場面越大越好", rating: 7, heat: 5, crew: -3 },
+        { label: "私下驗 DNA，先留懸念", rating: 3, heat: 2, crew: 3 },
+        { label: "否認到底，讓觀眾猜", rating: -1, heat: 6, crew: -1 }
+      ] },
+    { id: "wedding", title: "導演臨時加戲：婚禮搶人",
+      text: "婚禮拍到一半，導演問你要不要衝進去搶婚。",
+      options: [
+        { label: "衝進去搶，狗血到底", rating: 9, heat: 6, crew: -5 },
+        { label: "在門口祝福，轉身離開", rating: 4, heat: 3, crew: 2 },
+        { label: "取消婚禮，改拍事業線", rating: 1, heat: 4, crew: 4 }
+      ] },
+    { id: "ward", title: "導演臨時加戲：病床失憶",
+      text: "這集需要一個失憶橋段。要真的失憶，還是裝的？",
+      options: [
+        { label: "真的失憶，虐一波", rating: 8, heat: 4, crew: -4 },
+        { label: "裝失憶，後面再反轉", rating: 5, heat: 5, crew: 1 },
+        { label: "不失憶，改成病床告白", rating: 2, heat: 2, crew: 5 }
+      ] }
+  ];
+
+  var sceneOpen = false;
+
+  function maybeShowScene(state){
+    var d = state.director;
+    if(!d || !d.episode || d.episode % 4 !== 0) return;
+    if(sceneOpen || $("#sd-scene-modal") || $("#sd-report-modal") || $("#sd-origin-modal") || $("#shortdrama-modal")) return;
+    var baseModal = $("#modal");
+    if(baseModal && !baseModal.hidden) return; // 先讓原本的抉擇做完
+    var scene = SCENES[Math.floor(Math.random() * SCENES.length)];
+    var modal = document.createElement("div");
+    modal.id = "sd-scene-modal";
+    modal.className = "scrim";
+    modal.style.display = "flex";
+    var opts = "";
+    for(var i = 0; i < scene.options.length; i++){
+      var o = scene.options[i];
+      opts += '<button type="button" class="sd-scene-opt" data-i="' + i + '" style="width:100%;padding:10px 12px;margin-bottom:8px;background:#8C1D3C;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:14px;text-align:left;">' + o.label + '</button>';
+    }
+    modal.innerHTML =
+      '<div class="sd-card" style="background:#1a0a0a;color:#fff;padding:22px;border-radius:16px;max-width:420px;width:90%;box-shadow:0 8px 32px rgba(0,0,0,.8);position:relative;">' +
+        '<button id="sd-scene-skip" style="position:absolute;top:8px;right:12px;background:#4a0a0a;border:1px solid #8C1D3C;color:#fff;padding:2px 9px;border-radius:4px;cursor:pointer;">×</button>' +
+        '<h2 style="margin:0 0 8px;color:#ffd700;font-size:18px;">' + scene.title + '</h2>' +
+        '<p style="margin:0 0 14px;line-height:1.6;color:#ddd;">' + scene.text + '</p>' + opts +
+      '</div>';
+    document.body.appendChild(modal);
+    sceneOpen = true;
+    var btns = modal.querySelectorAll(".sd-scene-opt");
+    for(var j = 0; j < btns.length; j++){
+      btns[j].onclick = (function(idx){
+        return function(){
+          var o = scene.options[idx];
+          var st = loadState();
+          var dd = st.director;
+          dd.rating = clampNum(dd.rating + o.rating, 5, 99);
+          dd.heat = clampNum(dd.heat + o.heat, 0, 999);
+          dd.crew = clampNum(dd.crew + o.crew, 0, 100);
+          dd.bestRating = Math.max(dd.bestRating, dd.rating);
+          dd.history.unshift({ age: dd.episode, trope: scene.title.replace("導演臨時加戲：", "") + "・" + o.label, gain: o.rating, rating: dd.rating });
+          if(dd.history.length > 10){ dd.history.length = 10; }
+          saveState(st);
+          renderHud(st);
+          showToast("收視 " + (o.rating >= 0 ? "+" : "") + o.rating + "・熱度 " + (o.heat >= 0 ? "+" : "") + o.heat + "・劇組 " + (o.crew >= 0 ? "+" : "") + o.crew);
+          sceneOpen = false;
+          modal.remove();
+        };
+      })(j);
+    }
+    $("#sd-scene-skip").onclick = function(){
+      var st = loadState();
+      st.director.rating = clampNum(st.director.rating - 2, 5, 99);
+      st.director.crew = clampNum(st.director.crew - 1, 0, 100);
+      saveState(st); renderHud(st);
+      showToast("你沒有回應導演：收視 -2、劇組 -1");
+      sceneOpen = false;
+      modal.remove();
+    };
+  }
+
+  // ---------- 完結收視報告 -----------
+  function directorGrade(d){
+    var score = d.bestRating + d.heat * 0.3 + d.crew * 0.2;
+    if(score >= 135) return { grade: "S", score: score };
+    if(score >= 110) return { grade: "A", score: score };
+    if(score >= 85) return { grade: "B", score: score };
+    return { grade: "C", score: score };
+  }
+
+  function maybeShowReport(){
+    var dead = $("#dead");
+    if(!dead || dead.hidden) return;
+    var state = loadState();
+    var d = state.director;
+    if(!d || d.reportShown || !d.episode) return;
+    d.reportShown = true;
+    saveState(state);
+
+    var g = directorGrade(d);
+    var top = d.history.slice(0, 3).map(function(h){ return "第" + h.age + "集・" + h.trope; }).join("<br>");
+    var rules = originRules(state);
+    var modal = document.createElement("div");
+    modal.id = "sd-report-modal";
+    modal.className = "scrim";
+    modal.style.display = "flex";
+    modal.innerHTML =
+      '<div class="sd-card" style="background:#1a0a0a;color:#fff;padding:24px;border-radius:16px;max-width:420px;width:90%;box-shadow:0 8px 32px rgba(0,0,0,.8);">' +
+        '<h2 style="margin:0 0 4px;color:#ffd700;">完結收視報告</h2>' +
+        '<p style="color:#ccc;margin:6px 0 14px;">第 ' + d.episode + ' 集完結 · ' + rules.label + '路線</p>' +
+        '<div style="font-size:52px;font-weight:800;color:#F2C14E;line-height:1;">' + g.grade + '</div>' +
+        '<p style="margin:10px 0 6px;">最高收視 <b>' + d.bestRating + '%</b> · 熱度 <b>' + d.heat + '</b> · 劇組好感 <b>' + d.crew + '</b></p>' +
+        '<p style="color:#aaa;font-size:12px;margin:0 0 6px;">名場面</p>' +
+        '<p style="font-size:13px;line-height:1.7;margin:0 0 16px;">' + (top || "—") + '</p>' +
+        '<button type="button" id="sd-report-close" style="width:100%;padding:10px;background:#8C1D3C;color:#fff;border:none;border-radius:8px;cursor:pointer;">收下這份報告</button>' +
+      '</div>';
+    document.body.appendChild(modal);
+    $("#sd-report-close").onclick = function(){ modal.remove(); };
+  }
+
+  function startDirectorWatchers(){
+    ensureHud();
+    setInterval(maybeShowReport, 1500);
   }
 
   // ---------- 年齡監聽 -----------
@@ -330,7 +734,10 @@
         lastAgeText = text;
         var state = loadState();
         state.age = num;
+        directorAdvance(state, num, true);
         saveState(state);
+        renderHud(state);
+        maybeShowScene(state);
         setTimeout(checkAllEvents, 300);
       }
     });
@@ -345,6 +752,11 @@
         clearInterval(checkLifeview);
         showOriginPicker();
         startAgeWatcher();
+        startDirectorWatchers();
+        var boot = loadState();
+        directorAdvance(boot, boot.age || 0, true);
+        saveState(boot);
+        renderHud(boot);
       }
     }, 500);
 
@@ -357,6 +769,8 @@
           var state = loadState();
           if(state.origin === "normal") showOriginPicker();
           startAgeWatcher();
+          startDirectorWatchers();
+          renderHud(loadState());
         }, 100);
       };
     }
