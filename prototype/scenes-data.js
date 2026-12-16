@@ -544,6 +544,135 @@ window.SD_SCENES = [
       {label:"話係化驗所出錯", tag:"推", res:"你推得乾淨。化驗所被查咗半年。", e:{family:4, chaos:8, money:-300}, f:"swap_blame"},
       {label:"離開家族，唔再解釋", tag:"走", res:"你行出去。冇人追。你之後用自己個姓。", e:{family:-8, fame:6, money:-200}, f:"swap_leave"}
     ]}
+,
+
+  /* ---------- 其餘 14 個身世嘅跟進 ---------- */
+  { id:"after_lotus", band:[23,31], req:{flags:["lotus_burned"]}, title:"佢再搵你", where:"公司", scene:"corridor",
+    text:"當年叫你簽文件嗰個人，而家嚟你公司搵你。\n\n佢話：「我而家好需要你幫我一次。」",
+    narr:"佢手上又攞住一份文件。",
+    sys:"提示：你上次簽完之後，被叫去見校長。",
+    opts:[
+      {label:"幫", tag:"白蓮", res:"你簽咗。你之後每年都要幫佢一次。", e:{fame:-4, sanity:-6, family:2}, f:"lotus_again"},
+      {label:"要佢先講當年", tag:"面對", res:"佢講咗。你聽完，冇簽，但請佢食飯。", e:{sanity:8, fame:2}, f:"lotus_face"},
+      {label:"拒絕", tag:"界線", res:"你話唔得。佢走嗰時，你覺得鬆咗一口氣。", e:{sanity:4, fame:-2}, f:"lotus_no"}
+    ]},
+  { id:"after_spite", band:[21,31], req:{flags:["spite_double"]}, title:"對方個女", where:"會所", scene:"banquet",
+    text:"你當年賠雙倍嗰家人，佢個女而家坐喺你對面。\n\n佢講：「我爸爸話，你係唯一一個輸得有體面嘅人。」",
+    narr:"佢冇帶律師。",
+    sys:"提示：呢句話係讚定係嘲，你自己判斷。",
+    opts:[
+      {label:"同佢合作", tag:"放下", res:"你哋合資咗一個項目。婚約嘅事，兩邊都冇再提。", e:{money:600, fame:4, family:2}, f:"spite_deal"},
+      {label:"問佢當年點解要退婚", tag:"直球", res:"佢答：「因為我以為你會追。」你冇講嘢。", e:{sanity:-4, family:2}, love:1, f:"spite_why"},
+      {label:"請佢走", tag:"硬", res:"你叫人送佢出去。你之後喺街上見過佢一次。", e:{fame:2, sanity:2, family:-2}, f:"spite_out"}
+    ]},
+  { id:"after_healer", band:[24,31], req:{flags:["healer_kind"]}, title:"第一個病人", where:"診所", scene:"hospital",
+    text:"當年偷你聽診器嗰個人，而家坐輪椅返嚟。\n\n佢話：「我而家有能力付錢。」",
+    narr:"佢口袋入面有一疊現金。",
+    sys:"提示：你當年寫咗「唔夠錢都可以入嚟」。",
+    opts:[
+      {label:"照醫，唔收錢", tag:"仁", res:"你醫好佢。佢喺診所門口企咗半日，然後走。", e:{fame:8, money:-300, sanity:6}, f:"healer_free2"},
+      {label:"收錢，收足", tag:"規矩", res:"你收咗。佢反而笑：「咁就好。」", e:{money:400, fame:2}, f:"healer_paid2"},
+      {label:"問佢當年點解要偷", tag:"好奇", res:"佢話：「因為我想知你會不會追。」", e:{sanity:4, fame:2}, f:"healer_why"}
+    ]},
+  { id:"after_prince", band:[21,31], req:{flags:["prince_code"]}, title:"角落個老人家", where:"舊宅", scene:"hall",
+    text:"當年聽明你暗號嗰個老人家，派人嚟接你。\n\n佢留低一句：「王爺，時候到。」",
+    narr:"車停喺門口，引擎冇熄。",
+    sys:"提示：你等咗好多年。",
+    opts:[
+      {label:"跟佢去", tag:"回去", res:"你上咗車。目的地係一間你未見過嘅祠堂。", e:{fame:6, family:4, sanity:2}, f:"prince_go"},
+      {label:"叫佢入嚟講清楚", tag:"審慎", res:"佢講咗一個名。你聽完，手震。", e:{fame:4, sanity:-4, family:2}, f:"prince_name"},
+      {label:"唔去", tag:"留低", res:"你叫佢走。你之後照樣上班。", e:{sanity:6, fame:-2}, f:"prince_stay"}
+    ]},
+  { id:"after_livein", band:[24,31], req:{flags:["livein_stand"]}, title:"岳父叫你", where:"飯廳", scene:"dining",
+    text:"當年你洗到一半走出廳，佢第一次叫你坐低。\n\n今日佢遞份股權書畀你。",
+    narr:"全家人都在，冇人食飯。",
+    sys:"提示：呢份文件有條件。",
+    opts:[
+      {label:"簽", tag:"上桌", res:"你簽咗。你岳母第一次叫你個名，唔係「喂」。", e:{money:800, family:6, fame:2}, f:"livein_sign"},
+      {label:"問條件", tag:"談判", res:"條件係：以後屋企事你決定。你應承咗。", e:{family:8, money:400}, f:"livein_terms"},
+      {label:"拒絕，自己開舖", tag:"骨氣", res:"你走咗。三年後你間舖開到第三間。", e:{money:300, family:-4, sanity:6}, f:"livein_own"}
+    ]},
+  { id:"after_dragon", band:[21,31], req:{flags:["dragon_rage"]}, title:"佢帶咗人返嚟", where:"球場", scene:"alley",
+    text:"你當年打多咗一下嗰個人，帶咗四個人返嚟。\n\n佢話：「我學你。」",
+    narr:"球場冇其他人。",
+    sys:"提示：呢次係你自己教出嚟嘅。",
+    opts:[
+      {label:"再打", tag:"失控", res:"你打贏咗。你之後喺新聞見到其中兩個人。", e:{fame:6, chaos:12, sanity:-6}, f:"dragon_more"},
+      {label:"企定，講對唔住", tag:"認", res:"你講咗。佢哋四個都呆咗。", e:{sanity:8, fame:-2, family:2}, f:"dragon_sorry"},
+      {label:"走", tag:"避", res:"你走咗。佢哋追咗兩條街，冇追到。", e:{sanity:2, fame:-4}, f:"dragon_run"}
+    ]},
+  { id:"after_true", band:[21,31], req:{flags:["true_leave"]}, title:"你阿媽搵到你", where:"車站", scene:"hall",
+    text:"你當年轉身走，冇入大宅。\n\n十年後你阿媽喺車站認得你。",
+    narr:"佢手上攞住一張舊相。",
+    sys:"提示：相入面嗰個人係你。",
+    opts:[
+      {label:"認", tag:"回去", res:"你攬住佢。佢塊面濕晒。", e:{family:10, fame:2, sanity:4}, f:"true_heal"},
+      {label:"唔認", tag:"走", res:"你話認錯人。你上咗車，望住佢越嚟越細。", e:{family:-8, sanity:-6}, f:"true_deny"},
+      {label:"問佢當年點解唔認你", tag:"直球", res:"佢答：「因為我怕你唔係。」", e:{family:4, sanity:2}, f:"true_why"}
+    ]},
+  { id:"after_alt", band:[22,31], req:{flags:["alt_reveal"]}, title:"被你攤牌嗰個人", where:"寫字樓", scene:"office",
+    text:"你當年喺全層面前攤牌。佢而家係你最大客戶。\n\n佢話：「我唔介意，我介意你當日講咩。」",
+    narr:"佢祕書企喺門口，冇入嚟。",
+    sys:"提示：佢想聽你講多次。",
+    opts:[
+      {label:"道歉", tag:"低", res:"你道咗歉。佢加咗一倍訂單。", e:{money:800, fame:-2, sanity:2}, f:"alt_sorry"},
+      {label:"照原句講多次", tag:"硬", res:"你講咗。佢笑到拍檯，簽咗三年合約。", e:{money:600, fame:6, chaos:4}, f:"alt_repeat"},
+      {label:"加價", tag:"生意", res:"你加咗三成。佢照簽。", e:{money:1000, fame:2}, f:"alt_price"}
+    ]},
+  { id:"after_idol", band:[21,31], req:{flags:["idol_signed"]}, title:"合約到期", where:"宿舍", scene:"room",
+    text:"第七條到期。經理人遞新約，條款一樣。\n\n佢話：「你而家可以唔簽。」",
+    narr:"筆放喺檯面，冇人推。",
+    sys:"提示：你簽嗰年二十三歲。",
+    opts:[
+      {label:"簽", tag:"繼續", res:"你簽咗。你想講嘅嗰句話，又收返落肚。", e:{fame:8, money:600, sanity:-8}, f:"idol_sign2"},
+      {label:"唔簽", tag:"自由", res:"你冇簽。三個月後冇人再找你開工。", e:{fame:-6, money:-200, sanity:8}, f:"idol_free"},
+      {label:"自己開公司", tag:"翻身", res:"你用積蓄開咗一間。第一個簽嘅藝人，係你自己。", e:{money:-600, fame:10, sanity:-2}, f:"idol_own"}
+    ]},
+  { id:"after_lawyer", band:[22,31], req:{flags:["lawyer_won"]}, title:"佢出咗嚟", where:"法院外", scene:"office",
+    text:"你當年打贏官司放咗嗰個人。佢出嚟第一件事係搵你。\n\n佢話：「多謝。我而家想告返你。」",
+    narr:"佢企喺樓梯口，唔怕鏡頭。",
+    sys:"提示：你當年唔敢望佢。",
+    opts:[
+      {label:"聽佢講完", tag:"聽", res:"佢講咗一個鐘。你聽完，發現佢講嘅係真。", e:{sanity:-6, fame:4, money:-200}, f:"lawyer_hear"},
+      {label:"拒絕，叫佢入稟", tag:"冷", res:"你叫佢入稟。官司打咗兩年，你贏咗。", e:{money:400, fame:6, sanity:-8}, f:"lawyer_suit"},
+      {label:"反告返佢", tag:"狠", res:"你反告。佢破產。你之後冇再接刑事案。", e:{money:600, fame:-4, chaos:8}, f:"lawyer_counter"}
+    ]},
+  { id:"after_feng", band:[22,31], req:{flags:["feng_sell"]}, title:"嗰家人出事", where:"客戶屋企", scene:"hall",
+    text:"你當年收錢做法事嗰家人，真係出事。\n\n佢個仔搵上門，攞住你當年張單。",
+    narr:"張單上面有你簽名。",
+    sys:"提示：你當年話「救得到」。",
+    opts:[
+      {label:"認，退錢", tag:"認", res:"你退咗雙倍，仲幫佢做咗場法事。", e:{money:-800, fame:4, sanity:4}, f:"feng_refund"},
+      {label:"話係佢自己嘅問題", tag:"推", res:"你推得乾淨。佢喺網上寫咗篇文。", e:{fame:-8, chaos:6, money:200}, f:"feng_blame"},
+      {label:"免費幫佢三年", tag:"贖", res:"你應承咗。三年後佢介紹咗三十個客畀你。", e:{money:-300, fame:8, family:4}, f:"feng_redeem"}
+    ]},
+  { id:"after_anchor", band:[22,31], req:{flags:["anchor_honest"]}, title:"你講咗唔知", where:"直播室", scene:"office",
+    text:"你當年直播講「我唔知」。\n\n今日同一條片被翻出嚟，網上話你係唯一講真話嘅人。",
+    narr:"製作人叫你趁熱做一個專訪。",
+    sys:"提示：你可以再講一次。",
+    opts:[
+      {label:"借勢做專訪", tag:"順勢", res:"專訪爆紅。你之後主持一個講真話嘅節目。", e:{fame:12, money:400, chaos:4}, f:"anchor_show"},
+      {label:"低調，唔回應", tag:"淡", res:"你冇回應。熱度三日後散。", e:{fame:-2, sanity:6}, f:"anchor_quiet"},
+      {label:"再講一次真話", tag:"真", res:"你喺直播講咗一件冇人講過嘅事。電視台下咗架。", e:{fame:6, chaos:10, sanity:4}, f:"anchor_risk"}
+    ]},
+  { id:"after_guard", band:[22,31], req:{flags:["guard_quit"]}, title:"舊老闆電話", where:"街", scene:"alley",
+    text:"你辭職三年。今日佢打嚟，冇講原因。\n\n只講咗一個地址。",
+    narr:"你把電話握住，冇應承。",
+    sys:"提示：嗰個地址係你當年擋槍嘅地方。",
+    opts:[
+      {label:"去", tag:"回去", res:"你去到，發現佢一個人坐喺度，冇保鑣。", e:{fame:4, money:600, family:2}, f:"guard_back"},
+      {label:"唔去", tag:"斷", res:"你冇去。第二日報紙有你老闆個名。", e:{sanity:-4, fame:-2}, f:"guard_no"},
+      {label:"報警，叫佢自己去", tag:"界線", res:"警察去咗。你之後冇再收過佢電話。", e:{sanity:6, fame:2}, f:"guard_police"}
+    ]},
+  { id:"after_student", band:[21,31], req:{flags:["student_cut"]}, title:"你阿爸住院", where:"醫院", scene:"hospital",
+    text:"你當年話「我唔係為你考」。\n\n今日醫院打嚟，話你阿爸想見你。",
+    narr:"病房門口有張椅，冇人坐。",
+    sys:"提示：你手上有份未簽嘅文件。",
+    opts:[
+      {label:"去見佢", tag:"回去", res:"你坐咗兩個鐘。佢講咗一句：「你考得幾好。」", e:{family:10, sanity:6}, f:"student_meet"},
+      {label:"唔去", tag:"斷", res:"你冇去。三日後你收到佢份遺囑。", e:{family:-10, money:600, sanity:-6}, f:"student_skip"},
+      {label:"叫阿妹去", tag:"推", res:"阿妹去咗。佢之後唔再同你講嘢。", e:{family:-6, sanity:2}, f:"student_push"}
+    ]}
 
 ];
 

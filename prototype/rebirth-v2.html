@@ -84,7 +84,7 @@ footer{max-width:680px;margin:22px auto 0;font-size:11px;color:var(--muted);text
 </head>
 <body>
 <main class="wrap" id="app"></main>
-<footer>v2 · 16 地方 × 20 人設 × 4 開局 · 27 個場面任抽 10 · 33 個事件</footer>
+<footer>v2 · 16 地方 × 20 人設 × 4 開局 · <span id="fcScene">–</span> 個場面任抽 10 · <span id="fcEv">–</span> 個事件</footer>
 <script src="events-data.js"></script>
 <script src="scenes-data.js"></script>
 <script>
@@ -242,6 +242,32 @@ function finalBeat(){
     text:f.text, narr:f.narr, sys:f.sys, opts:f.opts, stage:"結局" };
 }
 
+// 跟進場面要「事隔幾年」先返嚟：旗標種落嗰年要記住
+const CHAIN_GAP = {
+  after_tea:4, after_fired:6, after_sister:4, after_rev:5, after_tao:4, after_swap:6,
+  after_lotus:4, after_spite:6, after_healer:4, after_prince:6, after_livein:4, after_dragon:5,
+  after_true:7, after_alt:4, after_idol:5, after_lawyer:5, after_feng:6, after_anchor:5,
+  after_guard:4, after_student:7
+};
+// 呢個場面要等幾多年（有旗標先算；冇旗標 = null）
+function chainRef(S, sc){
+  if(!sc.req || !sc.req.flags) return null;
+  let a = null;
+  sc.req.flags.forEach(function(f){
+    const v = S.flagAge && S.flagAge[f];
+    if(v != null && (a === null || v > a)) a = v;
+  });
+  return a;
+}
+function effBand(S, sc){
+  const ref = chainRef(S, sc);
+  if(ref === null) return [sc.band[0], sc.band[1]];
+  const want = ref + (CHAIN_GAP[sc.id] || 4);
+  // 安全閘：就算等夠年都過咗 band 上限，都留最後一年，唔會變成永遠唔出現
+  const lo = Math.max(sc.band[0], Math.min(want, sc.band[1]));
+  return [lo, sc.band[1]];
+}
+
 // 每一集行到先抽：冇鎖匙，嗰件事唔會出現
 function drawNext(){
   const S = state;
@@ -259,11 +285,18 @@ function drawNext(){
 
   const pool = window.SD_SCENES || [];
   const open = pool.filter(function(sc){
-    return !S.used[sc.id] && meetsReq(sc, S) && sc.band[0] <= hi && sc.band[1] >= lo;
+    if(S.used[sc.id] || !meetsReq(sc, S)) return false;
+    const eb = effBand(S, sc);
+    return eb[0] <= eb[1] && eb[0] <= hi && sc.band[1] >= lo;
   });
 
-  // 1) 你之前揀過嘅事，佢會返嚟（跟進場面優先）
-  let sc = open.filter(function(x){ return x.req && x.req.flags; })[0];
+  // 1) 你之前揀過嘅事，佢會返嚟（最先種落嗰件排先）
+  let sc = null;
+  const ch = open.filter(function(x){ return x.req && x.req.flags; });
+  if(ch.length){
+    ch.sort(function(a,b){ return (chainRef(S,a) || 0) - (chainRef(S,b) || 0); });
+    sc = ch[0];
+  }
   // 2) 人設專屬
   if(!sc) sc = open.filter(function(x){ return x.sig === S.id.trope.id; })[0];
   // 3) 其餘
@@ -279,14 +312,16 @@ function drawNext(){
 
   if(!sc){ S.stage++; S.slot = 0; return drawNext(); }
 
-  const ageLo = Math.max(lo, sc.band[0]);
-  const ageHi = Math.min(hi, sc.band[1]);
+  const eb = effBand(S, sc);
+  const ref = chainRef(S, sc);
+  const ageLo = Math.max(lo, eb[0]);
+  const ageHi = Math.min(hi, eb[1]);
   const age = ageLo + Math.floor(Math.random() * Math.max(1, ageHi - ageLo + 1));
 
   S.used[sc.id] = true;
   S.beats.push({ ep:S.beats.length + 1, age:age, title:sc.title, where:sc.where, scene:sc.scene,
     text:sc.text, narr:sc.narr, sys:sc.sys, opts:sc.opts, stage:st.name,
-    chain: !!(sc.req && sc.req.flags) });
+    chain: !!(sc.req && sc.req.flags), since: (ref === null ? 0 : Math.max(0, age - ref)) });
 
   S.slot++;
   if(S.slot >= st.n){ S.stage++; S.slot = 0; }
@@ -755,7 +790,7 @@ function startRun(){
     family: pct(50 + tr.fam),
     sanity: pct(60 + m.sanity),
     chaos: pct(18 + m.chaos),
-    chars: {}, flags: {}, love: 0, log: [], final: null, usedEv: {}, evCount: 0
+    chars: {}, flags: {}, flagAge: {}, love: 0, log: [], final: null, usedEv: {}, evCount: 0
   };
   state.beats.push(bornBeat(idcard));
   drawNext();
@@ -787,7 +822,7 @@ function renderBorn(){
         '<button class="cta" id="go">就係佢，開始</button>'+
         '<button class="ghost" id="reroll"'+(rerolls<=0?' disabled':'')+'>重新投胎（剩 '+rerolls+' 次）</button>'+
       '</div>'+
-      '<p class="note">16 個地方 × 20 個人設 × 4 種開局 = 1280 種身世。33 個短劇事件、11 個配角、8 個結局。</p>'+
+      '<p class="note">16 個地方 × 20 個人設 × 4 種開局 = 1280 種身世。'+(window.SD_SCENES||[]).length+' 個場面、'+EV.length+' 個短劇事件、11 個配角、'+Object.keys(ENDINGS).length+' 個結局。</p>'+
     '</div>';
   document.getElementById('go').onclick = startRun;
   const rb = document.getElementById('reroll');
@@ -804,7 +839,7 @@ function renderEp(){
         '<span class="fcap">'+esc(SCENE_FOR[b.scene]||"")+' · 第 '+b.ep+' 集</span></div>'+
       itemsHtml(S)+
       (memoLine() ? '<div class="stats" style="border-bottom:none;padding-bottom:0;margin-bottom:6px"><span style="color:var(--muted)">記得：'+esc(memoLine())+'</span></div>' : '')+
-      '<div class="kicker">'+(b.chain?'<span class="chip" style="border-color:var(--accent2);color:#e7bcc4;margin-right:6px">跟進</span>':'')+'第 '+b.ep+' 集 · '+b.age+' 歲'+(b.stage?' · '+b.stage:'')+(isFinal?' · 大結局':'')+'</div>'+
+      '<div class="kicker">'+(b.chain?'<span class="chip" style="border-color:var(--accent2);color:#e7bcc4;margin-right:6px">跟進'+(b.since?'・'+b.since+' 年後':'')+'</span>':'')+'第 '+b.ep+' 集 · '+b.age+' 歲'+(b.stage?' · '+b.stage:'')+(isFinal?' · 大結局':'')+'</div>'+
       '<h1 style="font-size:24px;margin-bottom:10px">'+esc(b.title)+'</h1>'+
       statsHtml()+
       '<p class="scene">'+esc(fill(b.text, id).replace("{回想}", memoLine()))+'</p>'+
@@ -853,7 +888,7 @@ function chooseBeat(i){
     });
   }
   if(o.love) S.love += o.love;
-  if(o.f) S.flags[o.f] = true;
+  if(o.f){ S.flags[o.f] = true; S.flagAge[o.f] = b.age; }
   if(b.ep === 12) S.final = i;
   S.log.push({ep:b.ep, title:b.title, choice:fill(o.label, S.id)});
 
@@ -949,7 +984,7 @@ function chooseEvent(e, i){
   const o = e.o[i];
   state.usedEv[e.id] = true;
   const d = applyEffects(o.e);
-  if(o.f) state.flags[o.f] = true;
+  if(o.f){ state.flags[o.f] = true; state.flagAge[o.f] = state.age; }
   const fl = o.f ? flagLabel(o.f) : "";
   state.log.push({ep:state.ep, title:"場外："+e.n, choice:o.x});
 
@@ -1033,8 +1068,13 @@ function renderEnd(){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
+(function(){
+  const scN = document.getElementById('fcScene'), evN = document.getElementById('fcEv');
+  if(scN) scN.textContent = (window.SD_SCENES || []).length;
+  if(evN) evN.textContent = EV.length;
+})();
 renderBorn();
-window.__proto = { state: () => state, EV, ENDINGS, drawNext: drawNext, SD: window.SD_SCENES };
+window.__proto = { state: () => state, EV, ENDINGS, drawNext: drawNext, SD: window.SD_SCENES, chainRef: chainRef, effBand: effBand };
 })();
 </script>
 </body>
