@@ -18,8 +18,8 @@ window.SD_SCENES = [
     opts:[
       {label:"即場簽一張支票畀佢", tag:"霸總", res:"佢望住張支票，再望住你：「你係咪有病？」", e:{money:-300, fame:-2}, f:"tissue"},
       {label:"送一粒鑽石", tag:"狗血", res:"佢吞咗粒鑽石。救護車嚟嗰陣，你第一次覺得心痛。", e:{fame:4, family:-2}, f:"tissue"},
-      {label:"記住佢個名，唔出聲", tag:"深情", res:"你記住咗。二十年後你會後悔自己當時冇講嘢。", e:{family:2}, f:"tissue", love:1},
-      {label:"接過紙巾，再遞返一張畀佢", tag:"溫柔", res:"你哋互相抹鼻。全班同學覺得你哋有病。", e:{family:4, fame:-1}, f:"tissue", love:1}
+      {label:"記住佢個名，唔出聲", tag:"深情", res:"你記住咗。二十年後你會後悔自己當時冇講嘢。", e:{family:2}, f:"tissue", g:["tissue"], love:1},
+      {label:"接過紙巾，再遞返一張畀佢", tag:"溫柔", res:"你哋互相抹鼻。全班同學覺得你哋有病。", e:{family:4, fame:-1}, f:"tissue", g:["tissue"], love:1}
     ]},
   { id:"audition", band:[4,11], title:"第一次上鏡", where:"片場", scene:"corridor",
     text:"你阿爸安排你拍一個廣告。導演話：「企定，笑，唔好講嘢。」\n\n你企咗四個鐘。",
@@ -145,7 +145,7 @@ window.SD_SCENES = [
       {label:"派畀員工", tag:"洗白", res:"全公司叫你老闆。你阿爸話你唔識做生意。", e:{fame:8, money:-400, family:4}},
       {label:"捐晒出去，唔留名", tag:"怪", res:"報紙寫「神秘善長」。你阿媽話：「你係咪傻？」", e:{fame:10, money:-600, sanity:6}, f:"anon"}
     ]},
-  { id:"reunion", band:[21,27], title:"舊同學聚會", where:"會所", scene:"banquet",
+  { id:"reunion", band:[21,27], req:{items:["tissue"]}, title:"舊同學聚會", where:"會所", scene:"banquet",
     text:"中學同學聚會。當年撞跌你杯咖啡嗰個，而家坐你對面。\n\n佢話：「我其實想同你講對唔住。」",
     narr:"全檯靜咗。",
     sys:"提示：呢個人會記住你點答。",
@@ -155,7 +155,7 @@ window.SD_SCENES = [
       {label:"要佢當眾道歉三次", tag:"羞辱", res:"佢照做。全檯人之後冇再約你。", e:{fame:4, family:-8, chaos:6}},
       {label:"幫佢介紹份工", tag:"提攜", res:"佢做咗你公司嘅人。三年後佢救咗你一單生意。", e:{money:200, family:4}, f:"hiredold"}
     ]},
-  { id:"chairman", band:[18,24], title:"主席位", where:"集團總部", scene:"office",
+  { id:"chairman", band:[18,24], req:{items:["company"]}, title:"主席位", where:"集團總部", scene:"office",
     text:"你坐上主席位。第一個決定：集團要裁三千人。\n\n會議室得你一個。窗外落雨。",
     narr:"會議室得你一個。窗外落雨。",
     sys:"提示：呢個決定會跟你到最後一集。",
@@ -165,7 +165,7 @@ window.SD_SCENES = [
       {label:"宣佈集團轉做短劇平台", tag:"中二", res:"全城覺得你癲。半年後，全城都在拍短劇。", e:{money:200, fame:10}, f:"drama"},
       {label:"宣佈總部搬去你屋企樓下", tag:"荒謬", res:"全城記者去到你屋企樓下。你阿媽好開心。", e:{family:6, fame:6, chaos:4}}
     ]},
-  { id:"engagement", band:[21,26], title:"訂婚宴", where:"{城}會所", scene:"banquet",
+  { id:"engagement", band:[21,26], req:{tags:["rich"]}, title:"訂婚宴", where:"{城}會所", scene:"banquet",
     text:"你阿爸幫你訂咗婚。對方係另一個家族嘅女，你未見過。\n\n今晚就見。你可以帶另一個人去。",
     narr:"今晚就見。你可以帶另一個人去。",
     sys:"提示：宴會廳有十七部手機在直播。",
@@ -175,7 +175,7 @@ window.SD_SCENES = [
       {label:"帶一個窮朋友出席", tag:"狗血", res:"你阿爸塊面由紅變白。你朋友反而同佢傾得好好。", e:{family:-6, fame:8}, f:"poorPublic"},
       {label:"台上宣佈：我要收購你間公司", tag:"霸總", res:"對方阿爸心臟病發。你阿爸第一次拍手。", e:{fame:10, family:-6, money:400}}
     ]},
-  { id:"charity", band:[24,30], title:"慈善晚宴", where:"酒店宴會廳", scene:"banquet",
+  { id:"charity", band:[24,30], req:{tags:["rich"]}, title:"慈善晚宴", where:"酒店宴會廳", scene:"banquet",
     text:"你係晚宴主禮嘉賓。主持人介紹你：「一個由零開始嘅傳奇。」\n\n全場拍手。你阿爸坐第一排。",
     narr:"主持人講完，燈光打喺你身上。",
     sys:"提示：呢晚嘅捐款數字會上報紙。",
@@ -195,7 +195,7 @@ window.SD_SCENES = [
       {label:"即刻攤牌，開記招", tag:"硬碰", res:"你喺病床開咗個記者會：「我知邊個做。」", e:{fame:10, family:-10}},
       {label:"叫醫生幫你寫一份假報告", tag:"心機", res:"報告寫你失憶。你自己睇咗三次，笑咗。", e:{fame:2, chaos:8}, f:"fakeReport"}
     ]},
-  { id:"interview", band:[25,31], title:"專訪", where:"直播室", scene:"office",
+  { id:"interview", band:[25,31], req:{tags:["rich"]}, title:"專訪", where:"直播室", scene:"office",
     text:"記者問：「你覺得你成功，靠实力定靠屋企？」\n\n鏡頭對住你，直播。",
     narr:"鏡頭紅燈亮住。",
     sys:"提示：呢條片會掛熱搜一整日。",
@@ -205,7 +205,7 @@ window.SD_SCENES = [
       {label:"答：靠你", tag:"反問", res:"你反問記者。全場笑咗，訪問片段爆紅。", e:{fame:8, sanity:2}, f:"quotable"},
       {label:"離場", tag:"耍大牌", res:"直播中你起身走。主持呆咗十秒。", e:{fame:-4, chaos:8, family:-2}}
     ]},
-  { id:"board", band:[26,32], title:"董事會", where:"總部頂樓", scene:"office2",
+  { id:"board", band:[26,32], req:{items:["company"]}, title:"董事會", where:"總部頂樓", scene:"office2",
     text:"你阿妹召開緊急董事會，話你精神有問題，要求你交出主席位。\n\n她坐喺長桌對面，位置係你以前坐嘅。",
     narr:"你阿妹坐喺你以前個位，笑住望住你。",
     sys:"警告：宿主信任度下降。建議：唔好再扮失憶。",
@@ -215,7 +215,7 @@ window.SD_SCENES = [
       {label:"同佢合作，一人一半", tag:"成熟", res:"你哋簽咗份合同。第七條：任何一方唔准死。", e:{family:10, fame:2}, f:"pact"},
       {label:"提議：我哋兩個一齊拆咗間公司", tag:"瘋", res:"你阿妹第一次笑到收唔到聲。", e:{family:4, chaos:10, money:-400}}
     ]},
-  { id:"broke", band:[28,33], title:"破產", where:"辦公室", scene:"office",
+  { id:"broke", band:[28,33], req:{items:["company"]}, title:"破產", where:"辦公室", scene:"office",
     text:"會計話你知：三日後，你乜都冇。\n\n你辦公室啲傢俬已經有人落訂。",
     narr:"會計走咗之後，間房好靜。",
     sys:"提示：你可以保住一樣嘢。",
@@ -225,7 +225,7 @@ window.SD_SCENES = [
       {label:"保住員工嘅糧", tag:"傻", res:"你賣咗錶、車、同最後一架鋼琴。員工一個都冇走。", e:{money:-900, family:6, fame:6}, f:"paidstaff"},
       {label:"走佬", tag:"逃生", res:"你買咗張機票，冇同任何人講。", e:{fame:-8, family:-10, money:200, sanity:-6}, f:"flee"}
     ]},
-  { id:"wish", band:[27,33], title:"系統", where:"你自己間房", scene:"room",
+  { id:"wish", band:[27,33], req:{any:["system"]}, title:"系統", where:"你自己間房", scene:"room",
     text:"你耳邊把聲，第一次講完整句：\n\n「任務：放棄你所有財產，換一個願望。限時三十秒。」",
     narr:"你把聲講完之後，間房靜到聽到雪櫃聲。",
     sys:"係我。我一直都在。",
@@ -456,6 +456,36 @@ window.SD_SCENES = [
       {label:"撕咗佢", tag:"放過", res:"你撕咗。三年後你喺街上見到第一個名，你點頭，佢點頭。", e:{sanity:8, family:4, fame:-2}, f:"rev_burn"},
       {label:"寫埋第二個名", tag:"決心", res:"你寫到第七個名。你之後每一步都係照住呢張紙行。", e:{fame:8, chaos:8, sanity:-6}, f:"rev_list"},
       {label:"寄一份畀每個人", tag:"宣戰", res:"你寄咗。第二日，全城都知你要還。", e:{fame:12, family:-6, chaos:10}, f:"rev_war"}
+    ]}
+,
+
+  /* ---------- 同一個地點，兩條入場路 ---------- */
+  { id:"shop_card", band:[18,32], req:{items:["black_card"]}, title:"名店", where:"珠寶店", scene:"shop",
+    text:"你著普通衫入珠寶店。店員由上而下望你一次：「呢邊嘅嘢，你可能睇唔啱。」\n\n你袋入面有一張黑卡。",
+    narr:"店員已經轉身，準備招呼下一個客人。",
+    sys:"提示：你手上有張卡，佢未見過。",
+    opts:[
+      {label:"拍卡，買起全店", tag:"霸總", res:"你刷卡買晒成間舖。店員企喺門口，唔知應唔應該笑。", e:{money:-1200, fame:12, chaos:6}, f:"card_bought", g:["store"]},
+      {label:"買最平嗰件，然後多謝佢", tag:"體面", res:"你買咗一隻最平嘅戒指，戴到而家。店員之後每次見到你都鞠躬。", e:{money:-100, fame:6, sanity:4}, f:"card_gentle", g:["ring"]},
+      {label:"乜都唔買，記住佢個名", tag:"忍", res:"你記住咗。三年後，佢嚟你公司見工。", e:{fame:2, sanity:2}, f:"card_memory"}
+    ]},
+  { id:"shop_cold", band:[16,30], req:{tags:["poor"]}, title:"名店・被趕", where:"珠寶店", scene:"shop",
+    text:"你企喺櫥窗前面。店員行出嚟：「唔好意思，呢度唔係展覽館。」\n\n你袋入面乜都冇。",
+    narr:"玻璃反光，照到你個樣。",
+    sys:"提示：呢一刻你會記住好多年。",
+    opts:[
+      {label:"道歉，行出去", tag:"低頭", res:"你行出去，企喺對面街望咗十分鐘。", e:{sanity:-6, fame:-2}, f:"shop_shame"},
+      {label:"話：我將來會買起你間舖", tag:"立誓", res:"店員笑咗。你記住呢個笑聲。", e:{sanity:-2, fame:4, chaos:2}, f:"shop_vow"},
+      {label:"企喺門口，等佢趕你第二次", tag:"倔", res:"佢報警。警察嚟到，問你想點。你話：「睇嘢。」", e:{fame:6, chaos:6, sanity:-4}, f:"shop_stand"}
+    ]},
+  { id:"board_war", band:[24,32], req:{items:["company","black_card"]}, title:"兩個鎖匙", where:"董事會", scene:"office2",
+    text:"董事會要你交權。你冇講嘢，先放咗兩樣嘢上檯：\n\n公司印章，同埋一張黑卡。",
+    narr:"全場冇人敢伸手。",
+    sys:"提示：有錢唔夠，要兩樣一齊。",
+    opts:[
+      {label:"兩樣都唔收，叫佢哋投票", tag:"膽", res:"票數 6 比 5。你贏一票。", e:{fame:10, money:-200, chaos:4}, f:"board_win"},
+      {label:"用黑卡買走反對派嘅股份", tag:"錢", res:"你買咗三個人。第四個自己走咗。", e:{money:-1000, fame:8, family:-4}, f:"board_buy"},
+      {label:"兩樣都放低，行出去", tag:"走", res:"你走出會議室。冇人追。你喺樓梯坐咗一個鐘。", e:{fame:-8, sanity:6, family:2}, f:"board_walk"}
     ]}
 
 ];
