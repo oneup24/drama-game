@@ -469,7 +469,7 @@ window.SD_SCENES = [
       {label:"買最平嗰件，然後多謝佢", tag:"體面", res:"你買咗一隻最平嘅戒指，戴到而家。店員之後每次見到你都鞠躬。", e:{money:-100, fame:6, sanity:4}, f:"card_gentle", g:["ring"]},
       {label:"乜都唔買，記住佢個名", tag:"忍", res:"你記住咗。三年後，佢嚟你公司見工。", e:{fame:2, sanity:2}, f:"card_memory"}
     ]},
-  { id:"shop_cold", band:[16,30], req:{tags:["poor"]}, title:"名店・被趕", where:"珠寶店", scene:"shop",
+  { id:"shop_cold", band:[16,30], req:{tags:["poor"], notItems:["black_card"]}, title:"名店・被趕", where:"珠寶店", scene:"shop",
     text:"你企喺櫥窗前面。店員行出嚟：「唔好意思，呢度唔係展覽館。」\n\n你袋入面乜都冇。",
     narr:"玻璃反光，照到你個樣。",
     sys:"提示：呢一刻你會記住好多年。",
@@ -486,6 +486,63 @@ window.SD_SCENES = [
       {label:"兩樣都唔收，叫佢哋投票", tag:"膽", res:"票數 6 比 5。你贏一票。", e:{fame:10, money:-200, chaos:4}, f:"board_win"},
       {label:"用黑卡買走反對派嘅股份", tag:"錢", res:"你買咗三個人。第四個自己走咗。", e:{money:-1000, fame:8, family:-4}, f:"board_buy"},
       {label:"兩樣都放低，行出去", tag:"走", res:"你走出會議室。冇人追。你喺樓梯坐咗一個鐘。", e:{fame:-8, sanity:6, family:2}, f:"board_walk"}
+    ]}
+,
+
+  /* ---------- 跟進場面：你之前揀過，所以佢返嚟 ---------- */
+  { id:"after_fired", band:[21,31], req:{flags:["fired_old"]}, title:"佢返嚟", where:"對面街", scene:"office",
+    text:"三年前你簽名炒咗嗰個人，而家坐喺你對面。\n\n佢開咗一間公司，做你嘅對手。佢帶咗一份文件。",
+    narr:"佢把文件推過檯面，冇講嘢。",
+    sys:"提示：呢份文件係你當年簽嗰份。",
+    opts:[
+      {label:"問佢：你想點", tag:"直球", res:"佢話：「我想你簽多次。」你睇完，發現係合作書。", e:{money:400, fame:4, sanity:2}, f:"fired_together"},
+      {label:"買起佢間公司", tag:"霸總", res:"你出價。佢笑咗，簽咗。第二日佢冇再返工。", e:{money:-800, fame:8, family:-4}, f:"fired_bought"},
+      {label:"向佢道歉", tag:"認", res:"你講咗。佢呆咗好耐，然後話：「我等咗三年。」", e:{sanity:8, family:4, fame:-2}, f:"fired_sorry"}
+    ]},
+  { id:"after_tea", band:[22,31], req:{flags:["tea_true"]}, title:"佢仲記得", where:"咖啡店", scene:"banquet",
+    text:"你喺咖啡店見到嗰個天台上面嘅人。\n\n佢望住你，講：「你當年講嗰個秘密，我冇同人講過。」",
+    narr:"佢面前有兩杯咖啡。",
+    sys:"提示：你當年講嘅係真話。",
+    opts:[
+      {label:"坐低，講多次", tag:"真", res:"你講咗。佢聽完，話：「我知。」", e:{family:8, sanity:6}, love:2, f:"tea_again"},
+      {label:"問佢：你信我嗎", tag:"反問", res:"佢答：「我信你講嘅嘢，唔信你個人。」", e:{sanity:-2, fame:2}, f:"tea_doubt"},
+      {label:"走，唔認得佢", tag:"逃", res:"你行出去。佢冇叫住你。", e:{sanity:-6, family:-4}, f:"tea_fled"}
+    ]},
+  { id:"after_sister", band:[23,31], req:{flags:["sister_line"]}, title:"佢第一次問你", where:"屋企", scene:"dining",
+    text:"細佬難得返嚟食飯。佢放低筷子，問：\n\n「你當年話唔夠錢，係唔係其實好嬲？」",
+    narr:"全檯都停咗。",
+    sys:"提示：你答咩，佢都會記住。",
+    opts:[
+      {label:"答：嬲，但你係我細佬", tag:"真", res:"佢喊咗。你阿媽第一次冇講「你係家姐」。", e:{family:10, sanity:4}, f:"sister_truth"},
+      {label:"答：唔嬲，我應該", tag:"撐", res:"佢鬆一口氣。你之後繼續供佢。", e:{family:6, money:-400, sanity:-4}, f:"sister_again"},
+      {label:"答：我而家都係唔夠", tag:"界線", res:"佢低頭食飯。第二日佢搵咗份工。", e:{family:2, money:200, sanity:6}, f:"sister_work"}
+    ]},
+  { id:"after_rev", band:[23,31], req:{flags:["rev_burn"]}, title:"第一個名", where:"街上", scene:"alley",
+    text:"你喺街上遇到名單上面第一個名。\n\n佢瘦咗好多，手上攞住外賣袋。",
+    narr:"佢認得你，停低咗。",
+    sys:"提示：你撕咗嗰張紙，但你仲記得。",
+    opts:[
+      {label:"點頭，行過", tag:"放過", res:"你哋擦身而過。你回頭望，佢都喺度望。", e:{sanity:8, fame:2}, f:"rev_pass"},
+      {label:"請佢食飯", tag:"怪", res:"你哋食咗兩個鐘。佢講咗當年點解要出賣你。", e:{sanity:6, family:4, money:-100}, f:"rev_dinner"},
+      {label:"問佢要唔要返嚟做", tag:"用", res:"佢答：「你唔怕我再一次？」你答：「我怕。」", e:{money:200, fame:4, chaos:4}, f:"rev_hire"}
+    ]},
+  { id:"after_tao", band:[22,31], req:{flags:["tao_seen"]}, title:"佢再出現", where:"舊樓", scene:"alley",
+    text:"你返到嗰楝舊樓。樓梯燈已經換咗，但佢仲喺度。\n\n佢講：「你上次冇幫我。」",
+    narr:"樓梯好靜，連風聲都冇。",
+    sys:"提示：呢次你要決定幫唔幫。",
+    opts:[
+      {label:"幫佢", tag:"擔", res:"你應承咗。之後三年你每個月都上嚟一次。", e:{sanity:-4, fame:8, money:-200}, f:"tao_help"},
+      {label:"問佢想要咩", tag:"談判", res:"佢講咗一個名。你查完之後，發現係你自己。", e:{sanity:-8, chaos:8, fame:2}, f:"tao_self"},
+      {label:"封咗個樓梯口", tag:"絕", res:"你叫工人封咗。第二日封條被人撕開。", e:{sanity:4, chaos:6}, f:"tao_seal"}
+    ]},
+  { id:"after_swap", band:[24,31], req:{flags:["fake_swap"]}, title:"報告被翻出", where:"家族會議", scene:"hall",
+    text:"有人翻出當年嗰份 DNA 報告。\n\n紙邊有換過嘅痕跡。",
+    narr:"全廳人望住你阿媽。",
+    sys:"提示：你當年換咗樣本。",
+    opts:[
+      {label:"認，話係自己換", tag:"認", res:"你講完，你阿媽跌低咗杯。你阿爸冇出聲。", e:{family:-10, fame:-4, sanity:6}, f:"swap_confess"},
+      {label:"話係化驗所出錯", tag:"推", res:"你推得乾淨。化驗所被查咗半年。", e:{family:4, chaos:8, money:-300}, f:"swap_blame"},
+      {label:"離開家族，唔再解釋", tag:"走", res:"你行出去。冇人追。你之後用自己個姓。", e:{family:-8, fame:6, money:-200}, f:"swap_leave"}
     ]}
 
 ];

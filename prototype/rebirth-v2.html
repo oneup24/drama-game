@@ -118,6 +118,8 @@ function meetsReq(sc, S){
   if(r.items && !r.items.every(function(k){ return hasItem(S, k); })) return false;
   if(r.tags && !r.tags.every(function(t){ return tagLine(S).indexOf(t) >= 0; })) return false;
   if(r.any && !r.any.some(function(k){ return hasItem(S, k) || tagLine(S).indexOf(k) >= 0; })) return false;
+  if(r.flags && !r.flags.every(function(k){ return !!(S.flags && S.flags[k]); })) return false;
+  if(r.notItems && r.notItems.some(function(k){ return hasItem(S, k); })) return false;
   return true;
 }
 function initialItems(id){
@@ -260,7 +262,11 @@ function drawNext(){
     return !S.used[sc.id] && meetsReq(sc, S) && sc.band[0] <= hi && sc.band[1] >= lo;
   });
 
-  let sc = open.filter(function(x){ return x.sig === S.id.trope.id; })[0];
+  // 1) 你之前揀過嘅事，佢會返嚟（跟進場面優先）
+  let sc = open.filter(function(x){ return x.req && x.req.flags; })[0];
+  // 2) 人設專屬
+  if(!sc) sc = open.filter(function(x){ return x.sig === S.id.trope.id; })[0];
+  // 3) 其餘
   if(!sc && open.length) sc = pick(open);
 
   if(!sc){
@@ -279,7 +285,8 @@ function drawNext(){
 
   S.used[sc.id] = true;
   S.beats.push({ ep:S.beats.length + 1, age:age, title:sc.title, where:sc.where, scene:sc.scene,
-    text:sc.text, narr:sc.narr, sys:sc.sys, opts:sc.opts, stage:st.name });
+    text:sc.text, narr:sc.narr, sys:sc.sys, opts:sc.opts, stage:st.name,
+    chain: !!(sc.req && sc.req.flags) });
 
   S.slot++;
   if(S.slot >= st.n){ S.stage++; S.slot = 0; }
@@ -797,7 +804,7 @@ function renderEp(){
         '<span class="fcap">'+esc(SCENE_FOR[b.scene]||"")+' · 第 '+b.ep+' 集</span></div>'+
       itemsHtml(S)+
       (memoLine() ? '<div class="stats" style="border-bottom:none;padding-bottom:0;margin-bottom:6px"><span style="color:var(--muted)">記得：'+esc(memoLine())+'</span></div>' : '')+
-      '<div class="kicker">第 '+b.ep+' 集 · '+b.age+' 歲'+(b.stage?' · '+b.stage:'')+(isFinal?' · 大結局':'')+'</div>'+
+      '<div class="kicker">'+(b.chain?'<span class="chip" style="border-color:var(--accent2);color:#e7bcc4;margin-right:6px">跟進</span>':'')+'第 '+b.ep+' 集 · '+b.age+' 歲'+(b.stage?' · '+b.stage:'')+(isFinal?' · 大結局':'')+'</div>'+
       '<h1 style="font-size:24px;margin-bottom:10px">'+esc(b.title)+'</h1>'+
       statsHtml()+
       '<p class="scene">'+esc(fill(b.text, id).replace("{回想}", memoLine()))+'</p>'+
