@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我重生咗入短劇世界 · v2 完整版</title>
+<style>
+:root{
+  --ink:#140506; --paper:#fff7e8; --paper2:#e8d4c4; --accent:#8c1d3c; --accent2:#b8324f;
+  --gold:#f2c14e; --sage:#6f9a7a; --muted:#a8877a; --line:rgba(255,246,233,.14);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(1000px 520px at 82% -12%, rgba(140,29,60,.42), transparent 62%),
+    radial-gradient(760px 420px at -12% 112%, rgba(242,193,78,.10), transparent 60%),
+    var(--ink);
+  color:var(--paper);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  line-height:1.75; min-height:100vh; padding:24px 16px 60px;
+}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;z-index:0;
+  background-image:radial-gradient(rgba(255,255,255,.7) .5px, transparent .5px);background-size:4px 4px}
+.wrap{max-width:680px;margin:0 auto;position:relative;z-index:1}
+.kicker{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin-bottom:8px}
+h1{font-family:"Songti TC","Noto Serif TC",serif;font-size:clamp(26px,6.4vw,40px);line-height:1.14;margin:0 0 10px}
+h1 em{font-style:normal;color:var(--gold)}
+.lede{color:var(--paper2);font-size:14.5px;margin:0 0 16px}
+.card{background:linear-gradient(165deg,rgba(58,13,24,.72),rgba(20,5,6,.93));border:1px solid var(--line);
+  border-radius:16px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.45);overflow:hidden}
+.card + .card{margin-top:14px}
+
+/* pixel frame */
+.frame{position:relative;margin:-18px -18px 14px;border-bottom:1px solid var(--line);background:#0b0304}
+.frame canvas{display:block;width:100%;max-width:460px;margin:0 auto;height:auto;image-rendering:pixelated;image-rendering:crisp-edges}
+.frame .fcap{position:absolute;left:10px;bottom:8px;font-family:ui-monospace,monospace;font-size:10px;
+  letter-spacing:.22em;color:rgba(255,247,232,.66);text-shadow:0 1px 3px #000}
+.frame .fscan{position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(180deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);opacity:.35}
+
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted);border-bottom:1px solid var(--line);
+  padding-bottom:9px;margin-bottom:10px}
+.stats b{color:var(--paper2);font-weight:600}
+.scene{font-size:15px;color:#f0e2d5;white-space:pre-line;margin:0 0 4px}
+.opt{width:100%;text-align:left;background:rgba(255,247,232,.045);border:1px solid var(--line);color:var(--paper);
+  border-radius:12px;padding:12px 14px;font-size:14px;cursor:pointer;transition:.15s;font-family:inherit;
+  display:flex;flex-direction:column;gap:3px;line-height:1.5;margin-bottom:9px}
+.opt:hover{border-color:var(--gold);background:rgba(242,193,78,.09);transform:translateY(-1px)}
+.opt .tag{font-size:10px;letter-spacing:.2em;color:var(--gold);font-family:ui-monospace,monospace}
+.opt em{font-style:normal;font-size:12px;color:var(--muted)}
+.sys{margin:14px 0 0;padding:9px 12px;border-left:2px solid var(--sage);background:rgba(111,154,122,.09);
+  font-size:12px;color:#c9d8c9;border-radius:0 8px 8px 0}
+.sys::before{content:"系統  ";font-family:ui-monospace,monospace;letter-spacing:.14em;font-size:10px;color:var(--sage)}
+.narr{margin:14px 0 0;padding:9px 12px;border-left:2px solid rgba(242,193,78,.7);background:rgba(242,193,78,.06);font-size:12.5px;color:#e6d6b4;border-radius:0 8px 8px 0}
+.narr::before{content:"旁白  ";font-family:ui-monospace,monospace;letter-spacing:.14em;font-size:10px;color:var(--gold)}
+.evt{margin:14px 0 0;padding:9px 12px;border-left:2px solid var(--accent2);background:rgba(184,50,79,.10);
+  font-size:12px;color:#e7bcc4;border-radius:0 8px 8px 0}
+.evt::before{content:"場外  ";font-family:ui-monospace,monospace;letter-spacing:.14em;font-size:10px;color:var(--accent2)}
+.cta{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;border:none;
+  padding:13px 24px;border-radius:999px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;
+  box-shadow:0 10px 28px rgba(140,29,60,.45)}
+.cta:hover{background:var(--accent2)}
+.ghost{background:transparent;color:var(--paper);border:1px solid var(--line);padding:11px 18px;border-radius:999px;
+  cursor:pointer;font-size:13px;font-family:inherit}
+.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.identity div{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed rgba(255,246,233,.09);font-size:13.5px}
+.identity div:last-child{border-bottom:none}
+.identity span{flex:0 0 48px;color:var(--muted);font-size:11.5px;letter-spacing:.08em;padding-top:2px}
+.identity b{font-weight:600}
+.identity b small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+.chip{font-size:11.5px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--paper2)}
+.chip.up{border-color:rgba(111,154,122,.5);color:#b6d3bd}
+.chip.down{border-color:rgba(184,50,79,.5);color:#e7a7b4}
+.deltas{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 2px}
+.rank{font-family:"Songti TC","Noto Serif TC",serif;font-size:32px;line-height:1.1;color:var(--gold);margin:0}
+.endname{font-size:18px;font-weight:700;margin:2px 0 8px}
+.list{margin:8px 0 0;padding-left:18px;font-size:12.5px;color:var(--muted);line-height:1.85}
+.list b{color:var(--paper2);font-weight:600}
+.note{font-size:11.5px;color:var(--muted);margin:12px 0 0}
+footer{max-width:680px;margin:22px auto 0;font-size:11px;color:var(--muted);text-align:center;position:relative;z-index:1}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<footer>v2 完整版 · 16 地方 × 20 人設 × 4 開局 · 33 個事件 × 99 個選項</footer>
+<script src="events-data.js"></script>
+<script>
+(function(){
+'use strict';
+const EV = window.SD_EVENTS || [];
+
+// ================= 地方 × 人設 × 開局 =================
+const REGIONS = [ { "id": "hk", "place": "香港", "city": "半山", "unit": "億（港幣）", "base": 8800, "sur": [ "霍", "顧", "陸", "沈", "封", "靳" ], "given": [ "以琛", "景深", "執言", "寒川", "北辰" ], "women": [ "婉", "映雪", "珮瑤", "曼青", "亦柔" ], "father": [ "集團主席", "前黑幫大佬", "退休影帝", "城中首富" ], "mother": [ "前影后", "失蹤十年嘅女人", "二房", "每年只見你一次嘅名媛" ], "sister": [ "你阿妹，但唔係親生", "你阿妹，其實係臥底", "你阿妹，本來係你未婚妻" ], "poor": [ "阿寶", "小滿", "家俊" ], "ins": [ "你阿爸喺深水埗有個舖頭，招牌寫住「集團總部」。", "的士司機認得你，拒收車費，然後問你借錢。", "你阿媽叫你陪佢去街市，記者影到你揀菜。" ] }, { "id": "tw", "place": "台灣", "city": "台北", "unit": "億（台幣）", "base": 6000, "sur": [ "陳", "林", "黃", "張", "蔡" ], "given": [ "建宏", "志明", "冠宇", "柏翰", "子毅" ], "women": [ "淑芬", "雅婷", "怡君", "品妤", "美玲" ], "father": [ "電子廠老闆", "前立委", "廟口地主", "連鎖手搖飲創辦人" ], "mother": [ "前歌仔戲當家", "菜市場女王", "管住全家保險嘅女人" ], "sister": [ "你阿妹，考上咗公務員", "你阿妹，其實係家族會計", "你阿妹，成日幫你收爛攤" ], "poor": [ "阿明", "小美", "阿宏" ], "ins": [ "你阿爸嘅競選車播住你個名。", "阿媽幫你喺廟求咗三張平安符。", "全家族喺騎樓食飯，電視播住你。" ] }, { "id": "jp", "place": "日本", "city": "東京", "unit": "億日圓", "base": 7000, "sur": [ "藤原", "橘", "源", "黑田", "西園寺" ], "given": [ "蓮", "湊", "悠真", "晴人", "蒼" ], "women": [ "櫻", "美咲", "千鶴", "結衣", "凜" ], "father": [ "財閥當主", "前歌舞伎演員", "壽司老舖第三代", "養鯉魚嘅男人" ], "mother": [ "前寶塚女優", "茶道掌門", "一年只見你兩次嘅母親" ], "sister": [ "你阿妹，係家族指定繼承人", "你阿妹，離家出走咗三年", "你阿妹，其實識劍道" ], "poor": [ "小太郎", "花子", "健太" ], "ins": [ "家族會議要跪坐兩個鐘。", "你阿爸嘅秘書九十度鞠躬鞠咗三次。", "阿媽寄咗一箱蜜柑，冇寫字。" ] }, { "id": "kr", "place": "韓國", "city": "首爾", "unit": "億韓圜", "base": 3000, "sur": [ "朴", "金", "崔", "李", "鄭" ], "given": [ "志勳", "泰俊", "賢宇", "道允" ], "women": [ "智恩", "秀賢", "美娜", "允熙" ], "father": [ "財閥會長", "娛樂公司老闆", "每個禮拜換一次秘書長嘅人" ], "mother": [ "前女演員", "美術館館長", "掌握全家股份嘅女人" ], "sister": [ "你阿妹，練習生做到出道", "你阿妹，被安排同你爭位", "你阿妹，知你好多秘密" ], "poor": [ "民俊", "小恩", "泰宇" ], "ins": [ "你阿妹嘅粉絲見面會，門票比你公司發佈會貴。", "家族聚餐要影相，你企第三排。", "記者問你對「財閥」嘅睇法。你答：「我唔知，我係財閥。」" ] }, { "id": "th", "place": "泰國", "city": "曼谷", "unit": "億泰銖", "base": 5000, "sur": [ "素帕", "塔納", "查亞", "納林", "佩奇" ], "given": [ "阿南", "塔溫", "吉拉", "納隆", "沙坤" ], "women": [ "蓮", "夢", "娜", "蘇妲", "琵雅" ], "father": [ "珠寶商", "前拳王", "榴槤大王", "有六個老婆嘅男人" ], "mother": [ "前泰劇女主角", "夜市老闆娘", "識落降頭嘅女人" ], "sister": [ "你阿妹，做過小沙彌", "你阿妹，其實係拳館老闆", "你阿妹，識講四種語言" ], "poor": [ "小南", "阿蜜", "乃猜" ], "ins": [ "你阿爸帶你去廟拜，順便同和尚講生意。", "全家人喺水上市場食早餐。", "阿媽話你塊面有鬼，要貼金箔。" ] }, { "id": "vn", "place": "越南", "city": "胡志明市", "unit": "億越南盾", "base": 4000, "sur": [ "阮", "陳", "黎", "范", "武" ], "given": [ "明", "雄", "德", "光", "俊" ], "women": [ "蘭", "香", "玉", "梅", "秋" ], "father": [ "咖啡出口商", "前軍官", "地產商", "有五個兄弟管地皮嘅人" ], "mother": [ "河粉老舖老闆娘", "前歌手", "管住全村紅白事嘅女人" ], "sister": [ "你阿妹，考咗國家獎學金", "你阿妹，幫你打理工廠", "你阿妹，其實訂咗婚" ], "poor": [ "阿明", "小蘭", "阿德" ], "ins": [ "你阿爸用電單車載你巡舖。", "全家人蹲喺門口食河粉。", "阿媽幫你相親，對方帶埋阿婆。" ] }, { "id": "in", "place": "印度", "city": "孟買", "unit": "億盧比", "base": 3200, "sur": [ "夏爾馬", "辛格", "查特吉", "帕特爾", "古普塔" ], "given": [ "拉吉", "阿俊", "維克拉姆", "桑傑", "阿米特" ], "women": [ "米拉", "普里亞", "阿妮塔", "莎米拉" ], "father": [ "香料商人", "寶萊塢製片", "IT 公司創辦人", "有五個表親管財務嘅老闆" ], "mother": [ "前選美冠軍", "家族廟宇嘅主祭", "禮拜煮七日唔同咖喱嘅女人" ], "sister": [ "你阿妹，屋企幫佢安排咗相親", "你阿妹，劍橋畢業但被要求嫁人", "你阿妹，其實係家族律師" ], "poor": [ "拉朱", "小薇", "阿尼爾" ], "ins": [ "你阿媽安排咗相親，對方帶咗十二個親戚嚟。", "你阿爸問你幾時結婚。你今年三歲。", "全村人喺你屋企門口跳舞，慶祝你考到第一。" ] }, { "id": "id", "place": "印尼", "city": "雅加達", "unit": "億印尼盾", "base": 4500, "sur": [ "蘇托", "維拉", "哈迪", "普特拉", "薩普" ], "given": [ "阿貢", "巴尤", "迪馬", "艾文", "里安" ], "women": [ "莎莉", "德維", "阿玉", "妮雅" ], "father": [ "棕櫚園主", "前羽毛球國手", "電子商貿老闆", "有兩個家族要養嘅人" ], "mother": [ "蠟染布商", "前新聞主播", "管住全村嫁娶嘅女人" ], "sister": [ "你阿妹，識做三種蠟染", "你阿妹，喺新加坡做銀行", "你阿妹，其實係你爸嘅司機" ], "poor": [ "阿迪", "小莎", "布迪" ], "ins": [ "開齋節全家族坐滿一屋。", "你阿爸嘅司機同時係你表哥。", "阿媽嘅蠟染賣到去巴黎。" ] }, { "id": "ae", "place": "中東", "city": "迪拜", "unit": "億迪拉姆", "base": 9900, "sur": [ "阿勒薩尼", "阿勒馬克圖姆", "哈桑", "法爾西" ], "given": [ "哈立德", "法赫德", "奧馬爾", "賽義夫" ], "women": [ "萊拉", "諾拉", "薩拉", "瑪雅" ], "father": [ "石油部長", "地產集團主席", "皇室顧問", "養鷹嘅男人" ], "mother": [ "珠寶設計師", "前黎巴嫩歌手", "管住成個家族基金嘅女人" ], "sister": [ "你阿妹，騎馬贏過你", "你阿妹，喺倫敦讀完書唔肯返", "你阿妹，簽咗一份你唔知嘅合約" ], "poor": [ "阿卜杜", "小娜", "優素福" ], "ins": [ "你阿爸帶你去看鷹。佢話鷹比你聽話。", "家族喺沙漠露營，帳篷入面有 Wi-Fi 同冷氣。", "你阿媽嘅珠寶拍賣，成交價高過你間公司。" ] }, { "id": "af", "place": "非洲", "city": "拉各斯", "unit": "億奈拉", "base": 4000, "sur": [ "奧孔科沃", "阿德巴約", "門薩", "恩萬科", "奧比" ], "given": [ "阿德", "奇迪", "科菲", "塔伊", "埃米爾" ], "women": [ "阿瑪拉", "恩戈齊", "奇卡", "阿比" ], "father": [ "部落酋長", "石油部長", "手機支付公司老闆", "有七個長老幫佢開會嘅人" ], "mother": [ "布料市場女王", "教會唱詩班領唱", "管住全村婚禮嘅女人" ], "sister": [ "你阿妹，全村最識講價", "你阿妹，喺倫敦讀法律", "你阿妹，其實係你爸嘅接班人" ], "poor": [ "阿約", "小巴", "奇瑪" ], "ins": [ "村裡嘅長老開咗三個鐘會，結論係：「由佢。」", "你阿媽嘅布料生意，比你家集團更賺錢。", "停電四個鐘，成個家族坐喺露台食飯。" ] }, { "id": "br", "place": "巴西", "city": "聖保羅", "unit": "億雷亞爾", "base": 5500, "sur": [ "席爾瓦", "桑托斯", "奧利維拉", "蘇薩", "利馬" ], "given": [ "若昂", "佩德羅", "盧卡斯", "馬特烏斯", "拉斐爾" ], "women": [ "瑪麗亞", "安娜", "茱莉亞", "貝雅", "卡門" ], "father": [ "咖啡莊園主", "前足球員", "牧場大王", "有兩隊足球隊嘅人" ], "mother": [ "森巴舞老師", "前電視劇女星", "管住整個街區嘉年華嘅女人" ], "sister": [ "你阿妹，踢波贏過你", "你阿妹，喺聖保羅讀醫", "你阿妹，其實訂咗婚三次" ], "poor": [ "小若", "卡卡", "比比" ], "ins": [ "你阿爸帶你去球場，順便買起咗球隊。", "全家喺嘉年華跳足三日。", "阿媽話你跳舞似木頭。" ] }, { "id": "mx", "place": "墨西哥", "city": "墨西哥城", "unit": "億披索", "base": 4800, "sur": [ "埃爾南德斯", "加西亞", "門德斯", "羅哈斯" ], "given": [ "疊戈", "埃米利奧", "哈維爾", "安德烈斯" ], "women": [ "露西亞", "卡門", "伊莎貝爾", "羅莎" ], "father": [ "龍舌蘭酒廠主", "前肥皂劇製片", "有四個家族墓地嘅男人" ], "mother": [ "前肥皂劇女主角", "市場香料女王", "識通靈嘅女人" ], "sister": [ "你阿妹，識開槍", "你阿妹，喺電視台做編審", "你阿妹，其實係你爸嘅律師" ], "poor": [ "小疊", "露比", "胡安" ], "ins": [ "亡靈節全家擺咗你張相上檯。", "你阿爸嘅肥皂劇重播咗三十次。", "阿媽請咗靈媒幫你改名。" ] }, { "id": "ru", "place": "俄羅斯", "city": "莫斯科", "unit": "億盧布", "base": 6500, "sur": [ "伊萬諾夫", "斯米爾諾夫", "庫茲涅佐夫", "沃爾科夫" ], "given": [ "阿列克謝", "德米特里", "伊戈爾", "馬克西姆" ], "women": [ "安娜", "葉卡捷琳娜", "奧爾加", "斯薇塔" ], "father": [ "天然氣商人", "前冰球國手", "有兩個身份嘅男人" ], "mother": [ "前芭蕾舞首席", "美術館館長", "冬天去三次瑞士嘅女人" ], "sister": [ "你阿妹，打冰球", "你阿妹，喺倫敦讀書唔返", "你阿妹，識三個國家嘅法律" ], "poor": [ "小安德烈", "娜塔莎", "伊戈爾" ], "ins": [ "零下二十度，全家喺陽台食雪糕。", "你阿爸嘅保鑣同時係佢表哥。", "阿媽逼你食早餐，食到第四輪。" ] }, { "id": "uk", "place": "英國", "city": "倫敦", "unit": "億英鎊", "base": 8000, "sur": [ "阿什福德", "彭布羅克", "霍華德", "卡特" ], "given": [ "亞歷山大", "亨利", "愛德華", "威廉" ], "women": [ "伊麗莎白", "瑪格麗特", "夏洛特", "艾蜜莉" ], "father": [ "老牌銀行主席", "沒落貴族", "前搖滾樂手", "有一座城堡但冇熱水嘅男人" ], "mother": [ "前舞台劇女演員", "拍賣行總監", "每年去三次非洲嘅女人" ], "sister": [ "你阿妹，騎馬贏過你", "你阿妹，喺牛津教書", "你阿妹，其實管住家族基金" ], "poor": [ "阿奇", "莉莉", "湯姆" ], "ins": [ "城堡漏水，全家用盆接。", "你阿爸講嘢有口音，記者聽唔明。", "阿媽叫你著西裝食早餐。" ] }, { "id": "us", "place": "美國", "city": "紐約", "unit": "億美元", "base": 9200, "sur": [ "范德堡", "羅斯", "布萊克", "海斯" ], "given": [ "傑克", "伊森", "諾亞", "盧卡斯" ], "women": [ "艾瑪", "奧莉維亞", "蘇菲", "葛蕾絲" ], "father": [ "對沖基金老闆", "前荷里活監製", "有兩本護照嘅男人" ], "mother": [ "前超模", "畫廊老闆", "擁有三間屋但唔住嘅女人" ], "sister": [ "你阿妹，讀法律", "你阿妹，做 startup", "你阿妹，其實同你爭遺產" ], "poor": [ "阿積", "莉莉", "查理" ], "ins": [ "家族感恩節要簽保密協議。", "你阿爸嘅律師多過你朋友。", "阿媽叫你上電視講兩句。" ] }, { "id": "fr", "place": "法國", "city": "巴黎", "unit": "億歐元", "base": 6000, "sur": [ "德拉克魯瓦", "莫雷爾", "勒費弗爾", "杜邦" ], "given": [ "安東", "路易", "加百列", "雨果" ], "women": [ "克萊爾", "瑪儂", "艾洛伊絲", "蘇菲" ], "father": [ "酒莊莊主", "前時裝設計師", "有三個情人嘅男人" ], "mother": [ "前電影女主角", "香水品牌創辦人", "每年罷工兩次嘅女人" ], "sister": [ "你阿妹，識品酒", "你阿妹，離家去咗畫畫", "你阿妹，其實係你爸公司嘅董事" ], "poor": [ "小路", "小艾", "皮耶" ], "ins": [ "全家食飯食咗四個鐘。", "你阿爸罷工都去，因為有鏡頭。", "阿媽話你衣著「有啲問題」。" ] }
+];
+
+const TROPES = [ { "id": "ceo", "name": "霸道總裁", "note": "你講嘢唔超過三個字，全世界都要讓路", "face": 14, "money": 12, "fam": -8, "wealth": 1.6, "honor": "少爺" }, { "id": "tea", "name": "綠茶", "note": "你笑得好甜，但你記得每一個人講過嘅每一句", "face": 4, "money": -8, "fam": 10, "wealth": 0.7, "honor": "小姐" }, { "id": "lotus", "name": "白蓮花", "note": "你真心相信世界係善良嘅，所以你成日被人利用", "face": -4, "money": -14, "fam": 14, "wealth": 0.4, "honor": "小姐" }, { "id": "spite", "name": "被退婚棄少", "note": "你乜都冇，只剩一口氣，同一份名單", "face": -10, "money": -20, "fam": -12, "wealth": 0.25, "honor": "少爺" }, { "id": "healer", "name": "隱世神醫", "note": "你唔收錢，但全城最有錢嘅人都排隊等你", "face": 6, "money": -6, "fam": 4, "wealth": 0.5, "honor": "神醫" }, { "id": "prince", "name": "穿越王爺", "note": "你本來係王爺，而家連身份證都冇", "face": 10, "money": 8, "fam": -4, "chaos": 6, "wealth": 1.2, "honor": "王爺" }, { "id": "livein", "name": "贅婿", "note": "你入贅豪門，全家當你係工人，直到你拎出真名", "face": -8, "money": -10, "fam": -6, "wealth": 0.2, "honor": "女婿" }, { "id": "dragon", "name": "龍傲天", "note": "你自帶背景音樂，任何人打你都反彈", "face": 12, "money": -4, "fam": -10, "chaos": 8, "wealth": 0.5, "honor": "少俠" }, { "id": "fakeheir", "name": "假千金", "note": "你活喺別人嘅身份裡面，仲要每年驗一次 DNA", "face": 6, "money": 10, "fam": -2, "sanity": -4, "wealth": 0.9, "honor": "小姐" }, { "id": "trueheir", "name": "真千金", "note": "你被調包二十年，返到嚟嗰日全家唔認你", "face": -6, "money": -12, "fam": 2, "wealth": 0.3, "honor": "小姐" }, { "id": "alt", "name": "馬甲大佬", "note": "你表面係實習生，實際上三間公司都係你", "face": -2, "money": 14, "fam": 0, "wealth": 1.4, "honor": "先生" }, { "id": "idol", "name": "頂流偶像", "note": "你有一千萬粉絲，同一個唔准你拍拖嘅合約", "face": 14, "money": 6, "fam": -6, "sanity": -8, "wealth": 1.1, "honor": "老師" }, { "id": "lawyer", "name": "冷面律師", "note": "你講每句話都留一手，包括「你好」", "face": 2, "money": 10, "fam": -2, "wealth": 1, "honor": "律師" }, { "id": "fengshui", "name": "風水大師", "note": "你睇得出每間屋嘅死位，包括自己屋企", "face": 2, "money": 4, "fam": 6, "sanity": 6, "wealth": 0.7, "honor": "大師" }, { "id": "anchor", "name": "新聞主播", "note": "你講咗三年「大家好」，觀眾以為你冇別嘅對白", "face": 8, "money": 2, "fam": 0, "wealth": 0.8, "honor": "主播" }, { "id": "bodyguard", "name": "保鑣", "note": "你擋過三粒子彈，但擋唔住你老細嘅婚約", "face": 0, "money": -4, "fam": -2, "sanity": 4, "wealth": 0.2, "honor": "阿頭" }, { "id": "student", "name": "學霸會長", "note": "你人生最大嘅敵係自己嘅成績表", "face": 6, "money": -8, "fam": 2, "wealth": 0.1, "honor": "會長" }, { "id": "sister", "name": "扶弟魔", "note": "你供咗個細佬讀完三個學位，佢而家話你唔夠體面", "face": -4, "money": -16, "fam": 12, "wealth": 0.3, "honor": "家姐" }, { "id": "taoist", "name": "道士", "note": "你識收鬼，但收唔到自己張租單", "face": 2, "money": -6, "fam": 4, "sanity": 10, "wealth": 0.3, "honor": "道長" }, { "id": "revenge", "name": "重生復仇者", "note": "你記得邊一年邊一日邊個人，然後你準備好晒", "face": 4, "money": -2, "fam": -6, "chaos": 10, "sanity": -6, "wealth": 1, "honor": "少爺" }
+];
+
+const MODES = [
+  {id:"plain", name:"普通人", note:"你冇前世、冇外掛、冇系統。你只有一次機會。", face:0, sanity:6, chaos:-4, ev:""},
+  {id:"rebirth", name:"重生", note:"你記得上一次係點死。你知邊個會出賣你。", face:4, sanity:-10, chaos:6, ev:"rebirth"},
+  {id:"cross", name:"穿越", note:"你由另一個世界跌落嚟，仲未搞清楚呢個世界嘅規矩。", face:-2, sanity:-4, chaos:12, ev:"cross"},
+  {id:"system", name:"系統", note:"你腦入面住咗一把聲。佢有任務，你有選擇。", face:2, sanity:-6, chaos:8, ev:"system"}
+];
+
+
+// ================= 前世：每一局都唔同 =================
+const PREV = {
+  plain: [],
+  rebirth: [
+    "你上一世係送外賣嘅，最後一單超時四十七分鐘，客人留言：「唔使上嚟，我已經唔想食。」你死於一部壞咗嘅電梯。",
+    "你上一世係的士司機，行咗三百萬公里。最後一日，你塞喺紅隧，塞到心臟停。",
+    "你上一世係銀行櫃員，數過十億現金。自己戶口永遠三位數。",
+    "你上一世係幼稚園老師，湊大過二百個細路。自己一個都冇。",
+    "你上一世係醫院清潔工，抹過一萬張病床。最後一張係自己嗰張。",
+    "你上一世係電腦維修員，整好過一千部機。死於一部永遠整唔好嘅。",
+    "你上一世係補習老師，教出三十個狀元。家長最後一句：「其實我哋請錯人。」"
+  ],
+  cross: [
+    "你上一刻仲喺古代。一杯毒酒落肚，醒返已經係產房。",
+    "你係邊關將軍，戰死沙場。再睜眼，天花板有燈。",
+    "你係宮女，被人推落井。爬出嚟嗰陣，已經換咗個世界。",
+    "你係書生，考試前夜猝死。醒返，有人叫你「少爺」。",
+    "你係一個小販，被馬車撞死。醒返，你阿媽喺床邊喊。",
+    "你係一個和尚，坐化嗰刻，聽到一把聲講：「換個地方。」"
+  ],
+  system: [
+    "你唔記得自己點死。你只記得有個介面問：「要唔要再玩一次？」你撳咗「是」。",
+    "你死於一場意外。然後有一把聲講：「你嘅人生已備份。」",
+    "你上一世係測試員，測到第三萬次，死於一個未寫完嘅功能。",
+    "你把聲話你已經死過七次。你記得其中一次。",
+    "你上一世係客服，處理投訴處理到死。系統話：「呢次畀你做主角。」",
+    "你冇前世。你係直接被寫出嚟嘅。"
+  ]
+};
+
+const TROPE_PREV = {
+  ceo:"你上一世係一個秘書，幫老闆安排過三千場飯局。死於幫老闆擋酒。",
+  tea:"你上一世係客服，接過四萬個電話，每個人都叫你「小姐」。死於一句「我唔係投訴」。",
+  lotus:"你上一世係義工，幫過無數人。最後一次幫人，係幫一個騙子搬屋。",
+  spite:"你上一世係婚禮攝影師，影過五百場婚禮。自己嗰場，冇人嚟。",
+  healer:"你上一世係藥房店員，賣咗三十年藥。自己病嗰陣，唔敢買。",
+  prince:"你上一世係太監，服侍過三個皇帝。死於一句「皇上英明」。",
+  livein:"你上一世係上門女婿，做咗二十年家務。離婚嗰日，戶口得返八蚊。",
+  dragon:"你上一世係武館助教，日日被人打。死於一次還手。",
+  fakeheir:"你上一世係替身演員，幫人擋過二百次鏡頭。死於一個冇人記得嘅鏡頭。",
+  trueheir:"你上一世係孤兒院職員，幫八十個細路搵過父母。自己嗰對，冇嚟接。",
+  alt:"你上一世係外賣平台客服，處理過十萬宗投訴。死於一個五星負評。",
+  idol:"你上一世係伴舞，企過一萬次第二排。死於一次冇人拍到嘅跌倒。",
+  lawyer:"你上一世係法律助理，寫過三千份合約。自己簽嘅最後一份，係出院紙。",
+  fengshui:"你上一世係裝修師傅，整過八百間屋。自己間屋，漏水漏到最後。",
+  anchor:"你上一世係天氣小姐，講過一萬次「明日有雨」。死於一個晴天。",
+  bodyguard:"你上一世係夜更保安，守過十二座大廈。死於幫人追賊。",
+  student:"你上一世係補習老師，教出三十個狀元。自己冇考過一次公開試。",
+  sister:"你上一世係大家姐，供兩個細佬讀完大學。死嗰日，佢哋喺外地。",
+  taoist:"你上一世係廟祝，幫人求咗三十年籤。自己求嗰支，係下下籤。",
+  revenge:"你上一世係被炒嘅員工，寫咗封三千字投訴信。冇人睇過。"
+};
+
+const SECRET = ["你唔係親生","你有上一世嘅記憶","你係系統揀中嘅人","你阿媽未死","你阿爸破產咗三次，你唔知","你個名係編劇改嘅"];
+const SYSGREET = ["「宿主，開機。」","「又一個。」","「天命已載入。宿主，唔好令我失望。」"];
+
+// ================= 十二集主線（每集四個選擇） =================
+const BEATS = [
+ {ep:1, age:0, title:"出生", where:"產房", scene:"ward",
+  text:"{前世塊}護士叫你「{稱}」。你阿爸{爸}企喺床邊，你阿媽{媽}仲未拔喉。旁邊個保溫箱，{妹}喺入面望住你。",
+  sys:"{greet}", narr:"{open}",
+  opts:[
+   {label:"用成年人嘅眼神望返你阿爸", tag:"穿越", res:"你阿爸退後半步，然後笑到喊：「呢個仔，識嘢。」", e:{fame:8, family:4}},
+   {label:"放聲大喊，扮一個正常嬰兒", tag:"扮豬", res:"全醫院鬆一口氣。三個月後，你已經用眼神同你阿爸傾完第一筆生意。", e:{fame:-3, money:400}},
+   {label:"舉高手，指住保溫箱", tag:"狗血", res:"{妹}喺保溫箱度對你笑。護士打咗個冷顫。", e:{fame:6, family:-4}, f:"sister"},
+   {label:"喊住叫佢一聲「爸爸」", tag:"煽情", res:"你阿爸當場崩潰。你阿媽話：「佢連自己個仔都認唔出。」", e:{family:8, fame:-2}}
+  ]},
+ {ep:2, age:3, title:"天才測試", where:"祖屋大廳", scene:"hall",
+  text:"家族為你安排咗第一個測試：背《孫子兵法》。你背咗《抖音熱門一百首》前三十秒。\n\n太爺坐喺正中，九十二歲，等你開口。",
+  sys:"任務：令全屋人相信你是天才。獎勵：未知。", narr:"九十二歲嘅太爺坐喺正中，等你開口。全屋人都在等你。",
+  opts:[
+   {label:"當場背真嘅，仲順手改咗兩句", tag:"開掛", res:"太爺聽完，把家傳玉璽交咗畀你。第二日，佢安心走咗。", e:{fame:10, family:2}},
+   {label:"扮蠢，流口水", tag:"扮豬", res:"家族放鬆咗對你嘅期待。你得到人生最珍貴嘅嘢：無人管。", e:{fame:-6, money:200}, f:"free"},
+   {label:"背到一半停低，問：『點解要爭？』", tag:"中二", res:"全場靜咗。你阿爸第一次覺得自己個仔有啲嘢。", e:{family:6, fame:2}},
+   {label:"問可唔可以背英文版", tag:"裝逼", res:"你背到莎士比亞版本。太爺懷疑自己請錯老師。", e:{fame:4, money:200}}
+  ]},
+ {ep:3, age:6, title:"一張紙巾", where:"幼稚園", scene:"school",
+  text:"隔籬位女仔遞咗張紙巾畀你。你塊面有鼻涕。\n\n你上一世，冇人遞過紙巾畀你。",
+  sys:"提示：呢個女仔會出現三次。呢次係第一次。", narr:"隔籬位女仔遞咗張紙巾畀你。你上一世冇人遞過。",
+  opts:[
+   {label:"即場簽一張支票畀佢", tag:"霸總", res:"佢望住張支票，再望住你：「你係咪有病？」", e:{money:-300, fame:-2}, f:"tissue"},
+   {label:"送一粒鑽石", tag:"狗血", res:"佢吞咗粒鑽石。救護車嚟嗰陣，你第一次覺得心痛。", e:{fame:4, family:-2}, f:"tissue"},
+   {label:"記住佢個名，唔出聲", tag:"深情", res:"你記住咗。二十年後你會後悔自己當時冇講嘢。", e:{family:2}, f:"tissue", love:1},
+   {label:"接過紙巾，再遞返一張畀佢", tag:"溫柔", res:"你哋互相抹鼻。全班同學覺得你哋有病。", e:{family:4, fame:-1}, f:"tissue", love:1}
+  ]},
+ {ep:4, age:12, title:"綁架", where:"貨車尾", scene:"truck",
+  text:"你被綁喺貨車尾，膠紙封口。綁匪除口罩——係你阿爸個司機。\n\n佢手震。你反而冷靜。",
+  sys:"任務：活住返去。失敗懲罰：刪檔。", narr:"綁匪手震。你反而冷靜。呢一刻冇人幫到你。",
+  opts:[
+   {label:"談判：我幫你加人工", tag:"談判", res:"佢真係考慮咗。你哋喺貨車尾傾咗兩個鐘合約條款，最後佢放你走，仲幫你開車門。", e:{fame:6, money:200}, f:"driver"},
+   {label:"扮窮，話自己只係司機個仔", tag:"扮豬", res:"佢信咗，仲請你食飯。你食完之後報警。", e:{fame:4, family:-2}},
+   {label:"反收買：我出雙倍", tag:"霸總", res:"佢收咗錢。三年後佢做咗你私人保鑣，救過你一次。", e:{money:-600, family:4}, f:"guard"},
+   {label:"同綁匪講：你老婆打過電話嚟", tag:"攻心", res:"佢手一鬆。你跳車，仲記得幫佢關門。", e:{fame:4, family:2, sanity:-4}}
+  ]},
+ {ep:5, age:16, title:"一杯咖啡", where:"校園走廊", scene:"corridor",
+  text:"一個窮學生撞跌你杯咖啡，濺到你件二十萬嘅西裝。全校靜晒，等緊你嗰一巴掌。\n\n呢一巴掌，會上熱搜。",
+  sys:"提示：全校三千人拎住手機。", narr:"全校靜晒，等緊你嗰一巴掌。",
+  opts:[
+   {label:"潑返佢", tag:"打臉", res:"你潑得比佢更準。全場拍手。你阿爸喺報紙見到，買起咗間學校。", e:{fame:8, family:-4, money:200}},
+   {label:"原諒佢，仲幫佢交學費", tag:"洗白", res:"全校話你扮嘢。三個月後佢考咗全年第一，企喺你隔籬。", e:{fame:-4, family:6}, f:"poor"},
+   {label:"捉住佢隻手，問佢叫咩名", tag:"狗血", res:"佢叫{窮}。你記住咗。你上一世都係咁樣識人。", e:{fame:-2, family:2}, f:"poor", love:2},
+   {label:"用西裝抹乾佢塊面", tag:"反差", res:"你件二十萬嘅西裝變成抹布。全校傳咗三個月。", e:{family:5, fame:3}}
+  ]},
+ {ep:6, age:18, title:"一份報告", where:"書房", scene:"study",
+  text:"你阿爸叫你入書房。佢遞咗一份 DNA 報告。\n\n你唔係親生。",
+  sys:"任務：決定你要唔要呢個姓。", narr:"你阿爸遞咗份報告過嚟。你唔係親生。",
+  opts:[
+   {label:"驗多次，驗到係為止", tag:"執著", res:"你驗咗七次。第七次嗰份報告，簽名係你阿爸自己。", e:{fame:6, family:-6, money:-200}},
+   {label:"認，繼續做少爺", tag:"現實", res:"你阿爸拍你膊頭。你哋兩個都知，呢件事以後唔會再提。", e:{family:8, fame:-2}, f:"keepName"},
+   {label:"離家，自己創業", tag:"逆襲", res:"你拎住一張卡走。卡入面有八千億，你阿爸冇停過你。", e:{money:400, family:-8}, f:"selfmade"},
+   {label:"問佢：你其實想我係唔係親生", tag:"直球", res:"你阿爸沉默咗一分鐘，然後講：「我想。」", e:{family:10, money:-400}}
+  ]},
+ {ep:7, age:20, title:"主席位", where:"集團總部", scene:"office",
+  text:"你坐上主席位。第一個決定：集團要裁三千人。\n\n會議室得你一個。窗外落雨。",
+  sys:"提示：呢個決定會跟你到最後一集。", narr:"會議室得你一個。窗外落雨。",
+  opts:[
+   {label:"裁，全部裁", tag:"霸總", res:"股價升 18%。三千個家庭嘅燈，當晚同時熄咗。", e:{money:1000, family:-2, fame:4, chaos:6}, f:"layoff"},
+   {label:"全部加薪，錢我出", tag:"洗白", res:"你賣咗兩架私人飛機。股東罵咗你三個鐘，員工叫你老闆。", e:{money:-800, family:8, fame:6}},
+   {label:"宣佈集團轉做短劇平台", tag:"中二", res:"全城覺得你癲。半年後，全城都在拍短劇。", e:{money:200, fame:10}, f:"drama"},
+   {label:"宣佈總部搬去你屋企樓下", tag:"荒謬", res:"全城記者去到你屋企樓下。你阿媽好開心。", e:{family:6, fame:6, chaos:4}}
+  ]},
+ {ep:8, age:22, title:"訂婚宴", where:"{城}會所", scene:"banquet",
+  text:"你阿爸幫你訂咗婚。對方係另一個家族嘅女，你未見過。\n\n今晚就見。你可以帶另一個人去。",
+  sys:"提示：宴會廳有十七部手機在直播。", narr:"今晚就見。你可以帶另一個人去。",
+  opts:[
+   {label:"照訂，門當戶對", tag:"現實", res:"你喺宴會上第一次見到佢。佢同你講嘅第一句：「我唔會愛你。」", e:{money:800, family:4, fame:2}},
+   {label:"當場逃婚", tag:"甩門", res:"你由二樓跳落泳池。全城記者追咗你三條街。", e:{fame:6, family:-8, money:-200}, f:"runaway"},
+   {label:"帶{窮}出席", tag:"狗血", res:"你阿爸塊面由紅變白。{窮}反而同佢傾得好好。", e:{family:-6, fame:8}, f:"poorPublic"},
+   {label:"台上宣佈：我要收購你間公司", tag:"霸總", res:"對方阿爸心臟病發。你阿爸第一次拍手。", e:{fame:10, family:-6, money:400}}
+  ]},
+ {ep:9, age:25, title:"失憶", where:"醫院", scene:"hospital",
+  text:"你撞車。醒返之後，醫生話你失憶。\n\n你其實記得晒——記得撞你嗰架車係邊個嘅。",
+  sys:"任務：唔好畀人知你記得。", narr:"你其實記得晒。問題係，你要唔要扮唔記得？",
+  opts:[
+   {label:"真失憶，乜都扮唔記得", tag:"逃避", res:"你放低咗好多事。包括你阿妹做過嘅事。", e:{family:-2, fame:-4, sanity:6}, f:"amnesia"},
+   {label:"扮失憶，暗中查", tag:"懸疑", res:"查到第三日，你發現撞你嗰架車，登記喺你阿妹名下。", e:{fame:6, sanity:-4}, f:"truth"},
+   {label:"即刻攤牌，開記招", tag:"硬碰", res:"你喺病床開咗個記者會：「我知邊個做。」", e:{fame:10, family:-10}},
+   {label:"叫醫生幫你寫一份假報告", tag:"心機", res:"報告寫你失憶。你自己睇咗三次，笑咗。", e:{fame:2, chaos:8}, f:"fakeReport"}
+  ]},
+ {ep:10, age:28, title:"董事會", where:"總部頂樓", scene:"office2",
+  text:"你阿妹召開緊急董事會，話你精神有問題，要求你交出主席位。\n\n她坐喺長桌對面，位置係你以前坐嘅。",
+  sys:"警告：宿主信任度下降。建議：唔好再扮失憶。", narr:"你阿妹坐喺你以前個位，笑住望住你。",
+  opts:[
+   {label:"反擊，公開佢嘅 DNA", tag:"打臉", res:"你投影咗份報告上大螢幕。{妹}冇否認，佢只係笑。", e:{fame:10, family:-10}, f:"war"},
+   {label:"讓位，去環遊世界", tag:"放手", res:"你交出印章，買咗一張單程機票。你阿妹喺你背後講：「多謝。」", e:{family:6, fame:-6, money:-200}},
+   {label:"同佢合作，一人一半", tag:"成熟", res:"你哋簽咗份合同。第七條：任何一方唔准死。", e:{family:10, fame:2}, f:"pact"},
+   {label:"提議：我哋一齊拆咗間公司", tag:"瘋", res:"你阿妹第一次笑到收唔到聲。", e:{family:4, chaos:10, money:-400}}
+  ]},
+ {ep:11, age:30, title:"系統", where:"你自己間房", scene:"room",
+  text:"你耳邊把聲，第一次講完整句：\n\n「任務：放棄你所有財產，換一個願望。限時三十秒。」",
+  sys:"係我。我一直都在。", narr:"你把聲講完之後，間房靜到聽到雪櫃聲。",
+  opts:[
+   {label:"放棄，換一個願望", tag:"開掛", res:"你戶口清零。你把聲講：「願望已記錄。」你唔知自己許咗乜。", e:{money:-3000, fame:6}, f:"wish"},
+   {label:"談判：我要兩個願望", tag:"談判", res:"沉默咗七秒。然後：「……批准。你呢個人類，有啲嘢。」", e:{money:-400, fame:4}, f:"wish2"},
+   {label:"無視佢，繼續做人", tag:"拒絕", res:"你把聲冇再出現。你突然覺得間屋好靜。", e:{fame:-2, family:2, sanity:8}, f:"ignore"},
+   {label:"問系統：你係邊個", tag:"中二", res:"沉默咗三十秒。然後：「我係你上一世嘅客人。」", e:{fame:2, sanity:-6}, f:"who"}
+  ]},
+ {ep:12, age:33, title:"最後一集", where:"天台", scene:"rooftop",
+  text:"最後一集。編劇、系統、你阿妹、你阿爸，同埋那個遞紙巾嘅女仔，全部企喺同一個場景。\n\n你要揀一個結尾。",
+  sys:"提示：呢個選擇唔可以撤銷。", narr:"所有人企喺同一個場景。冇人走開。",
+  opts:[
+   {label:"宣佈呢個世界由今日起歸我", tag:"王朝", res:"", e:{fame:10}},
+   {label:"放低一切，同{窮}走", tag:"真愛", res:"", e:{family:10, money:-1000}},
+   {label:"接受系統嘅願望，消失喺呢個世界", tag:"飛升", res:"", e:{}, f:"ascend"},
+   {label:"乜都唔做，等世界自己收尾", tag:"留白", res:"", e:{sanity:10}}
+  ]}
+];
+
+const ENDINGS = {
+  immortal:{name:"永生", sub:"你唔會老", text:"你把願望用咗喺一件好簡單嘅事：唔好死。\n\n全城換咗三代人，你仲係嗰個樣。你企喺自己嘅雕像下面，睇住有人喺度影相。你已經唔記得自己原本姓乜。"},
+  rise:{name:"飛升", sub:"你穿咗出去", text:"你由呢個世界嘅天花板穿出去，去到一個連編劇都未寫過嘅地方。\n\n那裡冇集團、冇董事會、冇 DNA 報告。只有一片白，同埋一把聲問你：「你想唔想再嚟一次？」"},
+  recycle:{name:"系統回收", sub:"測試完成", text:"你把聲講：「測試完成。」\n\n然後你嘅記憶被壓縮成一個 12KB 嘅檔案，檔名係你個名加一個號碼。下一個宿主開機嗰陣，你會變成佢耳邊嗰句「宿主，開機」。"},
+  love:{name:"真愛", sub:"你放棄咗一切", text:"你簽咗轉讓書，同{窮}開咗間茶餐廳，位於舊區，招牌係手寫嘅。\n\n全城最貴嘅一杯奶茶賣二十八蚊。你以前一個鐘賺得比呢間舖一年多。你笑得好大聲。"},
+  dynasty:{name:"王朝", sub:"你贏晒", text:"你統一咗全城，再無對手。\n\n慶功宴上你望住成個廳，發現冇一個人係因為你而嚟。你舉杯，全場靜咗三秒，然後一齊拍手。你突然好想返去六歲嗰個幼稚園。"},
+  broke:{name:"都市傳說", sub:"你冇錢，但全城記得你", text:"你瞓喺天橋底，用報紙蓋住塊面。報紙上面有你。\n\n有個細路行過，指住你問阿媽：「呢個係咪嗰個一巴掌嘅人？」你喺報紙下面笑咗。"},
+  written:{name:"被寫死", sub:"收視 4.8", text:"編劇話你人氣跌，第十二集寫你死於一場車禍。\n\n你死嗰場戲拍咗三次，導演話你死得唔夠靚。字幕升起嗰刻，全城都在食飯。"},
+  void:{name:"空白", sub:"你冇出現過", text:"你乜都冇做，所以乜都冇發生。\n\n第十二集播完，字幕升起，冇人記得呢個角色叫乜名。系統喺你耳邊講：「第一次見到有人咁樣輸。」"},
+  family:{name:"一家人", sub:"你贏咗，然後交返出去", text:"你簽完最後一份文件，把主席位交畀你阿妹。\n\n你阿爸第一次冇叫你「少爺」，叫咗你個名。晚飯桌上多咗一雙筷子，你阿媽裝湯裝到滿瀉。"},
+  chaos:{name:"全城大亂", sub:"冇人搞得清發生咩事", text:"你所到之處，消息都會自己長腳。\n\n有人話你死咗，有人話你結咗婚，有人話你係三個人。你冇否認過任何一樣。第十二集播出嗰晚，全城停電，只有你間屋有燈。"}
+};
+
+// ================= 工具 =================
+const app = document.getElementById('app');
+const ARCHIVE = 'rebirth2_archive_v1';
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const clamp = (n,lo,hi) => Math.max(lo, Math.min(hi, Math.round(n)));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pct = n => clamp(n, 0, 100);
+
+const CHARS = {
+  loyal_assistant:{name:"忠實助理"}, toxic_bestie:{name:"綠茶閨蜜"}, rude_colleague:{name:"刁難同事"},
+  gossipy_neighbor:{name:"八卦鄰居"}, cunning_butler:{name:"老狐狸管家"}, spirit_neighbor:{name:"通靈鄰居"},
+  ex_new_partner:{name:"前任新歡"}, sharp_tongue_doctor:{name:"毒舌醫生"}, fortune_teller:{name:"算命老闆"},
+  cute_child:{name:"萌娃"}, superstitious_elder:{name:"迷信長輩"}
+};
+
+let state = null, idcard = null, rerolls = 1, fx = null;
+
+function newIdentity(){
+  const r = pick(REGIONS), t = pick(TROPES), m = pick(MODES);
+  const sur = pick(r.sur), given = pick(r.given);
+  const maleLeft = r.given.filter(g => g !== given);
+  const women = r.women.slice();
+  const mName = women.splice(Math.floor(Math.random()*women.length),1)[0];
+  const sName = women.length ? women.splice(Math.floor(Math.random()*women.length),1)[0] : mName;
+  const pool = (PREV[m.id] || PREV.rebirth).concat(TROPE_PREV[t.id] ? [TROPE_PREV[t.id]] : []);
+  const greet = pick(SYSGREET);
+  return {
+    region:r, trope:t, mode:m, surname:sur, given:given,
+    wealth: Math.round(r.base * t.wealth * (m.id==="plain"?1:1.35)),
+    father:{name:sur + (maleLeft.length?pick(maleLeft):given), role:pick(r.father)},
+    mother:{name:mName, role:pick(r.mother)},
+    sister:{name:sName, rel:pick(r.sister)},
+    poor: pick(r.poor), secret: pick(SECRET), greet: greet,
+    prev: pick(pool),
+    open: m.id === "system" ? greet : "你張開眼。呢個世界等緊你開口。"
+  };
+}
+
+function fill(text, id){
+  return String(text)
+    .replace(/\{爸\}/g, id.father.name).replace(/\{媽\}/g, id.mother.name)
+    .replace(/\{妹\}/g, id.sister.name).replace(/\{窮\}/g, id.poor)
+    .replace(/\{城\}/g, id.region.city).replace(/\{地方\}/g, id.region.place)
+    .replace(/\{稱\}/g, id.trope.honor).replace(/\{greet\}/g, id.greet)
+    .replace(/\{open\}/g, id.open)
+    .replace(/\{前世塊\}/g, id.mode.id === "plain" ? "" : (id.prev + "\n\n呢一世，"));
+}
+
+const faceWord = v => v>=78?"全城仰望": v>=52?"有人記得你": v>=28?"開始走樣":"冇人記得你";
+const moneyWord = v => v>=78?"富可敵國": v>=52?"仲有錢": v>=28?"開始緊":"負債";
+const famWord  = v => v>=72?"一家人": v>=42?"貌合神離":"斷絕關係";
+const sanWord  = v => v>=70?"清醒": v>=40?"有啲攰": v>=20?"就快散":"散咗";
+const chaosWord= v => v>=70?"全城大亂": v>=40?"開始失控": "仲壓得住";
+
+function statsHtml(){
+  const s = state;
+  return '<div class="stats">'+
+    '<span>面子 <b>'+faceWord(s.fame)+'</b></span>'+
+    '<span>身家 <b>'+moneyWord(s.money)+'</b></span>'+
+    '<span>家人 <b>'+famWord(s.family)+'</b></span>'+
+    '<span>精神 <b>'+sanWord(s.sanity)+'</b></span>'+
+    '<span>混亂 <b>'+chaosWord(s.chaos)+'</b></span>'+
+  '</div>';
+}
+
+// ================= 像素場景 =================
+const W = 200, H = 110;
+function P(c,x,y,w,h,col){ c.fillStyle = col; c.fillRect(x|0, y|0, w|0, h|0); }
+function hash(s){ let h=2166136261; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=(h*16777619)>>>0; } return h>>>0; }
+function rng(seed){ let x=seed>>>0; return ()=>{ x=(x*1664525+1013904223)>>>0; return x/4294967296; }; }
+
+const SKY = ["#0b1220","#131a2c","#1d2438"];
+function person(c, x, y, body, hair, t, phase){
+  const bob = Math.round(Math.sin(t*2 + (phase||0)) * 1);
+  P(c, x+3, y+0+bob, 6, 5, "#f6d3ac");      // 頭
+  P(c, x+3, y-1+bob, 6, 2, hair);           // 髮
+  P(c, x+4, y+2+bob, 1, 1, "#241812");      // 眼
+  P(c, x+7, y+2+bob, 1, 1, "#241812");
+  P(c, x+2, y+5+bob, 8, 7, body);           // 身
+  P(c, x+4, y+11+bob, 2, 1, "#1b1b22");     // 腳
+  P(c, x+7, y+11+bob, 2, 1, "#1b1b22");
+}
+
+const SCENES = {
+  ward(c,t,r){
+    P(c,0,0,W,H,"#1c0a11"); P(c,0,0,W,28,"#26111b");
+    P(c,0,26,W,2,"#33161f");
+    // 窗
+    P(c,146,4,48,20,"#3a2030"); P(c,149,7,42,14,"#6a4656");
+    for(let i=0;i<5;i++) P(c,149+i*9,7,1,14,"#2e1622");
+    // 保溫箱
+    P(c,16,42,60,42,"#2f3f46");
+    P(c,19,45,54,36,"#54767a");
+    const pulse = 0.3 + 0.3*Math.sin(t*1.6);
+    c.globalAlpha = pulse; P(c,23,49,46,28,"#bfe6f0"); c.globalAlpha = 1;
+    P(c,45,49,2,28,"#8fbfc9");
+    // 心電圖機
+    P(c,98,36,88,38,"#101b1c"); P(c,100,38,84,34,"#0c1617");
+    for(let x=0;x<82;x++){
+      const w = Math.sin((x+t*40)/7)*4 + Math.sin((x+t*40)/2.4)*1.6;
+      P(c,100+x,55+Math.round(w),1,1,"#6fe0a8");
+    }
+    P(c,104,42,10,2,"#31604a");
+    // 床 + 阿媽
+    P(c,92,76,100,8,"#e8eef0"); P(c,92,84,100,3,"#b8c4c8");
+    person(c, 100, 62, "#5c1026", "#3f2a1c", t, 0);
+    P(c,112,64,22,12,"#dfe6e8");
+    // 點滴
+    P(c,178,26,2,44,"#9fb0b8"); P(c,174,26,10,8,"#dff0f4");
+    P(c,176,34,6,10,"#bfe6f0");
+    // 地
+    P(c,0,94,W,16,"#26111b"); P(c,0,94,W,2,"#3a2030");
+    // 護士
+    person(c, 168, 66, "#e8eef0", "#3f2a1c", t, 1);
+  },
+  hall(c,t,r){
+    P(c,0,0,W,H,"#3a1220"); P(c,0,0,W,8,"#4a1626");
+    // 牆上金線
+    P(c,0,8,W,1,"#6a2a3a");
+    for(let i=0;i<4;i++){
+      P(c,8+i*48,14,32,46,"#4a1626"); P(c,11+i*48,18,26,38,"#5d1c2c");
+      P(c,18+i*48,26,12,20,"#8a5a2b");            // 祖先畫像
+      P(c,21+i*48,20,6,6,"#c9a35b");              // 畫像光環
+      P(c,10+i*48,60,28,3,"#7a2436");             // 畫框底
+    }
+    // 燈籠
+    for(let i=0;i<3;i++){
+      const sw = Math.sin(t*1.4 + i)*3;
+      P(c,58+i*40+sw,12,8,8,"#c0392b"); P(c,59+i*40+sw,20,6,3,"#f2c14e");
+      c.globalAlpha=.18; P(c,54+i*40+sw,12,16,14,"#f2c14e"); c.globalAlpha=1;
+    }
+    // 長檯
+    P(c,16,84,168,8,"#4a2a1c"); P(c,16,92,168,4,"#2f1a12");
+    for(let i=0;i<6;i++) P(c,26+i*28,78,8,6,"#8c1d3c");  // 茶壺/杯
+    P(c,0,96,W,14,"#2a0c14");
+    person(c, 60, 58, "#3d3d46", "#151515", t, 1);
+    person(c, 84, 60, "#6b2f2f", "#241812", t, 2);
+    person(c, 140, 58, "#5c1026", "#3f2a1c", t, 0);
+  },
+  dining(c,t,r){
+    P(c,0,0,W,H,"#2a1a14"); P(c,0,0,W,10,"#3a241c");
+    P(c,0,72,W,38,"#20140f");
+    // 牆燈
+    for(let i=0;i<3;i++){
+      c.globalAlpha=.25+.1*Math.sin(t*3+i);
+      P(c,30+i*64,10,20,20,"#f2c14e"); c.globalAlpha=1;
+      P(c,38+i*64,12,4,6,"#fff1c9");
+    }
+    // 圓檯
+    P(c,44,62,112,8,"#8a5a2b"); P(c,52,70,96,14,"#6b4423");
+    for(let i=0;i<5;i++){ P(c,58+i*20,58,10,5,"#e8eef0"); }   // 碗
+    // 蒸氣
+    for(let i=0;i<12;i++){
+      const y = ((t*26 + i*11) % 40);
+      c.globalAlpha = 0.10 + 0.08*Math.sin(t+i);
+      P(c, 60+i*8 + Math.sin(t*1.2+i)*3, 58-y, 4, 4, "#ffe8d0"); c.globalAlpha = 1;
+    }
+    P(c,0,96,W,14,"#180e0a");
+    person(c, 24, 52, "#3d3d46", "#151515", t, 1);
+    person(c, 78, 50, "#8c1d3c", "#241812", t, 0);
+    person(c, 140, 52, "#5c1026", "#3f2a1c", t, 2);
+    // 細路
+    P(c,168,62,7,14,"#6f9a7a"); P(c,169,56,5,6,"#f6d3ac"); P(c,169,55,5,2,"#241812");
+  },
+  school(c,t,r){
+    P(c,0,0,W,58,"#a9d6e5"); P(c,0,58,W,4,"#7fa86a"); P(c,0,62,W,48,"#5d8a4a");
+    for(let i=0;i<5;i++){ P(c,8+i*38,18,26,30,"#e7dcc6"); P(c,11+i*38,21,20,24,"#8fb8c9"); }
+    // 落葉
+    for(let i=0;i<14;i++){
+      const y = ((t*22 + i*37) % 70);
+      const x = 20 + i*13 + Math.sin(t*1.5+i)*8;
+      P(c,x,y+10,2,2, i%3? "#c8b46a" : "#8fae5e");
+    }
+    P(c,0,86,W,24,"#3f5f34");
+    person(c, 40, 64, "#8c1d3c", "#241812", t, 0);
+    person(c, 62, 66, "#cfd8dc", "#3f2a1c", t, 3);
+  },
+  truck(c,t,r){
+    P(c,0,0,W,H,"#08090d");
+    P(c,0,0,W,52,"#0d1018");
+    // 雨
+    for(let i=0;i<40;i++){
+      const y = ((t*220 + i*17) % 60);
+      const x = (i*29 + (t*80)) % W;
+      P(c, x, y, 1, 3, "rgba(150,180,220,.45)");
+    }
+    // 路面
+    P(c,0,86,W,24,"#15161b");
+    for(let i=0;i<10;i++){
+      const x = ((i*34) - t*150) % (W+40);
+      P(c, x, 97, 18, 3, "#3a3f4a");
+    }
+    // 車窗光
+    const glow = 0.5 + 0.5*Math.sin(t*3);
+    c.globalAlpha = glow*0.7; P(c,140,30,50,26,"#f2c14e"); c.globalAlpha = 1;
+    person(c, 60, 60, "#2f3d4a", "#151515", t, 0);
+  },
+  corridor(c,t,r){
+    P(c,0,0,W,H,"#efe6d4");
+    P(c,0,0,W,10,"#d9c9a8");
+    for(let i=0;i<5;i++){ P(c,10+i*40,14,30,34,"#cfe4e0"); P(c,12+i*40,16,26,30,"#a9c9c9"); }
+    P(c,0,96,W,14,"#c9b79a");
+    for(let i=0;i<9;i++) P(c, i*26, 96, 20, 2, "#b2a084");
+    // 手機閃光
+    for(let i=0;i<6;i++){
+      const on = Math.sin(t*6 + i*1.7) > 0.4;
+      if(on){ c.globalAlpha = .8; P(c, 30+i*28, 52+ (i%3)*8, 3, 4, "#ffffff"); c.globalAlpha = 1; }
+    }
+    person(c, 56, 58, "#8c1d3c", "#241812", t, 0);
+    person(c, 96, 60, "#556b7a", "#3f2a1c", t, 2);
+  },
+  study(c,t,r){
+    P(c,0,0,W,H,"#20160f");
+    P(c,0,0,84,H,"#2a1d14");
+    for(let i=0;i<5;i++){ P(c,4,6+i*20,74,16,"#3a2a1c"); }
+    for(let i=0;i<22;i++){ P(c,6+ (i%11)*6, 8 + Math.floor(i/11)*8, 4, 6, ["#8c1d3c","#6b3f2b","#4e6e72","#b8862b"][i%4]); }
+    // 檯燈閃
+    const f = 0.72 + 0.28*Math.sin(t*7.3) * Math.sin(t*2.1);
+    c.globalAlpha = f; P(c,104,18,10,14,"#f2c14e"); c.globalAlpha = 1;
+    P(c,96,32,26,4,"#6b4a2e");
+    P(c,86,84,100,6,"#3a2a1c");
+    // 文件
+    P(c,120,76,26,8,"#efe6d4"); P(c,124,78,18,1,"#b2a084"); P(c,124,81,12,1,"#b2a084");
+    person(c, 150, 52, "#3d3d46", "#151515", t, 0);
+  },
+  office(c,t,r){
+    P(c,0,0,W,H,"#0e1220");
+    // 夜景
+    for(let i=0;i<28;i++){
+      const h = 20 + (i*37 % 50);
+      P(c, i*8, 96-h, 7, h, "#161c2c");
+      for(let j=0;j<4;j++){
+        if((hash("w"+i+j+Math.floor(t*0.7))%7)>3) P(c, i*8+1, 96-h+4+j*7, 2, 3, "#f2c14e");
+      }
+    }
+    P(c,0,96,W,14,"#0b0e18");
+    P(c,0,84,W,12,"#1a2030");
+    // 升降機
+    const y = 40 + (Math.sin(t*0.8)*18);
+    P(c,180,20,14,64,"#232a3a"); P(c,183,y,8,10,"#f2c14e");
+    person(c, 40, 62, "#1f2430", "#151515", t, 0);
+  },
+  office2(c,t,r){
+    P(c,0,0,W,H,"#0f1322");
+    P(c,0,70,W,40,"#151a2c");
+    // 長桌
+    P(c,20,78,160,10,"#2a2234"); P(c,20,86,160,3,"#1c1726");
+    P(c,0,96,W,14,"#12151f");
+    // 投影
+    const msg = Math.floor(t*1.5)%2;
+    P(c,120,18,66,44,"#1b2130");
+    P(c,124,22,58,36,"#3a4a66");
+    if(msg) { P(c,130,34,44,2,"#f2c14e"); P(c,130,42,30,2,"#8c1d3c"); }
+    // 雨窗
+    for(let i=0;i<18;i++) P(c, (i*23 + t*40)%W, 4+ (i*13)%20, 1, 4, "rgba(150,180,220,.28)");
+    person(c, 34, 58, "#3d3d46", "#151515", t, 0);
+    person(c, 168, 58, "#6b2f2f", "#241812", t, 2);
+  },
+  banquet(c,t,r){
+    P(c,0,0,W,H,"#2a0c14");
+    P(c,0,0,W,10,"#3d1220");
+    // 水晶燈
+    for(let i=0;i<5;i++){
+      const a = 0.4 + 0.6*Math.abs(Math.sin(t*2 + i));
+      c.globalAlpha = a;
+      P(c, 88+i*6, 10, 3, 3, "#f2c14e");
+      P(c, 84+i*8, 16, 2, 2, "#fff1c9");
+      c.globalAlpha = 1;
+    }
+    // 人群
+    for(let i=0;i<10;i++){
+      const x = 8 + i*20 + Math.sin(t*0.7 + i)*3;
+      P(c, x, 60 + (i%3)*4, 8, 22, ["#2f2a33","#3a2a2c","#26303a"][i%3]);
+      P(c, x+2, 54 + (i%3)*4, 4, 5, "#d8b79a");
+    }
+    P(c,0,96,W,14,"#3b1119");
+    P(c,0,96,W,2,"#7a2436");
+  },
+  hospital(c,t,r){
+    P(c,0,0,W,H,"#dfecea");
+    P(c,0,0,W,10,"#c9dcd8");
+    P(c,0,88,W,22,"#b8d0cc");
+    // 窗簾
+    for(let i=0;i<4;i++){
+      const sway = Math.sin(t*0.9 + i)*2;
+      P(c, 130+i*14+sway, 8, 12, 80, "rgba(255,255,255,.5)");
+    }
+    // 心電圖
+    P(c,8,20,96,30,"#f4fbf9"); P(c,10,22,92,26,"#e4f1ee");
+    for(let x=0;x<90;x++){
+      const w = Math.sin((x+t*42)/6)*5 + Math.sin((x+t*42)/2.2)*2;
+      P(c,10+x,35+Math.round(w),1,1,"#2f8f6a");
+    }
+    // 床
+    P(c,14,68,110,8,"#ffffff"); P(c,14,76,110,4,"#cfe4e0");
+    person(c, 28, 54, "#cfe4e0", "#3f2a1c", t, 0);
+  },
+  rooftop(c,t,r){
+    P(c,0,0,W,H,SKY[0]);
+    for(let i=0;i<6;i++) P(c, i*36, 40+ (i%3)*10, 30, 60, "#101728");
+    // 城市燈
+    for(let i=0;i<40;i++){
+      if(hash("c"+i+Math.floor(t*0.4))%5 > 2) P(c, (i*7)%W, 44+ (i*11)%52, 1, 2, "#f2c14e");
+    }
+    // 霓虹
+    const flick = (Math.sin(t*9) > -0.2) ? 1 : 0.15;
+    c.globalAlpha = flick;
+    P(c,140,16,44,12,"#8c1d3c"); P(c,144,20,30,2,"#ffd6de");
+    c.globalAlpha = 1;
+    // 雨
+    for(let i=0;i<46;i++){
+      const x = (i*19 + t*120) % (W+20);
+      const y = ((t*260 + i*23) % 110);
+      P(c, x, y, 1, 4, "rgba(170,195,230,.42)");
+    }
+    P(c,0,100,W,10,"#0a0c12");
+    person(c, 92, 62, "#1f2430", "#151515", t, 0);
+  },
+  room(c,t,r){
+    P(c,0,0,W,H,"#1b1310");
+    P(c,0,0,W,60,"#241a16");
+    P(c,0,60,W,50,"#171010");
+    // 螢幕光
+    const glow = 0.4 + 0.2*Math.sin(t*2.4);
+    c.globalAlpha = glow; P(c,60,20,80,44,"#2b4a5a"); c.globalAlpha = 1;
+    P(c,62,22,76,40,"#1a2f38");
+    for(let i=0;i<5;i++) P(c,68,28+i*7, 40 + (i%3)*10, 2, "#4e8fa0");
+    // 系統對話氣泡
+    if(Math.floor(t*1.2)%3===0) P(c,150,26,34,18,"#6f9a7a");
+    person(c, 20, 68, "#3d3d46", "#151515", t, 0);
+  },
+  shop(c,t,r){
+    P(c,0,0,W,H,"#141018");
+    P(c,0,0,W,70,"#1d1622");
+    // 玻璃反光
+    for(let i=0;i<4;i++){
+      const x = ((t*40 + i*70) % (W+80)) - 40;
+      c.globalAlpha = .12; P(c, x, 0, 18, 80, "#ffffff"); c.globalAlpha = 1;
+    }
+    for(let i=0;i<4;i++){
+      P(c, 16+i*46, 24, 26, 46, "#2a2030");
+      P(c, 22+i*46, 30, 14, 30, "#3a2a44");
+    }
+    P(c,0,86,W,24,"#241b26");
+    person(c, 70, 62, "#3d3d46", "#151515", t, 0);
+    person(c, 150, 60, "#8c1d3c", "#241812", t, 2);
+  },
+  alley(c,t,r){
+    P(c,0,0,W,H,"#0c0a12");
+    for(let i=0;i<3;i++) P(c, i*70, 0, 46, 90, "#141020");
+    // 燈籠
+    const sw = Math.sin(t*1.8)*3;
+    P(c,150+sw,20,14,16,"#c0392b"); P(c,153+sw,36,8,3,"#f2c14e");
+    c.globalAlpha = 0.25 + 0.15*Math.sin(t*4);
+    P(c,140,30,44,30,"#f2c14e"); c.globalAlpha = 1;
+    // 煙
+    for(let i=0;i<10;i++){
+      const y = ((t*30 + i*13) % 60);
+      c.globalAlpha = 0.12; P(c, 60+i*7 + Math.sin(t+i)*4, 70-y, 6, 6, "#cfc6d8"); c.globalAlpha = 1;
+    }
+    person(c, 100, 64, "#2a2030", "#151515", t, 0);
+  }
+};
+const SCENE_FOR = {ward:"產房", hall:"祖屋", school:"校園", truck:"貨車", corridor:"走廊", study:"書房",
+  office:"總部", office2:"會議室", banquet:"會所", hospital:"醫院", rooftop:"天台", room:"房間", shop:"名店", alley:"巷口", dining:"飯廳"};
+
+function mountScene(sceneKey, seed){
+  const frame = document.getElementById('fx');
+  if(!frame) return;
+  const c = frame.getContext('2d');
+  c.imageSmoothingEnabled = false;
+  const r = rng(hash(sceneKey + seed));
+  const draw = SCENES[sceneKey] || SCENES.room;
+  if(fx) cancelAnimationFrame(fx.raf);
+  const t0 = performance.now();
+  let last = 0;
+  const loop = (now) => {
+    const t = (now - t0)/1000;
+    if(now - last > 62){
+      last = now;
+      c.clearRect(0,0,W,H);
+      draw(c, t, r);
+      // 暗角
+      const g = c.createRadialGradient(W/2,H/2,20,W/2,H/2,120);
+      g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(0,0,0,.55)');
+      c.fillStyle = g; c.fillRect(0,0,W,H);
+    }
+    fx.raf = requestAnimationFrame(loop);
+  };
+  fx = {raf: requestAnimationFrame(loop)};
+}
+
+// ================= 開局 =================
+function startRun(){
+  const tr = idcard.trope, m = idcard.mode;
+  state = {
+    id: idcard, ep: 1, age: 0,
+    fame: pct(52 + tr.face + m.face),
+    money: pct(50 + tr.money),
+    family: pct(50 + tr.fam),
+    sanity: pct(60 + m.sanity),
+    chaos: pct(18 + m.chaos),
+    chars: {}, flags: {}, love: 0, log: [], final: null, usedEv: {}, evCount: 0
+  };
+  renderEp();
+}
+
+function renderBorn(){
+  idcard = idcard || newIdentity();
+  const c = idcard;
+  app.innerHTML =
+    '<div class="kicker">重生確認 · 劇本隨機</div>'+
+    '<h1>你重生咗做<em>'+c.region.place+'嘅'+c.trope.name+'</em></h1>'+
+    '<p class="lede">呢個世界係一套短劇，你唔會演戲——你係呢個人。'+(c.mode.id!=="plain"?'而你仲帶住一樣唔應該存在嘅嘢：'+c.mode.name+'。':'')+'</p>'+
+    '<div class="card">'+
+      '<div class="identity">'+
+        '<div><span>你</span><b>'+c.surname+c.given+'<small>'+c.trope.name+'</small></b></div>'+
+        '<div><span>地方</span><b>'+c.region.place+' · '+c.region.city+'<small>'+c.trope.note+'</small></b></div>'+
+        '<div><span>身家</span><b>'+c.wealth+' '+c.region.unit+'<small>一個你未數得清嘅數字</small></b></div>'+
+        '<div><span>開局</span><b>'+c.mode.name+'<small>'+c.mode.note+'</small></b></div>'+
+        '<div><span>阿爸</span><b>'+c.father.name+'<small>'+c.father.role+'</small></b></div>'+
+        '<div><span>阿媽</span><b>'+c.mother.name+'<small>'+c.mother.role+'</small></b></div>'+
+        '<div><span>阿妹</span><b>'+c.sister.name+'<small>'+c.sister.rel+'</small></b></div>'+
+        '<div><span>秘密</span><b>'+c.secret+'<small>連你都未搞清楚</small></b></div>'+
+      '</div>'+
+      '<div class="row">'+
+        '<button class="cta" id="go">就係佢，開始</button>'+
+        '<button class="ghost" id="reroll"'+(rerolls<=0?' disabled':'')+'>重新投胎（剩 '+rerolls+' 次）</button>'+
+      '</div>'+
+      '<p class="note">16 個地方 × 20 個人設 × 4 種開局 = 1280 種身世。33 個短劇事件、11 個配角、8 個結局。</p>'+
+    '</div>';
+  document.getElementById('go').onclick = startRun;
+  const rb = document.getElementById('reroll');
+  if(rb) rb.onclick = () => { if(rerolls<=0) return; rerolls--; idcard = newIdentity(); renderBorn(); };
+}
+
+// ================= 一集 =================
+function renderEp(){
+  const S = state, b = BEATS[S.ep-1], id = S.id, isFinal = b.ep === 12;
+  S.age = b.age;
+  app.innerHTML =
+    '<div class="card">'+
+      '<div class="frame"><canvas id="fx" width="'+W+'" height="'+H+'"></canvas><div class="fscan"></div>'+
+        '<span class="fcap">'+esc(SCENE_FOR[b.scene]||"")+' · 第 '+b.ep+' 集</span></div>'+
+      '<div class="kicker">第 '+b.ep+' 集 · '+b.age+' 歲'+(isFinal?' · 大結局':'')+'</div>'+
+      '<h1 style="font-size:24px;margin-bottom:10px">'+esc(b.title)+'</h1>'+
+      statsHtml()+
+      '<p class="scene">'+esc(fill(b.text, id))+'</p>'+
+      '<div class="'+(id.mode.id==="system"?"sys":"narr")+'">'+esc(fill(id.mode.id==="system"?b.sys:(b.narr||b.sys), id))+'</div>'+
+      '<div id="opts" style="margin-top:14px">'+
+        b.opts.map((o,i)=>'<button class="opt" data-i="'+i+'"><span class="tag">'+esc(o.tag)+'</span><span>'+esc(fill(o.label, id))+'</span></button>').join('')+
+      '</div>'+
+    '</div>';
+  mountScene(b.scene, S.ep + id.region.id);
+  app.querySelectorAll('.opt').forEach(btn => btn.onclick = () => chooseBeat(parseInt(btn.dataset.i,10)));
+}
+
+function applyEffects(e, ctx){
+  const map = {fame:"fame", family:"family", sanity:"sanity", chaos:"chaos", dignity:"fame",
+               stress:"sanity", health:"sanity", humor:"fame", relationship:"family", revenge:"chaos",
+               knowledge:"sanity", hidden_identity:"fame"};
+  const deltas = [];
+  Object.keys(e || {}).forEach(k => {
+    const v = e[k];
+    if(!v) return;
+    if(CHARS[k]) { state.chars[k] = (state.chars[k]||0) + v; deltas.push([CHARS[k].name, v>0?"up":"down", Math.abs(v)]); return; }
+    if(k === "money"){ const d = Math.round(v/100); state.money = pct(state.money + d); if(d) deltas.push(["身家", d>0?"up":"down", Math.abs(d)]); return; }
+    const target = map[k];
+    if(!target) return;
+    const d = Math.round(v/2);
+    if(!d) return;
+    state[target] = pct(state[target] + d);
+    deltas.push([({fame:"面子",family:"家人",sanity:"精神",chaos:"混亂"})[target], d>0?"up":"down", Math.abs(d)]);
+  });
+  return deltas;
+}
+
+function deltasHtml(list){
+  return '<div class="deltas">' + list.map(d =>
+    '<span class="chip '+(d[1]==="up"?"up":"down")+'">'+esc(d[0])+' '+(d[1]==="up"?"↑":"↓")+ (d[2]>=8?"↑↑":"")+'</span>'
+  ).join('') + '</div>';
+}
+
+function chooseBeat(i){
+  const S = state, b = BEATS[S.ep-1], o = b.opts[i];
+  const d = applyEffects(o.e);
+  if(o.love) S.love += o.love;
+  if(o.f) S.flags[o.f] = true;
+  if(b.ep === 12) S.final = i;
+  S.log.push({ep:b.ep, title:b.title, choice:fill(o.label, S.id)});
+
+  const back = document.createElement('div');
+  back.className = 'card';
+  back.innerHTML =
+    '<div class="kicker">第 '+b.ep+' 集 · 播出</div>'+
+    '<p class="scene">'+(o.res? esc(fill(o.res, S.id)) : '你乜都冇做。世界照樣轉。')+'</p>'+
+    deltasHtml(d)+
+    '<div class="row"><button class="cta" id="next">'+(b.ep===12?'睇大結局':'繼續')+'</button></div>';
+  app.appendChild(back);
+  back.scrollIntoView({behavior:'smooth', block:'center'});
+  document.getElementById('next').onclick = () => {
+    back.remove();
+    if(b.ep === 12){ renderEnd(); return; }
+    const ev = pickEvent();
+    if(ev) renderEvent(ev); else nextEp();
+  };
+}
+
+function nextEp(){
+  state.ep++;
+  state.age = BEATS[state.ep-1].age;
+  renderEp();
+}
+
+// ================= CSV 事件 =================
+const FLAG_LABEL = {
+  revealed_wealth:"全城知道你有錢", keeping_low_profile:"你繼續扮冇錢", public_scandal:"你上咗醜聞頭條",
+  dna_confirmed:"驗出你真身分", dna_refused:"你拒絕驗 DNA", dna_faked:"你換咗 DNA 樣本",
+  took_all_inheritance:"你攞盡遺產", merciful_heir:"你放過假千金", only_want_love:"你只要父母認可",
+  divorced_with_money:"你簽紙離婚，攞咗錢", true_love_contract:"你撕咗合約", manipulated_contract:"你改咗合約",
+  broke_up_with_bestie:"你同閨蜜反面", counter_attacked_bestie:"你反殺閨蜜", forgave_bestie:"你原諒咗閨蜜",
+  followed_fate:"你跟住前世行", changed_fate:"你改寫咗命運", pretended_normal:"你扮普通人",
+  obeyed_system:"你聽系統話", defied_system:"你反抗系統", negotiated_system:"你同系統講價",
+  exposed_plagiarism:"你當場踢爆抄襲", shadow_assistant:"你做了影子助理", open_promotion:"你要求光明正大",
+  quit_job_for_flowers:"你辭職去種花", revealed_heir:"你喺宴會亮出邀請函", took_child_away:"你帶走個仔"
+};
+const flagLabel = f => FLAG_LABEL[f] || "";
+
+function eventAvailable(e){
+  if(!e || state.usedEv[e.id]) return false;
+  if(e.mode && e.mode !== state.id.mode.id) return false;
+  if(state.age < e.a[0] || state.age > e.a[1]) return false;
+  if(e.flag && !state.flags[e.flag]) return false;
+  if(e.pre && !state.flags[e.pre]) return false;
+  const need = e.need || {};
+  if(need.fame !== undefined && state.fame < need.fame) return false;
+  if(need.money !== undefined && state.money < need.money) return false;
+  return true;
+}
+
+function pickEvent(){
+  if(state.evCount >= 7) return null;
+  if(Math.random() > 0.72) return null;
+  const pool = EV.filter(eventAvailable);
+  if(!pool.length) return null;
+  // 優先連鎖（有 pre 嘅，即係前一個事件解鎖）
+  const chained = pool.filter(e => e.pre);
+  const use = chained.length && Math.random() < 0.6 ? pick(chained) : pick(pool);
+  state.evCount++;
+  return use;
+}
+
+function renderEvent(e){
+  const sc = e.t === "身份反轉" ? "shop" : e.t === "感情糾葛" ? "banquet" : e.t === "時間類" ? "alley"
+           : e.t === "職場逆襲" ? "office" : e.t === "超自然烏龍" ? "alley" : e.t === "家庭育兒" ? "dining" : "corridor";
+  app.innerHTML =
+    '<div class="card">'+
+      '<div class="frame"><canvas id="fx" width="'+W+'" height="'+H+'"></canvas><div class="fscan"></div>'+
+        '<span class="fcap">場外 · '+esc(e.t)+'</span></div>'+
+      '<div class="kicker">'+esc(e.t)+' · '+esc(e.st)+'</div>'+
+      '<h1 style="font-size:22px;margin-bottom:10px">'+esc(e.n)+'</h1>'+
+      statsHtml()+
+      '<p class="scene">'+esc(e.d)+'</p>'+
+      '<div id="opts" style="margin-top:14px">'+
+        e.o.map((o,i)=>'<button class="opt" data-i="'+i+'"><span class="tag">'+"ABC"[i]+'</span><span>'+esc(o.x)+'</span></button>').join('')+
+      '</div>'+
+      '<p class="note">呢件事係你人生嘅插曲，唔會改變你已經拍咗嘅集數。</p>'+
+    '</div>';
+  mountScene(sc, e.id);
+  app.querySelectorAll('.opt').forEach(btn => btn.onclick = () => chooseEvent(e, parseInt(btn.dataset.i,10)));
+}
+
+function chooseEvent(e, i){
+  const o = e.o[i];
+  state.usedEv[e.id] = true;
+  const d = applyEffects(o.e);
+  if(o.f) state.flags[o.f] = true;
+  const fl = o.f ? flagLabel(o.f) : "";
+  state.log.push({ep:state.ep, title:"場外："+e.n, choice:o.x});
+
+  const back = document.createElement('div');
+  back.className = 'card';
+  back.innerHTML =
+    '<div class="kicker">場外 · 結果</div>'+
+    '<p class="scene">'+esc(o.x)+'。'+(fl? '　你嘅記錄多咗一條：'+esc(fl)+'。' : '')+'</p>'+
+    deltasHtml(d)+
+    '<div class="row"><button class="cta" id="next">繼續</button></div>';
+  app.appendChild(back);
+  back.scrollIntoView({behavior:'smooth', block:'center'});
+  document.getElementById('next').onclick = () => { back.remove(); nextEp(); };
+}
+
+// ================= 大結局 =================
+function computeEnding(){
+  const S = state, f = S.flags, c = S.final;
+  if(c === 2 && f.ignore) return ENDINGS.recycle;
+  if(c === 2 && f.wish2) return ENDINGS.rise;
+  if(c === 2 && f.wish) return ENDINGS.immortal;
+  if(c === 1) return ENDINGS.love;
+  if(c === 3) return S.sanity >= 55 ? ENDINGS.void : ENDINGS.written;
+  if(c === 0){
+    if(S.family >= 72) return ENDINGS.family;
+    if(S.chaos >= 70) return ENDINGS.chaos;
+    if(S.fame >= 72) return ENDINGS.dynasty;
+    if(S.money <= 16) return ENDINGS.broke;
+  }
+  return ENDINGS.written;
+}
+
+function archiveAdd(name){
+  let a = [];
+  try{ a = JSON.parse(localStorage.getItem(ARCHIVE)||'[]'); }catch(e){}
+  if(!a.includes(name)) a.push(name);
+  try{ localStorage.setItem(ARCHIVE, JSON.stringify(a)); }catch(e){}
+  return a;
+}
+
+function renderEnd(){
+  if(fx) cancelAnimationFrame(fx.raf);
+  const e = computeEnding();
+  const a = archiveAdd(e.name);
+  const log = state.log.map(l=>'<li>第'+l.ep+'集 <b>'+esc(l.title)+'</b>：'+esc(l.choice)+'</li>').join('');
+  const collected = Object.keys(ENDINGS).map(k =>
+    '<span class="chip" style="'+(a.includes(ENDINGS[k].name)?'':'opacity:.35')+'">'+ENDINGS[k].name+'</span>').join('');
+  const npcs = Object.keys(state.chars).filter(k => state.chars[k] > 0)
+    .map(k => '<span class="chip">'+esc(CHARS[k].name)+' '+(state.chars[k]>=30?'★★':state.chars[k]>=15?'★':'')+'</span>').join('');
+  app.innerHTML =
+    '<div class="card">'+
+      '<div class="frame"><canvas id="fx" width="'+W+'" height="'+H+'"></canvas><div class="fscan"></div>'+
+        '<span class="fcap">全劇終</span></div>'+
+      '<div class="kicker">全劇終 · 十二集</div>'+
+      '<p class="rank">'+esc(e.name)+'</p>'+
+      '<p class="endname">'+esc(e.sub)+'</p>'+
+      '<p class="scene">'+esc(fill(e.text, state.id))+'</p>'+
+      '<p class="note">'+esc(state.id.region.city)+'會記得你係一個'+esc(state.id.trope.name)+'。</p>'+
+      '<div class="deltas">'+
+        '<span class="chip">面子 '+faceWord(state.fame)+'</span>'+
+        '<span class="chip">身家 '+moneyWord(state.money)+'</span>'+
+        '<span class="chip">家人 '+famWord(state.family)+'</span>'+
+        '<span class="chip">精神 '+sanWord(state.sanity)+'</span>'+
+      '</div>'+
+      (npcs ? '<h1 style="font-size:12px;letter-spacing:.14em;color:var(--muted);margin:18px 0 6px;font-family:inherit">你身邊仲有人</h1><div class="deltas">'+npcs+'</div>' : '')+
+      '<h1 style="font-size:12px;letter-spacing:.14em;color:var(--muted);margin:18px 0 4px;font-family:inherit">你嘅十二集</h1>'+
+      '<ul class="list">'+log+'</ul>'+
+      '<h1 style="font-size:12px;letter-spacing:.14em;color:var(--muted);margin:18px 0 6px;font-family:inherit">已解鎖結局 '+a.length+' / '+Object.keys(ENDINGS).length+'</h1>'+
+      '<div class="deltas">'+collected+'</div>'+
+      '<div class="row">'+
+        '<button class="cta" id="again">重新投胎</button>'+
+        '<button class="ghost" id="same">同一個身世再玩</button>'+
+      '</div>'+
+    '</div>';
+  document.getElementById('again').onclick = () => { idcard = newIdentity(); rerolls = 1; state = null; renderBorn(); window.scrollTo({top:0,behavior:'smooth'}); };
+  document.getElementById('same').onclick = () => { rerolls = 0; state = null; renderBorn(); window.scrollTo({top:0,behavior:'smooth'}); };
+  const endScene = e.name === "永生" ? "rooftop" : e.name === "飛升" ? "rooftop" : e.name === "系統回收" ? "room"
+    : e.name === "真愛" ? "school" : e.name === "王朝" ? "hall" : e.name === "一家人" ? "dining"
+    : e.name === "全城大亂" ? "alley" : e.name === "都市傳說" ? "alley" : "hospital";
+  mountScene(endScene, e.name);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+renderBorn();
+window.__proto = { state: () => state, EV, BEATS, ENDINGS };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我重生咗入短劇世界 · 可玩樣本</title>
+<style>
+:root{
+  --ink:#150506; --ink2:#1f0809; --paper:#fff7e8; --paper2:#e8d4c4;
+  --accent:#8c1d3c; --accent2:#b8324f; --gold:#f2c14e; --sage:#6f9a7a;
+  --muted:#a8877a; --line:rgba(255,246,233,.14);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(1000px 520px at 82% -12%, rgba(140,29,60,.42), transparent 62%),
+    radial-gradient(760px 420px at -12% 112%, rgba(242,193,78,.10), transparent 60%),
+    var(--ink);
+  color:var(--paper);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  line-height:1.75; min-height:100vh; padding:28px 18px 64px;
+}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;z-index:0;
+  background-image:radial-gradient(rgba(255,255,255,.7) .5px, transparent .5px);background-size:4px 4px}
+.wrap{max-width:660px;margin:0 auto;position:relative;z-index:1}
+.kicker{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin-bottom:10px}
+h1{font-family:"Songti TC","Noto Serif TC",serif;font-size:clamp(30px,7vw,44px);line-height:1.12;margin:0 0 10px;letter-spacing:.01em}
+h1 em{font-style:normal;color:var(--gold)}
+.lede{color:var(--paper2);font-size:15px;margin:0 0 18px}
+.card{background:linear-gradient(165deg,rgba(58,13,24,.72),rgba(21,5,6,.92));border:1px solid var(--line);
+  border-radius:16px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.card + .card{margin-top:14px}
+.identity{display:flex;flex-direction:column;gap:0;margin:6px 0 4px}
+.identity div{display:flex;gap:12px;padding:9px 0;border-bottom:1px dashed rgba(255,246,233,.09);font-size:14px}
+.identity div:last-child{border-bottom:none}
+.identity span{flex:0 0 52px;color:var(--muted);font-size:12px;letter-spacing:.08em;padding-top:2px}
+.identity b{font-weight:600;color:var(--paper)}
+.identity b small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.scene{font-size:15.5px;color:#f0e2d5;white-space:pre-line;margin:0 0 4px}
+.scene .big{color:var(--gold)}
+.epbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;
+  border-bottom:1px solid var(--line);padding-bottom:10px}
+.epbar .ep{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.24em;color:var(--gold)}
+.meters{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+.meters b{color:var(--paper2);font-weight:600}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.opt{text-align:left;background:rgba(255,247,232,.045);border:1px solid var(--line);color:var(--paper);
+  border-radius:12px;padding:13px 15px;font-size:14.5px;cursor:pointer;transition:.15s;font-family:inherit;
+  display:flex;flex-direction:column;gap:4px;line-height:1.55}
+.opt:hover{border-color:var(--gold);background:rgba(242,193,78,.09);transform:translateY(-1px)}
+.opt .tag{font-size:10.5px;letter-spacing:.2em;color:var(--gold);font-family:ui-monospace,monospace}
+.sys{margin:16px 0 0;padding:10px 12px;border-left:2px solid var(--sage);background:rgba(111,154,122,.09);
+  font-size:12.5px;color:#c9d8c9;border-radius:0 8px 8px 0}
+.sys::before{content:"系統  ";font-family:ui-monospace,monospace;letter-spacing:.14em;font-size:10px;color:var(--sage)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#fff;border:none;
+  padding:14px 26px;border-radius:999px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;
+  box-shadow:0 10px 28px rgba(140,29,60,.45)}
+.cta:hover{background:var(--accent2)}
+.ghost{background:transparent;color:var(--paper);border:1px solid var(--line);padding:12px 20px;border-radius:999px;
+  cursor:pointer;font-size:13px;font-family:inherit}
+.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.res .deltas{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.chip{font-size:11.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--paper2)}
+.chip.up{border-color:rgba(111,154,122,.5);color:#b6d3bd}
+.chip.down{border-color:rgba(184,50,79,.5);color:#e7a7b4}
+.rank{font-family:"Songti TC","Noto Serif TC",serif;font-size:64px;line-height:1;color:var(--gold);margin:0}
+.endname{font-size:20px;font-weight:700;margin:2px 0 8px}
+.list{margin:10px 0 0;padding-left:18px;font-size:13px;color:var(--muted);line-height:1.9}
+.list b{color:var(--paper2);font-weight:600}
+.note{font-size:12px;color:var(--muted);margin:14px 0 0}
+footer{max-width:660px;margin:26px auto 0;font-size:11.5px;color:var(--muted);text-align:center;position:relative;z-index:1}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<footer>可玩樣本 · 未接入正式遊戲 · 一局 12 集</footer>
+<script>
+(function(){
+'use strict';
+
+// ============ 地方 × 人設：同一個短劇，唔同嘅世界 ============
+const REGIONS = [
+  { id:"hk", place:"香港", city:"半山", unit:"億（港幣）", base:8800,
+    sur:["霍","顧","陸","沈","封","靳"],
+    given:["以琛","景深","執言","寒川","北辰"],
+    women:["婉","映雪","珮瑤","曼青","亦柔"],
+    father:["集團主席","前黑幫大佬","退休影帝","城中首富"],
+    mother:["前影后","失蹤十年嘅女人","二房","每年只見你一次嘅名媛"],
+    sister:["你阿妹，但唔係親生","你阿妹，其實係臥底","你阿妹，本來係你未婚妻"],
+    fatherTitle:"阿爸",
+    poor:["阿寶","小滿","家俊","阿娣","文清"],
+    inserts:[
+      "你阿爸喺深水埗有個舖頭，招牌寫住「集團總部」。",
+      "的士司機認得你，拒收車費，然後問你借錢。",
+      "你阿媽叫你陪佢去街市，記者影到你揀菜。"
+    ]},
+  { id:"in", place:"印度", city:"孟買", unit:"億盧比", base:3200,
+    sur:["夏爾馬","辛格","查特吉","帕特爾","古普塔"],
+    given:["拉吉","阿俊","維克拉姆","桑傑","阿米特"],
+    women:["米拉","普里亞","阿妮塔","莎米拉"],
+    father:["香料商人","寶萊塢製片","IT 公司創辦人","一個有五個表親管財務嘅老闆"],
+    mother:["前選美冠軍","家族廟宇嘅主祭","禮拜煮七日唔同咖喱嘅女人"],
+    sister:["你阿妹，屋企幫佢安排咗相親","你阿妹，劍橋畢業但被要求嫁人","你阿妹，其實係家族律師"],
+    fatherTitle:"阿爸",
+    poor:["拉朱","小薇","阿尼爾","莎米拉"],
+    inserts:[
+      "你阿媽安排咗相親，對方帶咗十二個親戚嚟。",
+      "你阿爸問你幾時結婚。你今年三歲。",
+      "全村人喺你屋企門口跳舞，慶祝你考到第一。"
+    ]},
+  { id:"af", place:"非洲", city:"拉各斯", unit:"億奈拉", base:4000,
+    sur:["奧孔科沃","阿德巴約","門薩","恩萬科","奧比"],
+    given:["阿德","奇迪","科菲","塔伊","埃米爾"],
+    women:["阿瑪拉","恩戈齊","奇卡","阿比"],
+    father:["部落酋長","石油部長","手機支付公司老闆","一個有七個長老幫佢開會嘅人"],
+    mother:["布料市場女王","教會唱詩班領唱","一個管住全村婚禮嘅女人"],
+    sister:["你阿妹，全村最識講價","你阿妹，喺倫敦讀法律","你阿妹，其實係你爸嘅接班人"],
+    fatherTitle:"阿爸",
+    poor:["阿約","小巴","奇瑪","恩迪"],
+    inserts:[
+      "村裡嘅長老開咗三個鐘會，結論係：「由佢。」",
+      "你阿媽嘅布料生意，比你家集團更賺錢。",
+      "停電四個鐘，成個家族坐喺露台食飯，仲好開心。"
+    ]},
+  { id:"ae", place:"中東", city:"迪拜", unit:"億迪拉姆", base:9900,
+    sur:["阿勒薩尼","阿勒馬克圖姆","哈桑","法爾西"],
+    given:["哈立德","法赫德","奧馬爾","賽義夫"],
+    women:["萊拉","諾拉","薩拉","瑪雅"],
+    father:["石油部長","地產集團主席","皇室顧問","一個養鷹嘅男人"],
+    mother:["珠寶設計師","前黎巴嫩歌手","一個管住成個家族基金嘅女人"],
+    sister:["你阿妹，騎馬贏過你","你阿妹，喺倫敦讀完書唔肯返","你阿妹，其實簽咗一份你唔知嘅合約"],
+    fatherTitle:"阿爸",
+    poor:["阿卜杜","小娜","優素福"],
+    inserts:[
+      "你阿爸帶你去看鷹。佢話鷹比你聽話。",
+      "家族喺沙漠露營，帳篷入面有 Wi-Fi 同冷氣。",
+      "你阿媽嘅珠寶拍賣，成交價高過你間公司。"
+    ]},
+  { id:"kr", place:"韓國", city:"首爾", unit:"億韓圜", base:3000,
+    sur:["朴","金","崔","李","鄭"],
+    given:["志勳","泰俊","賢宇","道允"],
+    women:["智恩","秀賢","美娜","允熙"],
+    father:["財閥會長","娛樂公司老闆","一個每個禮拜換一次秘書長嘅人"],
+    mother:["前女演員","美術館館長","一個掌握全家股份嘅女人"],
+    sister:["你阿妹，練習生做到出道","你阿妹，被安排同你爭位","你阿妹，其實知你好多秘密"],
+    fatherTitle:"阿爸",
+    poor:["民俊","小恩","泰宇"],
+    inserts:[
+      "你阿妹嘅粉絲見面會，門票比你公司發佈會貴。",
+      "家族聚餐要影相，你企第三排。",
+      "記者問你對「財閥」嘅睇法。你答：「我唔知，我係財閥。」"
+    ]}
+];
+
+const TROPES = [
+  {id:"ceo", name:"霸道總裁", note:"你講嘢唔超過三個字，全世界都要讓路", face:14, money:12, fam:-8, wealth:1.6},
+  {id:"tea", name:"綠茶", note:"你笑得好甜，但你記得每一個人講過嘅每一句", face:4, money:-8, fam:10, wealth:0.7},
+  {id:"lotus", name:"白蓮花", note:"你真心相信世界係善良嘅，所以你成日被人利用", face:-4, money:-14, fam:14, wealth:0.4},
+  {id:"spite", name:"被退婚棄少", note:"你乜都冇，只剩一口氣，同一份名單", face:-10, money:-20, fam:-12, wealth:0.25},
+  {id:"healer", name:"隱世神醫", note:"你唔收錢，但全城最有錢嘅人都排隊等你", face:6, money:-6, fam:4, wealth:0.5}
+];
+
+const HONOR = { ceo:"少爺", tea:"小姐", lotus:"小姐", spite:"少爺", healer:"神醫" };
+
+const SECRET = ["你唔係親生","你有上一世嘅記憶","你係系統揀中嘅人","你阿媽未死","你阿爸破產咗三次，你唔知","你個名係編劇改嘅"];
+const SYSGREET = [
+  "「宿主，開機。」你把聲冇解釋係咩。",
+  "「又一個。」你把聲聽落好悶。",
+  "「天命已載入。宿主，唔好令我失望。」你把聲太中二，你有啲尷尬。"
+];
+
+// ============ 十二集 ============
+const BEATS = [
+  { ep:1, age:"0 歲", title:"出生", where:"產房",
+    text:"你張開眼。上一世你係送外賣嘅，最後一單超時四十七分鐘，客人留言：「唔使上嚟，我已經唔想食。」\n\n呢一世，護士叫你「{稱}」。你阿爸{爸}企喺床邊，你阿媽{媽}仲未拔喉。旁邊個保溫箱，{妹}喺入面望住你。",
+    sys:"{greet}",
+    opts:[
+      {label:"用成年人嘅眼神望返你阿爸", tag:"穿越", res:"你阿爸退後半步，然後笑到喊：「呢個仔，識嘢。」", face:8, fam:4},
+      {label:"放聲大喊，扮一個正常嬰兒", tag:"扮豬", res:"全醫院鬆一口氣。三個月後，你已經用眼神同你阿爸傾完第一筆生意。", face:-3, money:4},
+      {label:"舉高手，指住保溫箱", tag:"狗血", res:"{妹}喺保溫箱度對你笑。護士打咗個冷顫。", face:6, fam:-4, flag:"sister"}
+    ]},
+  { ep:2, age:"3 歲", title:"天才測試", where:"祖屋大廳",
+    text:"家族為你安排咗第一個測試：背《孫子兵法》。你背咗《抖音熱門一百首》前三十秒。\n\n太爺坐喺正中，九十二歲，等你開口。",
+    sys:"任務：令全屋人相信你是天才。獎勵：未知。",
+    opts:[
+      {label:"當場背真嘅，仲順手改咗兩句", tag:"開掛", res:"太爺聽完，把家傳玉璽交咗畀你。第二日，佢安心走咗。", face:10, fam:2},
+      {label:"扮蠢，流口水", tag:"扮豬", res:"家族放鬆咗對你嘅期待。你得到人生最珍貴嘅嘢：無人管。", face:-6, money:2, flag:"free"},
+      {label:"背到一半停低，問：『點解要爭？』", tag:"中二", res:"全場靜咗。你阿爸第一次覺得自己個仔有啲嘢。", face:2, fam:6}
+    ]},
+  { ep:3, age:"6 歲", title:"一張紙巾", where:"幼稚園",
+    text:"隔籬位女仔遞咗張紙巾畀你。你塊面有鼻涕。\n\n你上一世，冇人遞過紙巾畀你。",
+    sys:"提示：呢個女仔會出現三次。呢次係第一次。",
+    opts:[
+      {label:"即場簽一張支票畀佢", tag:"霸總", res:"佢望住張支票，再望住你：「你係咪有病？」", money:-3, face:-2, flag:"tissue"},
+      {label:"送一粒鑽石", tag:"狗血", res:"佢吞咗粒鑽石。救護車嚟嗰陣，你第一次覺得心痛。", face:4, fam:-2, flag:"tissue"},
+      {label:"記住佢個名，唔出聲", tag:"深情", res:"你記住咗。二十年後你會後悔自己當時冇講嘢。", fam:2, flag:"tissue", love:1}
+    ]},
+  { ep:4, age:"12 歲", title:"綁架", where:"貨車尾",
+    text:"你被綁喺貨車尾，膠紙封口。綁匪除口罩——係你阿爸個司機。\n\n佢手震。你反而冷靜。",
+    sys:"任務：活住返去。失敗懲罰：刪檔。",
+    opts:[
+      {label:"談判：我幫你加人工", tag:"談判", res:"佢真係考慮咗。你哋喺貨車尾傾咗兩個鐘合約條款，最後佢放你走，仲幫你開車門。", face:6, money:2, flag:"driver"},
+      {label:"扮窮，話自己只係司機個仔", tag:"扮豬", res:"佢信咗，仲請你食飯。你食完之後報警。", face:4, fam:-2},
+      {label:"反收買：我出雙倍", tag:"霸總", res:"佢收咗錢。三年後佢做咗你私人保鑣，救過你一次。", money:-6, fam:4, flag:"guard"}
+    ]},
+  { ep:5, age:"16 歲", title:"一杯咖啡", where:"校園走廊",
+    text:"一個窮學生撞跌你杯咖啡，濺到你件二十萬嘅西裝。全校靜晒，等緊你嗰一巴掌。\n\n呢一巴掌，會上熱搜。",
+    sys:"提示：全校三千人拎住手機。",
+    opts:[
+      {label:"潑返佢", tag:"打臉", res:"你潑得比佢更準。全場拍手。你阿爸喺報紙見到，買起咗間學校。", face:8, fam:-4, money:2},
+      {label:"原諒佢，仲幫佢交學費", tag:"洗白", res:"全校話你扮嘢。三個月後佢考咗全年第一，企喺你隔籬。", face:-4, fam:6, flag:"poor"},
+      {label:"捉住佢隻手，問佢叫咩名", tag:"狗血", res:"佢叫{窮}。你記住咗。你上一世都係咁樣識人。", face:-2, fam:2, flag:"poor", love:2}
+    ]},
+  { ep:6, age:"18 歲", title:"一份報告", where:"書房",
+    text:"你阿爸叫你入書房。佢遞咗一份 DNA 報告。\n\n你唔係親生。",
+    sys:"任務：決定你要唔要呢個姓。",
+    opts:[
+      {label:"驗多次，驗到係為止", tag:"執著", res:"你驗咗七次。第七次嗰份報告，簽名係你阿爸自己。", face:6, fam:-6, money:-2},
+      {label:"認，繼續做少爺", tag:"現實", res:"你阿爸拍你膊頭。你哋兩個都知，呢件事以後唔會再提。", fam:8, face:-2, flag:"keepName"},
+      {label:"離家，自己創業", tag:"逆襲", res:"你拎住一張卡走。卡入面有八千億，你阿爸冇停過你。", money:4, fam:-8, flag:"selfmade"}
+    ]},
+  { ep:7, age:"20 歲", title:"主席位", where:"集團總部",
+    text:"你坐上主席位。第一個決定：集團要裁三千人。\n\n會議室得你一個。窗外落雨。",
+    sys:"提示：呢個決定會跟你到最後一集。",
+    opts:[
+      {label:"裁，全部裁", tag:"霸總", res:"股價升 18%。三千個家庭嘅燈，當晚同時熄咗。", money:10, fam:-2, face:4, flag:"layoff"},
+      {label:"全部加薪，錢我出", tag:"洗白", res:"你賣咗兩架私人飛機。股東罵咗你三個鐘，員工叫你老闆。", money:-8, fam:8, face:6},
+      {label:"宣佈集團轉做短劇平台", tag:"中二", res:"全城覺得你癲。半年後，全城都在拍短劇。", money:2, face:10, flag:"drama"}
+    ]},
+  { ep:8, age:"22 歲", title:"訂婚宴", where:"{城}會所",
+    text:"你阿爸幫你訂咗婚。對方係另一個家族嘅女，你未見過。\n\n今晚就見。你可以帶另一個人去。",
+    sys:"提示：宴會廳有十七部手機在直播。",
+    opts:[
+      {label:"照訂，門當戶對", tag:"現實", res:"你喺宴會上第一次見到佢。佢同你講嘅第一句：「我唔會愛你。」", money:8, fam:4, face:2},
+      {label:"當場逃婚", tag:"甩門", res:"你由二樓跳落泳池。全城記者追咗你三條街。", face:6, fam:-8, money:-2, flag:"runaway"},
+      {label:"帶{窮}出席", tag:"狗血", res:"你阿爸塊面由紅變白。{窮}反而同佢傾得好好。", fam:-6, face:8, flag:"poorPublic"}
+    ]},
+  { ep:9, age:"25 歲", title:"失憶", where:"醫院",
+    text:"你撞車。醒返之後，醫生話你失憶。\n\n你其實記得晒——記得撞你嗰架車係邊個嘅。",
+    sys:"任務：唔好畀人知你記得。",
+    opts:[
+      {label:"真失憶，乜都扮唔記得", tag:"逃避", res:"你放低咗好多事。包括你阿妹做過嘅事。", fam:-2, face:-4, flag:"amnesia"},
+      {label:"扮失憶，暗中查", tag:"懸疑", res:"查到第三日，你發現撞你嗰架車，登記喺你阿妹名下。", face:6, flag:"truth"},
+      {label:"即刻攤牌，開記招", tag:"硬碰", res:"你喺病床開咗個記者會：「我知邊個做。」", face:10, fam:-10}
+    ]},
+  { ep:10, age:"28 歲", title:"董事會", where:"總部頂樓",
+    text:"你阿妹召開緊急董事會，話你精神有問題，要求你交出主席位。\n\n她坐喺長桌對面，位置係你以前坐嘅。",
+    sys:"警告：宿主信任度下降。建議：唔好再扮失憶。",
+    opts:[
+      {label:"反擊，公開佢嘅 DNA", tag:"打臉", res:"你投影咗份報告上大螢幕。{妹}冇否認，佢只係笑。", face:10, fam:-10, flag:"war"},
+      {label:"讓位，去環遊世界", tag:"放手", res:"你交出印章，買咗一張單程機票。你阿妹喺你背後講：「多謝。」", fam:6, face:-6, money:-2},
+      {label:"同佢合作，一人一半", tag:"成熟", res:"你哋簽咗份合同。第七條：任何一方唔准死。", fam:10, face:2, flag:"pact"}
+    ]},
+  { ep:11, age:"30 歲", title:"系統", where:"你自己間房",
+    text:"你耳邊把聲，第一次講完整句：\n\n「任務：放棄你所有財產，換一個願望。限時三十秒。」",
+    sys:"係我。我一直都在。",
+    opts:[
+      {label:"放棄，換一個願望", tag:"開掛", res:"你戶口清零。你把聲講：「願望已記錄。」你唔知自己許咗乜。", money:-30, face:6, flag:"wish"},
+      {label:"談判：我要兩個願望", tag:"談判", res:"沉默咗七秒。然後：「……批准。你呢個人類，有啲嘢。」", money:-4, face:4, flag:"wish2"},
+      {label:"無視佢，繼續做人", tag:"拒絕", res:"你把聲冇再出現。你突然覺得間屋好靜。", face:-2, fam:2, flag:"ignore"}
+    ]},
+  { ep:12, age:"33 歲", title:"最後一集", where:"天台",
+    text:"最後一集。編劇、系統、你阿妹、你阿爸，同埋那個遞紙巾嘅女仔，全部企喺同一個場景。\n\n你要揀一個結尾。",
+    sys:"提示：呢個選擇唔可以撤銷。",
+    opts:[
+      {label:"走上天台，宣佈呢個世界由今日起歸我", tag:"王朝", res:"", face:10},
+      {label:"放低一切，同{窮}走", tag:"真愛", res:"", fam:10, money:-10},
+      {label:"接受系統嘅願望，消失喺呢個世界", tag:"飛升", res:"", flag:"ascend"}
+    ]}
+];
+
+// ============ 場外小插曲 ============
+const INSERTS = [
+  {text:"你收到一條匿名短訊：「你阿媽未死。」", face:0, fam:-2},
+  {text:"隔籬台個阿婆認得你，問你係咪電視嗰個。", face:2},
+  {text:"你個司機喺車上播你嘅新聞，聲量開到最大。", face:1, fam:1},
+  {text:"你發現你阿爸偷偷買咗你所有封面雜誌。", fam:3},
+  {text:"有人在網上話你係「靠屋企」。你睇咗三次。", face:-2},
+  {text:"你小學老師寄咗封信嚟，話你當年抄過功課。", face:-1},
+  {text:"你阿妹喺你房門口企咗五分鐘，冇敲門。", fam:1},
+  {text:"你把聲突然講：「你仲有 8 集。」", face:0}
+];
+
+// ============ 大結局 ============
+const ENDINGS = {
+  immortal:{name:"永生", sub:"你唔會老", tone:"gold",
+    text:"你把願望用咗喺一件好簡單嘅事：唔好死。\n\n全城換咗三代人，你仲係嗰個樣。你企喺自己嘅雕像下面，睇住有人喺度影相。你已經唔記得自己原本姓乜。"},
+  rise:{name:"飛升", sub:"你穿咗出去", tone:"gold",
+    text:"你由呢個世界嘅天花板穿出去，去到一個連編劇都未寫過嘅地方。\n\n那裡冇集團、冇董事會、冇 DNA 報告。只有一片白，同埋一把聲問你：「你想唔想再嚟一次？」"},
+  recycle:{name:"系統回收", sub:"測試完成", tone:"cold",
+    text:"你把聲講：「測試完成。」\n\n然後你嘅記憶被壓縮成一個 12KB 嘅檔案，檔名係你個名加一個號碼。下一個宿主開機嗰陣，你會變成佢耳邊嗰句「宿主，開機」。"},
+  love:{name:"真愛", sub:"你放棄咗二千億", tone:"warm",
+    text:"你簽咗轉讓書，同{窮}開咗間茶餐廳，位於舊區，招牌係手寫嘅。\n\n全城最貴嘅一杯奶茶賣二十八蚊。你以前一個鐘賺得比呢間舖一年多。你笑得好大聲。"},
+  dynasty:{name:"王朝", sub:"你贏晒", tone:"gold",
+    text:"你統一咗全城，再無對手。\n\n慶功宴上你望住成個廳，發現冇一個人係因為你而嚟。你舉杯，全場靜咗三秒，然後一齊拍手。你突然好想返去六歲嗰個幼稚園。"},
+  broke:{name:"都市傳說", sub:"你冇錢，但全城記得你", tone:"warm",
+    text:"你瞓喺天橋底，用報紙蓋住塊面。報紙上面有你。\n\n有個細路行過，指住你問阿媽：「呢個係咪嗰個一巴掌嘅人？」你喺報紙下面笑咗。"},
+  written:{name:"被寫死", sub:"收視 4.8", tone:"cold",
+    text:"編劇話你人氣跌，第十二集寫你死於一場車禍。\n\n你死嗰場戲拍咗三次，導演話你死得唔夠靚。字幕升起嗰刻，全城都在食飯。"}
+};
+
+// ============ 工具 ============
+const app = document.getElementById('app');
+const KEY = 'rebirth_proto_v1';
+const ARCHIVE = 'rebirth_archive_v1';
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const clamp = (n,lo,hi) => Math.max(lo, Math.min(hi, Math.round(n)));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function newIdentity(){
+  const r = pick(REGIONS), t = pick(TROPES);
+  const sur = pick(r.sur);
+  const given = pick(r.given);
+  const maleLeft = r.given.filter(g => g !== given);
+  const women = r.women.slice();
+  const mName = women.length ? women.splice(Math.floor(Math.random()*women.length), 1)[0] : "";
+  const sName = women.length ? women.splice(Math.floor(Math.random()*women.length), 1)[0] : mName;
+  return {
+    region: r, trope: t,
+    surname: sur,
+    given: given,
+    wealth: Math.round(r.base * t.wealth),
+    father: {name: sur + (maleLeft.length ? pick(maleLeft) : given), role: pick(r.father)},
+    mother: {name: mName, role: pick(r.mother)},
+    sister: {name: sName, rel: pick(r.sister)},
+    poor: pick(r.poor),
+    secret: pick(SECRET),
+    greet: pick(SYSGREET)
+  };
+}
+
+function fill(text, id){
+  return String(text)
+    .replace(/\{爸\}/g, id.father.name).replace(/\{媽\}/g, id.mother.name)
+    .replace(/\{妹\}/g, id.sister.name).replace(/\{窮\}/g, id.poor)
+    .replace(/\{城\}/g, id.region.city).replace(/\{地方\}/g, id.region.place)
+    .replace(/\{稱\}/g, HONOR[id.trope.id])
+    .replace(/\{greet\}/g, id.greet);
+}
+
+function faceWord(v){ return v>=78?"全城仰望": v>=52?"有人記得你": v>=28?"開始走樣":"冇人記得你"; }
+function moneyWord(v){ return v>=78?"富可敵國": v>=52?"仲有錢": v>=28?"開始緊":"負債"; }
+function famWord(v){ return v>=72?"一家人": v>=42?"貌合神離":"斷絕關係"; }
+
+function meters(){
+  const S = state;
+  return '<div class="meters">'+
+    '<span>面子 <b>'+faceWord(S.face)+'</b></span>'+
+    '<span>身家 <b>'+moneyWord(S.money)+'</b></span>'+
+    '<span>家人 <b>'+famWord(S.fam)+'</b></span>'+
+  '</div>';
+}
+
+// ============ 狀態 ============
+let state = null;
+let idcard = null;
+let rerolls = 1;
+
+function startRun(){
+  const tr = idcard.trope;
+  state = {
+    id: idcard, ep: 1,
+    face: clamp(52 + tr.face, 0, 100), money: clamp(50 + tr.money, 0, 100), fam: clamp(50 + tr.fam, 0, 100),
+    flags: {}, love: 0, log: [], final: null, done: false
+  };
+  renderEp();
+}
+
+// ============ 出生 ============
+function renderBorn(){
+  idcard = idcard || newIdentity();
+  const c = idcard;
+  app.innerHTML =
+    '<div class="kicker">重生確認 · 劇本隨機</div>'+
+    '<h1>你重生咗做<em>'+c.region.place+'嘅'+c.trope.name+'</em></h1>'+
+    '<p class="lede">呢個世界唔係現實。呢個世界係一套短劇，而你係主角。你唔會演戲——你係呢個人。</p>'+
+    '<div class="card">'+
+      '<div class="identity">'+
+        '<div><span>你</span><b>'+c.surname+c.given+'<small>'+c.trope.name+'</small></b></div>'+
+        '<div><span>地方</span><b>'+c.region.place+' · '+c.region.city+'<small>'+c.trope.note+'</small></b></div>'+
+        '<div><span>身家</span><b>'+c.wealth+' '+c.region.unit+'<small>一個你未數得清嘅數字</small></b></div>'+
+        '<div><span>阿爸</span><b>'+c.father.name+'<small>'+c.father.role+'</small></b></div>'+
+        '<div><span>阿媽</span><b>'+c.mother.name+'<small>'+c.mother.role+'</small></b></div>'+
+        '<div><span>阿妹</span><b>'+c.sister.name+'<small>'+c.sister.rel+'</small></b></div>'+
+        '<div><span>秘密</span><b>'+c.secret+'<small>連你都未搞清楚</small></b></div>'+
+      '</div>'+
+      '<div class="row">'+
+        '<button class="cta" id="go">就係佢，開始</button>'+
+        '<button class="ghost" id="reroll"'+(rerolls<=0?' disabled':'')+'>重新投胎（剩 '+rerolls+' 次）</button>'+
+      '</div>'+
+      '<p class="note">呢張卡會決定你成世人嘅開局。十二集之後，冇人知你係永生、飛升，定係瞓街。</p>'+
+    '</div>';
+  document.getElementById('go').onclick = startRun;
+  const r = document.getElementById('reroll');
+  if(r) r.onclick = () => { if(rerolls<=0) return; rerolls--; idcard = newIdentity(); renderBorn(); };
+}
+
+// ============ 一集 ============
+function renderEp(){
+  const S = state, b = BEATS[S.ep-1], id = S.id;
+  const isFinal = b.ep === 12;
+  app.innerHTML =
+    '<div class="epbar"><span class="ep">第 '+b.ep+' 集 · '+b.age+(isFinal?' · 大結局':'')+'</span>'+meters()+'</div>'+
+    '<div class="card">'+
+      '<div class="kicker">'+esc(fill(b.where, id))+'</div>'+
+      '<h1 style="font-size:26px;margin-bottom:12px">'+esc(b.title)+'</h1>'+
+      '<p class="scene">'+esc(fill(b.text, id))+'</p>'+
+      '<div class="sys">'+esc(fill(b.sys, id))+'</div>'+
+      '<div class="opts" id="opts">'+
+        b.opts.map((o,i)=>'<button class="opt" data-i="'+i+'"><span class="tag">'+esc(o.tag)+'</span><span>'+esc(fill(o.label, id))+'</span></button>').join('')+
+      '</div>'+
+    '</div>';
+  app.querySelectorAll('.opt').forEach(btn=>{
+    btn.onclick = () => choose(parseInt(btn.dataset.i,10));
+  });
+}
+
+// ============ 選擇 ============
+function choose(i){
+  const S = state, b = BEATS[S.ep-1], o = b.opts[i];
+  const before = {face:S.face, money:S.money, fam:S.fam};
+  S.face = clamp(S.face + (o.face||0), 0, 100);
+  S.money = clamp(S.money + (o.money||0), 0, 100);
+  S.fam = clamp(S.fam + (o.fam||0), 0, 100);
+  if(o.love) S.love += o.love;
+  if(o.flag) S.flags[o.flag] = true;
+  if(b.ep === 12) S.final = i;
+  S.log.push({ep:b.ep, title:b.title, choice:o.label, tag:o.tag});
+
+  let insert = null;
+  if(Math.random() < 0.35 && b.ep < 12){
+    insert = pick(INSERTS.concat(state.id.region.inserts || []));
+    S.face = clamp(S.face + (insert.face||0), 0, 100);
+    S.fam = clamp(S.fam + (insert.fam||0), 0, 100);
+  }
+  renderResolve(b, o, before, insert);
+}
+
+function delta(v){ return (v>0?'+':'')+v; }
+
+function renderResolve(b, o, before, insert){
+  const S = state, isFinal = b.ep === 12;
+  const dF = S.face-before.face, dM = S.money-before.money, dG = S.fam-before.fam;
+  const chips = [];
+  if(dF) chips.push('<span class="chip '+(dF>0?'up':'down')+'">面子 '+delta(dF)+'</span>');
+  if(dM) chips.push('<span class="chip '+(dM>0?'up':'down')+'">身家 '+delta(dM)+'</span>');
+  if(dG) chips.push('<span class="chip '+(dG>0?'up':'down')+'">家人 '+delta(dG)+'</span>');
+
+  const back = document.createElement('div');
+  back.className = 'card res';
+  back.style.marginTop = '14px';
+  back.innerHTML =
+    '<div class="kicker">第 '+b.ep+' 集 · 播出</div>'+
+    '<p class="scene">'+(o.res?esc(fill(o.res, S.id)):'畫面黑咗。')+'</p>'+
+    (insert?'<p class="sys" style="border-color:var(--accent2);background:rgba(184,50,79,.08)">場外　'+esc(insert.text)+'</p>':'')+
+    (chips.length?'<div class="deltas">'+chips.join('')+'</div>':'')+
+    '<div class="row"><button class="cta" id="next">'+(isFinal?'睇大結局':'下一集')+'</button></div>';
+  app.appendChild(back);
+  back.scrollIntoView({behavior:'smooth', block:'center'});
+  document.getElementById('next').onclick = () => {
+    if(isFinal){ renderEnd(); }
+    else { state.ep++; renderEp(); }
+  };
+}
+
+// ============ 大結局 ============
+function computeEnding(){
+  const S = state, f = S.flags, c = S.final;
+  if(c === 2 && f.ignore) return ENDINGS.recycle;
+  if(c === 2 && f.wish2)  return ENDINGS.rise;
+  if(c === 2 && f.wish)   return ENDINGS.immortal;
+  if(c === 1)             return ENDINGS.love;
+  if(c === 0 && S.face >= 68) return ENDINGS.dynasty;
+  if(S.money <= 14)       return ENDINGS.broke;
+  return ENDINGS.written;
+}
+
+function archiveAdd(name){
+  let a = [];
+  try{ a = JSON.parse(localStorage.getItem(ARCHIVE)||'[]'); }catch(e){}
+  if(!a.includes(name)) a.push(name);
+  try{ localStorage.setItem(ARCHIVE, JSON.stringify(a)); }catch(e){}
+  return a;
+}
+
+function renderEnd(){
+  state.done = true;
+  const e = computeEnding();
+  const a = archiveAdd(e.name);
+  const log = state.log.map(l=>'<li>第'+l.ep+'集 <b>'+esc(l.title)+'</b>：'+esc(l.choice)+'</li>').join('');
+  const collected = Object.keys(ENDINGS).map(k=>{
+    const on = a.includes(ENDINGS[k].name);
+    return '<span class="chip" style="'+(on?'':'opacity:.35')+'">'+ENDINGS[k].name+'</span>';
+  }).join('');
+  app.innerHTML =
+    '<div class="kicker">全劇終 · 十二集</div>'+
+    '<div class="card">'+
+      '<p class="rank" style="font-size:34px">'+esc(e.name)+'</p>'+
+      '<p class="endname">'+esc(e.sub)+'</p>'+
+      '<p class="scene">'+esc(fill(e.text, state.id))+'</p>'+
+      '<p class="note">'+esc(state.id.region.city)+'會記得你係一個'+esc(state.id.trope.name)+'。</p>'+
+      '<div class="deltas" style="margin-top:14px">'+
+        '<span class="chip">面子 '+faceWord(state.face)+'</span>'+
+        '<span class="chip">身家 '+moneyWord(state.money)+'</span>'+
+        '<span class="chip">家人 '+famWord(state.fam)+'</span>'+
+      '</div>'+
+      '<h1 style="font-size:13px;letter-spacing:.14em;color:var(--muted);margin:22px 0 4px;font-family:inherit">你嘅十二集</h1>'+
+      '<ul class="list">'+log+'</ul>'+
+      '<h1 style="font-size:13px;letter-spacing:.14em;color:var(--muted);margin:22px 0 8px;font-family:inherit">已解鎖結局 '+a.length+' / '+Object.keys(ENDINGS).length+'</h1>'+
+      '<div class="deltas">'+collected+'</div>'+
+      '<div class="row">'+
+        '<button class="cta" id="again">重新投胎</button>'+
+        '<button class="ghost" id="same">用同一個身世再玩</button>'+
+      '</div>'+
+    '</div>';
+  document.getElementById('again').onclick = () => { idcard = newIdentity(); rerolls = 1; state = null; renderBorn(); window.scrollTo({top:0,behavior:'smooth'}); };
+  document.getElementById('same').onclick = () => { rerolls = 0; state = null; renderBorn(); window.scrollTo({top:0,behavior:'smooth'}); };
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ============ 啟動 ============
+renderBorn();
+window.__proto = { state:()=>state, BEATS, ENDINGS };
+})();
+</script>
+</body>
+</html>
