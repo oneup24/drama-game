@@ -266,7 +266,7 @@ function drawNext(){
   if(!sc){
     // 冇場面符合前置：只放寬年齡，唔放寬鎖匙
     const lax = pool.filter(function(x){
-      return !S.used[x.id] && !x.req && x.band[0] <= st.hi && x.band[1] >= st.lo;
+      return !S.used[x.id] && !x.req && (!x.sig || x.sig === S.id.trope.id) && x.band[0] <= st.hi && x.band[1] >= st.lo;
     });
     if(lax.length) sc = pick(lax);
   }
