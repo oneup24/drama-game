@@ -38,13 +38,13 @@ a{color:var(--gold)}
 .home{min-height:100vh;display:flex;align-items:center;padding:56px 0 40px;position:relative;z-index:2}
 .home .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
 .poster-kicker{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.32em;color:var(--gold);text-transform:uppercase;margin-bottom:14px}
-.poster h1{
+.poster h1,.hero h1{
   font-family:"Songti TC","Noto Serif TC","Noto Serif CJK TC",serif;
   font-size:clamp(40px,7vw,84px);line-height:1.05;margin:0 0 18px;letter-spacing:.01em;white-space:nowrap;
 }
-.poster h1 em{font-style:normal;color:var(--gold)}
-.poster .lede{font-size:17px;color:#e8d4c4;max-width:30em;margin:0 0 10px}
-.poster .sub{font-size:13px;color:var(--muted);margin:0 0 26px}
+.poster h1 em,.hero h1 em{font-style:normal;color:var(--gold)}
+.poster .lede,.hero .lede{font-size:17px;color:#e8d4c4;max-width:30em;margin:0 0 10px}
+.poster .sub,.hero .sub{font-size:13px;color:var(--muted);margin:0 0 26px}
 .cta{
   display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;border:none;
   padding:15px 30px;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer;
@@ -65,7 +65,7 @@ a{color:var(--gold)}
 .poster-card .tagline{margin:14px 0 0;font-size:12px;color:var(--muted);position:relative}
 @media (max-width:820px){
   .home .wrap{grid-template-columns:1fr;gap:26px}
-  .poster h1{font-size:clamp(38px,11.5vw,66px)}
+  .poster h1,.hero h1{font-size:clamp(36px,10.5vw,60px)}
 }
 
 /* ---------- 選角 ---------- */
@@ -185,3 +185,135 @@ footer.site a{color:var(--muted)}
 footer.site .wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- v2：首頁、抽籤、合約、像素 ---------- */
+.sd-avatar{width:100%;height:100%;display:block;image-rendering:pixelated}
+.scene-svg{width:100%;height:100%;display:block}
+
+.nav{position:sticky;top:0;z-index:20;background:rgba(20,6,7,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:18px;padding:12px 22px}
+.nav-brand{font-family:"Songti TC","Noto Serif TC",serif;font-size:17px}
+.nav-brand em{font-style:normal;color:var(--gold)}
+.nav-best{font-size:11px;color:var(--muted)}
+.nav-best b{color:var(--gold);font-weight:600}
+.nav-link{margin-left:auto;font-size:12px;color:var(--muted);text-decoration:none}
+.nav-link:hover{color:var(--gold)}
+
+.hero{padding:56px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:42px;align-items:center}
+.hero-stats{display:flex;gap:26px;margin:22px 0 2px;flex-wrap:wrap}
+.hero-stats div{display:flex;flex-direction:column}
+.hero-stats b{font-family:"IBM Plex Mono",monospace;font-size:24px;color:var(--gold);line-height:1.1}
+.hero-stats span{font-size:11px;color:var(--muted)}
+.hero-cta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px}
+.cta-note{font-size:11px;color:var(--muted)}
+
+.board-card{background:linear-gradient(165deg,#3a0d18,#1b0708 75%);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 26px 70px rgba(0,0,0,.5)}
+.board-card h2{font-size:12px;letter-spacing:.2em;color:var(--gold);margin:0 0 12px;font-family:"IBM Plex Mono",monospace}
+.board-row{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid rgba(255,246,233,.07)}
+.board-row:first-child{border-top:0}
+.board-art{width:56px;height:34px;border-radius:5px;overflow:hidden;background:#000}
+.board-main b{display:block;font-size:13px;line-height:1.4}
+.board-main small{display:block;font-size:10px;color:var(--muted)}
+.board-genre{font-size:10px;color:var(--gold);border:1px solid rgba(242,193,78,.4);padding:2px 6px;border-radius:999px;white-space:nowrap}
+.board-card .tagline{margin:12px 0 0;font-size:11px;color:var(--muted)}
+
+.wall{padding:20px 0 46px}
+.wall-head h2{font-family:"Songti TC","Noto Serif TC",serif;font-size:26px;margin:0 0 4px}
+.wall-head p{margin:0 0 18px;color:var(--muted);font-size:13px}
+.poster-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.poster-tile{margin:0;background:#241012;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pt-art{aspect-ratio:16/10;overflow:hidden;background:#000}
+.poster-tile figcaption{padding:10px 11px 12px}
+.poster-tile b{display:block;font-size:13px;margin-bottom:3px}
+.poster-tile span{display:block;font-size:10.5px;color:var(--muted);line-height:1.55}
+.poster-tile:hover{border-color:rgba(242,193,78,.45);transform:translateY(-2px);transition:.15s}
+
+.steps{padding:0 0 60px}
+.steps .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.stepcol{border-top:1px solid var(--line);padding-top:14px}
+.stepcol b{font-family:"IBM Plex Mono",monospace;color:var(--gold);font-size:12px;letter-spacing:.2em}
+.stepcol h3{margin:6px 0 6px;font-size:16px}
+.stepcol p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* 抽籤 */
+.roll-screen{min-height:100vh;display:flex;align-items:center;padding:50px 0}
+.roll-screen .wrap{width:100%}
+.roll-title{font-family:"Songti TC","Noto Serif TC",serif;font-size:clamp(30px,5vw,52px);margin:0 0 18px}
+.roll-card{display:grid;grid-template-columns:240px 1fr;gap:20px;align-items:center;background:linear-gradient(165deg,#3a0d18,#1b0708 75%);border:1px solid var(--line);border-radius:16px;padding:16px;max-width:760px;box-shadow:0 26px 70px rgba(0,0,0,.5)}
+.rc-art{height:150px;border-radius:10px;overflow:hidden;background:#000}
+.rc-body h2{font-family:"Songti TC","Noto Serif TC",serif;font-size:30px;margin:8px 0 4px}
+.rc-body p{margin:0;color:var(--muted);font-size:12px}
+.roll-note{margin:16px 0 0;color:var(--muted);font-size:12px}
+.chip{display:inline-block;font-size:10px;letter-spacing:.08em;color:var(--gold);border:1px solid rgba(242,193,78,.45);padding:3px 8px;border-radius:999px;margin:0 6px 6px 0}
+.chip-rival{color:#f0a9b6;border-color:rgba(240,169,182,.45)}
+
+/* 合約 */
+.contract{max-width:900px;background:var(--paper);color:#2b1416;border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.contract-art{position:relative;height:210px;background:#000}
+.contract-art .ca-title{position:absolute;left:22px;bottom:16px;right:22px}
+.contract-art .ca-title .chip{background:rgba(27,7,8,.72);color:var(--gold);border-color:rgba(242,193,78,.5)}
+.contract-art .ca-title h1{font-family:"Songti TC","Noto Serif TC",serif;font-size:clamp(28px,4vw,40px);margin:6px 0 2px;color:#fff7e8;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.contract-art .ca-title p{margin:0;color:#e8d4c4;font-size:12px;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.contract-body{padding:20px 24px 24px}
+.contract-body .chip{color:var(--accent);border-color:rgba(140,29,60,.35);background:rgba(140,29,60,.05)}
+.director-note{margin:4px 0 16px;font-size:12.5px;color:#6b4a44}
+.contract-cols{display:grid;grid-template-columns:1fr 190px;gap:20px}
+.contract h2{font-family:"Songti TC","Noto Serif TC",serif;font-size:18px;margin:0 0 8px}
+.role-list{display:flex;flex-direction:column;gap:8px}
+.contract .role{background:#fffdf7;border:1px solid #e2cfb6;color:#2b1416;text-align:left}
+.contract .role b{font-size:14px}
+.contract .role span{color:#6b4a44;font-size:11px}
+.contract .role em{display:block;font-style:normal;font-size:10.5px;color:var(--accent);margin-top:4px}
+.contract .role[aria-pressed=true]{border-color:var(--accent);background:#fff2e3}
+.rival-card{background:#f4e6d3;border-radius:12px;padding:12px;display:flex;gap:10px;align-items:center;align-self:start}
+.rival-card .sd-avatar{width:56px;height:56px;flex:0 0 56px}
+.rival-card b{display:block;font-size:13px}
+.rival-card span{display:block;font-size:10.5px;color:var(--accent)}
+.rival-card small{display:block;font-size:10px;color:#8a6a5f;margin-top:2px}
+.start-preview{margin:16px 0;padding:10px 12px;border-radius:10px;background:#f4e6d3;font-size:12px}
+.start-preview b{color:var(--accent)}
+.contract-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.contract-actions .ghost-btn{color:#6b4a44;border-color:#d8c3aa}
+.contract-actions .ghost-btn:hover{color:var(--accent);border-color:var(--accent)}
+.contract-actions .cta{padding:12px 22px}
+
+/* 場景 banner、排練 */
+.scene-banner{position:relative;height:190px;border-radius:10px 10px 0 0;overflow:hidden;background:#000;margin:-26px -28px 16px}
+.sb-cast{position:absolute;left:22px;bottom:0;display:flex;align-items:flex-end;gap:2px}
+.sb-cast span{display:block;width:58px;height:58px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.sb-cast span:nth-child(1){width:72px;height:72px;z-index:2}
+.sb-cast span:nth-child(2){margin-left:-10px;opacity:.95}
+.sb-cast span:nth-child(3){margin-left:-14px;width:46px;height:46px;opacity:.9}
+.prep-q{font-size:14px;margin:6px 0 10px;color:var(--accent);font-family:"Songti TC","Noto Serif TC",serif}
+.prep-tip{font-size:11px;color:#8a6a5f;margin:10px 0 0}
+.prep-done{margin:0 0 10px;padding:8px 10px;background:#f4e6d3;border-radius:8px;font-size:12px;color:#5a3a34}
+.opt.cant{opacity:.45;cursor:not-allowed}
+.meter.m-acting i{background:#7aa7d9}
+.meter.m-stam i{background:#e0a458}
+
+/* 事件 */
+.event-card{max-width:470px}
+.event-card h2{font-size:19px;line-height:1.5;margin:6px 0 14px}
+.event-card .chip{margin-bottom:6px}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:28px}
+  .poster-grid{grid-template-columns:repeat(2,1fr)}
+  .steps .wrap{grid-template-columns:1fr}
+  .contract-cols{grid-template-columns:1fr}
+  .roll-card{grid-template-columns:1fr}
+  .rc-art{height:170px}
+  .scene-banner{height:150px;margin:-20px -20px 14px}
+  .contract-body{padding:18px 18px 20px}
+}
+@media (max-width:520px){
+  .hero{padding:34px 0 26px}
+  .hero-stats{gap:18px}
+  .poster-grid{grid-template-columns:1fr 1fr}
+  .nav-best{display:none}
+}
+.hero-cast{display:flex;align-items:flex-end;gap:0;margin:18px 0 0}
+.hc-label{font-size:10px;letter-spacing:.18em;color:var(--muted);margin-right:10px;align-self:center}
+.hc-a{width:46px;height:46px;display:block;margin-right:-8px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+@media (max-width:520px){.hc-a{width:38px;height:38px}}
