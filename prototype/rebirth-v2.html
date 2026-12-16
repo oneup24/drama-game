@@ -99,6 +99,19 @@ const REGIONS = [ { "id": "hk", "place": "香港", "city": "半山", "unit": "�
 const TROPES = [ { "id": "ceo", "name": "霸道總裁", "note": "你講嘢唔超過三個字，全世界都要讓路", "face": 14, "money": 12, "fam": -8, "wealth": 1.6, "honor": "少爺" }, { "id": "tea", "name": "綠茶", "note": "你笑得好甜，但你記得每一個人講過嘅每一句", "face": 4, "money": -8, "fam": 10, "wealth": 0.7, "honor": "小姐" }, { "id": "lotus", "name": "白蓮花", "note": "你真心相信世界係善良嘅，所以你成日被人利用", "face": -4, "money": -14, "fam": 14, "wealth": 0.4, "honor": "小姐" }, { "id": "spite", "name": "被退婚棄少", "note": "你乜都冇，只剩一口氣，同一份名單", "face": -10, "money": -20, "fam": -12, "wealth": 0.25, "honor": "少爺" }, { "id": "healer", "name": "隱世神醫", "note": "你唔收錢，但全城最有錢嘅人都排隊等你", "face": 6, "money": -6, "fam": 4, "wealth": 0.5, "honor": "神醫" }, { "id": "prince", "name": "穿越王爺", "note": "你本來係王爺，而家連身份證都冇", "face": 10, "money": 8, "fam": -4, "chaos": 6, "wealth": 1.2, "honor": "王爺" }, { "id": "livein", "name": "贅婿", "note": "你入贅豪門，全家當你係工人，直到你拎出真名", "face": -8, "money": -10, "fam": -6, "wealth": 0.2, "honor": "女婿" }, { "id": "dragon", "name": "龍傲天", "note": "你自帶背景音樂，任何人打你都反彈", "face": 12, "money": -4, "fam": -10, "chaos": 8, "wealth": 0.5, "honor": "少俠" }, { "id": "fakeheir", "name": "假千金", "note": "你活喺別人嘅身份裡面，仲要每年驗一次 DNA", "face": 6, "money": 10, "fam": -2, "sanity": -4, "wealth": 0.9, "honor": "小姐" }, { "id": "trueheir", "name": "真千金", "note": "你被調包二十年，返到嚟嗰日全家唔認你", "face": -6, "money": -12, "fam": 2, "wealth": 0.3, "honor": "小姐" }, { "id": "alt", "name": "馬甲大佬", "note": "你表面係實習生，實際上三間公司都係你", "face": -2, "money": 14, "fam": 0, "wealth": 1.4, "honor": "先生" }, { "id": "idol", "name": "頂流偶像", "note": "你有一千萬粉絲，同一個唔准你拍拖嘅合約", "face": 14, "money": 6, "fam": -6, "sanity": -8, "wealth": 1.1, "honor": "老師" }, { "id": "lawyer", "name": "冷面律師", "note": "你講每句話都留一手，包括「你好」", "face": 2, "money": 10, "fam": -2, "wealth": 1, "honor": "律師" }, { "id": "fengshui", "name": "風水大師", "note": "你睇得出每間屋嘅死位，包括自己屋企", "face": 2, "money": 4, "fam": 6, "sanity": 6, "wealth": 0.7, "honor": "大師" }, { "id": "anchor", "name": "新聞主播", "note": "你講咗三年「大家好」，觀眾以為你冇別嘅對白", "face": 8, "money": 2, "fam": 0, "wealth": 0.8, "honor": "主播" }, { "id": "bodyguard", "name": "保鑣", "note": "你擋過三粒子彈，但擋唔住你老細嘅婚約", "face": 0, "money": -4, "fam": -2, "sanity": 4, "wealth": 0.2, "honor": "阿頭" }, { "id": "student", "name": "學霸會長", "note": "你人生最大嘅敵係自己嘅成績表", "face": 6, "money": -8, "fam": 2, "wealth": 0.1, "honor": "會長" }, { "id": "sister", "name": "扶弟魔", "note": "你供咗個細佬讀完三個學位，佢而家話你唔夠體面", "face": -4, "money": -16, "fam": 12, "wealth": 0.3, "honor": "家姐" }, { "id": "taoist", "name": "道士", "note": "你識收鬼，但收唔到自己張租單", "face": 2, "money": -6, "fam": 4, "sanity": 10, "wealth": 0.3, "honor": "道長" }, { "id": "revenge", "name": "重生復仇者", "note": "你記得邊一年邊一日邊個人，然後你準備好晒", "face": 4, "money": -2, "fam": -6, "chaos": 10, "sanity": -6, "wealth": 1, "honor": "少爺" }
 ];
 
+const RANKS = [
+  { id:"eldest",   name:"長子", note:"家族所有嘢，第一個落在你身上" },
+  { id:"second",   name:"次子", note:"你上面有一個，所有嘢都係佢先" },
+  { id:"youngest", name:"么子", note:"全家當你係最後一個，冇人指望你" },
+  { id:"only",     name:"獨生", note:"冇人同你爭，亦冇人幫你" }
+];
+const RANK_LINES = {
+  eldest:   "全屋人都等你做榜樣。",
+  second:   "你大佬做過嘅，你要做多一次。",
+  youngest: "你大佬考過第一，全屋人等你考得更好。",
+  only:     "冇人同你比，所以你只可以同自己比。"
+};
+
 const MODES = [
   {id:"plain", name:"普通人", note:"你冇前世、冇外掛、冇系統。你只有一次機會。", face:0, sanity:6, chaos:-4, ev:""},
   {id:"rebirth", name:"重生", note:"你記得上一次係點死。你知邊個會出賣你。", face:4, sanity:-10, chaos:6, ev:"rebirth"},
@@ -163,9 +176,20 @@ const TROPE_PREV = {
 const SECRET = ["你唔係親生","你有上一世嘅記憶","你係系統揀中嘅人","你阿媽未死","你阿爸破產咗三次，你唔知","你個名係編劇改嘅"];
 const SYSGREET = ["「宿主，開機。」","「又一個。」","「天命已載入。宿主，唔好令我失望。」"];
 
-// ================= 十二集主線（每集四個選擇） =================
-// ================= 每局砌 12 集：出生 → 抽 10 個場面 → 大結局 =================
-const SCHEDULE = [3, 6, 9, 12, 15, 18, 21, 24, 27, 30];
+// ================= 一生三段：童年 → 少年 → 成年，每段有自己嘅場面 =================
+const STAGES = [
+  { name:"童年", n:3, lo:4,  hi:11 },
+  { name:"少年", n:3, lo:12, hi:19 },
+  { name:"成年", n:4, lo:20, hi:31 }
+];
+
+function shuffle(a){
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
 
 function buildRun(id){
   const beats = [];
@@ -176,21 +200,72 @@ function buildRun(id){
 
   const pool = window.SD_SCENES || [];
   const used = {};
-  let lastAge = 0;
-  SCHEDULE.forEach(function(base, i){
-    let age = base + (Math.floor(Math.random() * 3) - 1);
-    if(age <= lastAge) age = lastAge + 1;
-    lastAge = age;
-    const fit = pool.filter(function(s){ return !used[s.id] && age >= s.band[0] && age <= s.band[1]; });
-    const s = pick(fit.length ? fit : pool);
-    used[s.id] = true;
-    beats.push({ ep:i+2, age:age, title:s.title, where:s.where, scene:s.scene,
-      text:s.text, narr:s.narr, sys:s.sys, opts:s.opts });
+  let ep = 2;
+
+  STAGES.forEach(function(st){
+    // 每段切成 n 個時段，每個時段揀一個年齡，再揀一個覆蓋呢個年齡嘅場面
+    const span = (st.hi - st.lo + 1) / st.n;
+    const slots = [];
+    for(let i = 0; i < st.n; i++){
+      const lo = Math.round(st.lo + span * i);
+      const hi = Math.round(st.lo + span * (i + 1)) - 1;
+      slots.push({ lo: lo, hi: Math.max(lo, hi), scene: null, age: 0 });
+    }
+
+    // 人設專屬：塞入第一個同佢年齡帶有交集嘅時段
+    const sig = pool.filter(function(s){ return s.sig === id.trope.id && !used[s.id]; })[0];
+    if(sig){
+      const slot = slots.filter(function(sl){
+        return sl.hi >= sig.band[0] && sl.lo <= sig.band[1];
+      })[0];
+      if(slot){
+        const lo = Math.max(slot.lo, sig.band[0]);
+        const hi = Math.min(slot.hi, sig.band[1]);
+        slot.age = lo + Math.floor(Math.random() * Math.max(1, hi - lo + 1));
+        slot.scene = sig;
+        used[sig.id] = true;
+      }
+    }
+
+    slots.forEach(function(sl){
+      if(sl.scene) return;
+      // 揀一個覆蓋呢個時段年齡嘅場面
+      for(let tries = 0; tries < 12 && !sl.scene; tries++){
+        const age = sl.lo + Math.floor(Math.random() * (sl.hi - sl.lo + 1));
+        const fit = pool.filter(function(s){
+          return !used[s.id] && age >= s.band[0] && age <= s.band[1] && s.band[0] <= st.hi && s.band[1] >= st.lo;
+        });
+        if(!fit.length) continue;
+        const s = pick(fit);
+        sl.scene = s; sl.age = age; used[s.id] = true;
+      }
+      if(!sl.scene){
+        // 冇場面覆蓋：用段內任何未用場面，年齡夾返入場面自己嘅範圍
+        const any = pool.filter(function(s){
+          return !used[s.id] && s.band[0] <= st.hi && s.band[1] >= st.lo;
+        });
+        if(any.length){
+          const s = pick(any);
+          sl.scene = s; used[s.id] = true;
+          sl.age = Math.max(s.band[0], Math.min(s.band[1], sl.lo));
+        }
+      }
+    });
+
+    let last = st.lo - 1;
+    slots.forEach(function(sl){
+      if(!sl.scene) return;
+      sl.age = Math.max(last + 1, sl.age);
+      last = sl.age;
+      beats.push({ ep: ep++, age: sl.age, title: sl.scene.title, where: sl.scene.where,
+        scene: sl.scene.scene, text: sl.scene.text, narr: sl.scene.narr, sys: sl.scene.sys,
+        opts: sl.scene.opts, stage: st.name });
+    });
   });
 
   const f = window.SD_FINAL;
-  beats.push({ ep:12, age:33, title:"最後一集", where:"天台", scene:"rooftop",
-    text:f.text, narr:f.narr, sys:f.sys, opts:f.opts });
+  beats.push({ ep:12, age:35, title:"最後一集", where:"天台", scene:"rooftop",
+    text:f.text, narr:f.narr, sys:f.sys, opts:f.opts, stage:"結局" });
   return beats;
 }
 
@@ -225,7 +300,7 @@ const CHARS = {
 let state = null, idcard = null, rerolls = 1, fx = null;
 
 function newIdentity(){
-  const r = pick(REGIONS), t = pick(TROPES), m = pick(MODES);
+  const r = pick(REGIONS), t = pick(TROPES), m = pick(MODES), rk = pick(RANKS);
   const sur = pick(r.sur), given = pick(r.given);
   const maleLeft = r.given.filter(g => g !== given);
   const women = r.women.slice();
@@ -234,12 +309,17 @@ function newIdentity(){
   const pool = (PREV[m.id] || PREV.rebirth).concat(TROPE_PREV[t.id] ? [TROPE_PREV[t.id]] : []);
   const greet = pick(SYSGREET);
   return {
-    region:r, trope:t, mode:m, surname:sur, given:given,
+    region:r, trope:t, mode:m, rank:rk, surname:sur, given:given,
     wealth: Math.round(r.base * t.wealth * (m.id==="plain"?1:1.35)),
     father:{name:sur + (maleLeft.length?pick(maleLeft):given), role:pick(r.father)},
     mother:{name:mName, role:pick(r.mother)},
     sister:{name:sName, rel:pick(r.sister)},
-    poor: pick(r.poor), secret: pick(SECRET), greet: greet,
+    poor: pick(r.poor), greet: greet,
+    secret: pick(SECRET.filter(function(x){
+      if(x.indexOf("系統") >= 0 && m.id !== "system") return false;
+      if(x.indexOf("上一世") >= 0 && m.id === "plain") return false;
+      return true;
+    })),
     prev: pick(pool),
     open: m.id === "system" ? greet : "你張開眼。呢個世界等緊你開口。"
   };
@@ -251,6 +331,8 @@ function fill(text, id){
     .replace(/\{妹\}/g, id.sister.name).replace(/\{窮\}/g, id.poor)
     .replace(/\{城\}/g, id.region.city).replace(/\{地方\}/g, id.region.place)
     .replace(/\{稱\}/g, id.trope.honor).replace(/\{greet\}/g, id.greet)
+    .replace(/\{排行\}/g, id.rank ? id.rank.name : "")
+    .replace(/\{排行句\}/g, id.rank ? RANK_LINES[id.rank.id] : "")
     .replace(/\{open\}/g, id.open)
     .replace(/\{前世塊\}/g, id.mode.id === "plain" ? "" : (id.prev + "\n\n呢一世，"));
 }
@@ -627,6 +709,7 @@ function renderBorn(){
         '<div><span>地方</span><b>'+c.region.place+' · '+c.region.city+'<small>'+c.trope.note+'</small></b></div>'+
         '<div><span>身家</span><b>'+c.wealth+' '+c.region.unit+'<small>一個你未數得清嘅數字</small></b></div>'+
         '<div><span>開局</span><b>'+c.mode.name+'<small>'+c.mode.note+'</small></b></div>'+
+        '<div><span>排行</span><b>'+c.rank.name+'<small>'+c.rank.note+'</small></b></div>'+
         '<div><span>阿爸</span><b>'+c.father.name+'<small>'+c.father.role+'</small></b></div>'+
         '<div><span>阿媽</span><b>'+c.mother.name+'<small>'+c.mother.role+'</small></b></div>'+
         '<div><span>阿妹</span><b>'+c.sister.name+'<small>'+c.sister.rel+'</small></b></div>'+
@@ -651,7 +734,7 @@ function renderEp(){
     '<div class="card">'+
       '<div class="frame"><canvas id="fx" width="'+W+'" height="'+H+'"></canvas><div class="fscan"></div>'+
         '<span class="fcap">'+esc(SCENE_FOR[b.scene]||"")+' · 第 '+b.ep+' 集</span></div>'+
-      '<div class="kicker">第 '+b.ep+' 集 · '+b.age+' 歲'+(isFinal?' · 大結局':'')+'</div>'+
+      '<div class="kicker">第 '+b.ep+' 集 · '+b.age+' 歲'+(b.stage?' · '+b.stage:'')+(isFinal?' · 大結局':'')+'</div>'+
       '<h1 style="font-size:24px;margin-bottom:10px">'+esc(b.title)+'</h1>'+
       statsHtml()+
       '<p class="scene">'+esc(fill(b.text, id))+'</p>'+

@@ -2,7 +2,7 @@
 window.SD_SCENES = [
   /* ---------- 童年 3–12 ---------- */
   { id:"talent", band:[3,8], title:"天才測試", where:"祖屋大廳", scene:"hall",
-    text:"家族為你安排咗第一個測試：背《孫子兵法》。你背咗《抖音熱門一百首》前三十秒。\n\n太爺坐喺正中，九十二歲，等你開口。",
+    text:"家族為你安排咗第一個測試：背《孫子兵法》。你背咗《抖音熱門一百首》前三十秒。\n\n太爺坐喺正中，九十二歲，等你開口。{排行句}",
     narr:"九十二歲嘅太爺坐喺正中，等你開口。全屋人都在等你。",
     sys:"任務：令全屋人相信你是天才。獎勵：未知。",
     opts:[
@@ -104,7 +104,7 @@ window.SD_SCENES = [
       {label:"約佢去你屋企，見你阿爸", tag:"硬碰", res:"你阿爸全程冇出聲。佢走嗰陣，你阿爸話：「呢個唔錯。」", e:{family:6, fame:2}, f:"familyapprove"}
     ]},
   { id:"subject", band:[15,19], title:"選科", where:"書房", scene:"study",
-    text:"你阿爸擺咗份表格喺檯面：醫科、法律、商科。\n\n冇「其他」呢個選項。",
+    text:"你阿爸擺咗份表格喺檯面：醫科、法律、商科。{排行句}\n\n冇「其他」呢個選項。",
     narr:"表格上面三格，冇第四格。",
     sys:"提示：呢張表會決定你之後十年嘅飯局話題。",
     opts:[
@@ -274,7 +274,190 @@ window.SD_SCENES = [
       {label:"故意輸", tag:"反骨", res:"你交棒慢咗半步。全班靜咗。你阿爸收咗相機。", e:{fame:-6, family:-6, sanity:4}},
       {label:"中途棄權", tag:"逃", res:"你行出跑道。老師追住你，你冇停。", e:{fame:-4, family:-2, sanity:6}},
       {label:"贏，但唔慶祝", tag:"冷", res:"你贏咗。全場等緊你笑，你冇。報紙登咗張相。", e:{fame:8, family:2, sanity:-2}}
+    ]},
+
+  /* ---------- 人設專屬：每個身世必定遇到一次 ---------- */
+  { id:"sig_ceo", band:[18,24], sig:"ceo", title:"第一個簽名", where:"總部", scene:"office",
+    text:"你第一份要簽嘅文件，係炒一個跟咗你阿爸三十年嘅人。\n\n佢喺門口等你簽完。",
+    narr:"你支筆停咗喺簽名欄上面。",
+    sys:"提示：呢個簽名會決定邊個記得你。",
+    opts:[
+      {label:"簽", tag:"霸總", res:"你簽完，冇解釋。佢收好張紙，鞠咗一躬，然後走。", e:{money:600, family:-6, fame:4}, f:"fired_old"},
+      {label:"唔簽，留住佢", tag:"念舊", res:"你阿爸打嚟鬧咗你一個鐘。嗰個人之後幫你擋咗一次。", e:{family:6, money:-300}, f:"kept_old"},
+      {label:"簽完，再畀佢一倍", tag:"體面", res:"你簽完，再簽咗張支票。全公司都知你係呢種人。", e:{money:-500, family:4, fame:8}, f:"paid_old"}
+    ]},
+  { id:"sig_tea", band:[13,19], sig:"tea", title:"交換秘密", where:"天台", scene:"school",
+    text:"有個女仔同你交換秘密。你講咗一個假嘅，佢講咗一個真嘅。\n\n佢講完之後，望住你等。",
+    narr:"風好大，佢把聲好細。",
+    sys:"提示：你而家講真嘅，已經太遲。",
+    opts:[
+      {label:"講多一個真嘅，補返", tag:"心軟", res:"你講咗一個真嘅。佢信咗。你之後一直記住呢件事。", e:{family:6, sanity:-2}, love:1, f:"tea_true"},
+      {label:"繼續扮，笑住聽", tag:"綠茶", res:"你笑住聽完。佢之後講咗好多嘢，你記住晒。", e:{fame:6, family:2, sanity:-4}, f:"tea_listen"},
+      {label:"反問佢：你信我嗎", tag:"反殺", res:"佢呆咗。你第一次見到有人喺你面前唔知點答。", e:{fame:4, chaos:6}, f:"tea_flip"}
+    ]},
+  { id:"sig_lotus", band:[13,19], sig:"lotus", title:"第一次被利用", where:"教員室", scene:"corridor",
+    text:"有人求你幫佢簽一份文件，話只係「家長同意書」。\n\n你未睇清楚就簽咗。",
+    narr:"簽完之後，佢笑得好甜。",
+    sys:"提示：你簽嘅係一份轉校申請。",
+    opts:[
+      {label:"追返嚟，問清楚", tag:"醒", res:"你追到校門口。佢話：「你咁好人，唔會介意。」", e:{fame:2, sanity:4}, f:"lotus_awake"},
+      {label:"算，當幫人", tag:"白蓮", res:"你冇追究。三個月後，件事爆咗，你被叫去見校長。", e:{fame:-6, sanity:-6, chaos:4}, f:"lotus_burned"},
+      {label:"同老師講清楚", tag:"自保", res:"你講咗全部。老師信你。你第一次覺得自保唔等於壞人。", e:{fame:4, family:2, sanity:6}, f:"lotus_report"}
+    ]},
+  { id:"sig_spite", band:[16,23], sig:"spite", title:"退婚書", where:"祖屋", scene:"hall",
+    text:"婚約解除。對方家族派人送返所有禮物，仲附一張清單。\n\n清單第一項：你嗰年送嘅戒指。",
+    narr:"送禮嘅人企喺門口，等你簽收。",
+    sys:"提示：呢張清單會傳到全城。",
+    opts:[
+      {label:"簽收，多謝", tag:"體面", res:"你簽完，請佢飲咗杯茶。呢件事之後，有人開始尊重你。", e:{fame:6, family:4, sanity:4}, f:"spite_dignity"},
+      {label:"撕爛張清單", tag:"爆發", res:"你撕咗。佢執返碎片，一片一片咁放入袋。", e:{fame:-4, family:-2, chaos:8}, f:"spite_rage"},
+      {label:"照價賠返雙倍", tag:"反殺", res:"你賠咗雙倍，附一張自己寫嘅清單。全城傳咗一個月。", e:{money:-800, fame:10, family:-6}, f:"spite_double"}
+    ]},
+  { id:"sig_healer", band:[20,27], sig:"healer", title:"第一個病人", where:"診所", scene:"hospital",
+    text:"第一個病人冇錢。你照樣醫好佢。\n\n佢走嗰時，偷咗你個聽診器。",
+    narr:"你把聽診器掛返牆上，第二次都係咁。",
+    sys:"提示：呢個人會再出現。",
+    opts:[
+      {label:"算，再買一個", tag:"仁心", res:"你買咗第四個。診所牆上貼咗張紙：『唔夠錢都可以入嚟。』", e:{money:-200, fame:8, sanity:6}, f:"healer_kind"},
+      {label:"追出去攞返", tag:"原則", res:"你追咗三條街。佢還返，然後跪低喊。你收咗佢做助手。", e:{fame:4, family:4}, f:"healer_staff"},
+      {label:"報警", tag:"規矩", res:"警察嚟咗，筆錄寫咗兩個鐘。你之後冇再免費醫人。", e:{money:100, fame:-4, sanity:-4}, f:"healer_cold"}
+    ]},
+  { id:"sig_prince", band:[14,21], sig:"prince", title:"下跪", where:"大廳", scene:"hall",
+    text:"有人叫你跪。\n\n你記得，以前係人哋跪你。",
+    narr:"全廳人都望住你隻膝頭。",
+    sys:"提示：你身上冇一件嘢證明你以前係邊個。",
+    opts:[
+      {label:"跪", tag:"忍", res:"你跪咗。起身嗰陣，你記住咗呢個廳嘅每一個方位。", e:{family:2, fame:-6, sanity:4}, f:"prince_knelt"},
+      {label:"唔跪，講你嘅身份", tag:"硬碰", res:"你講咗。全場笑。有人話你癲，有人開始留意你。", e:{fame:4, chaos:8, sanity:-6}, f:"prince_claim"},
+      {label:"跪，但講一句只有王族明嘅話", tag:"暗號", res:"角落有個老人家聽到，手震咗一下。", e:{fame:6, family:2, sanity:-2}, f:"prince_code"}
+    ]},
+  { id:"sig_livein", band:[20,27], sig:"livein", title:"洗碗", where:"廚房", scene:"dining",
+    text:"全家食完飯，碗由你洗。\n\n你洗到第三年，佢哋連多謝都唔講。",
+    narr:"水聲好大，客廳嘅笑聲更大。",
+    sys:"提示：你仲有手。",
+    opts:[
+      {label:"繼續洗，儲錢", tag:"忍", res:"你儲咗三年，開咗第一間舖。招牌用你自己個名。", e:{money:400, family:2, sanity:-4}, f:"livein_saved"},
+      {label:"洗到一半停手，走出廳", tag:"翻枱", res:"全廳靜咗。你岳父第一次叫你坐低。", e:{family:-4, fame:4, chaos:6}, f:"livein_stand"},
+      {label:"請個工人，自己出錢", tag:"聰明", res:"你請咗工人。全家人第一次覺得你有用。", e:{money:-300, family:6}, f:"livein_hire"}
+    ]},
+  { id:"sig_dragon", band:[13,19], sig:"dragon", title:"第一次還手", where:"球場", scene:"school",
+    text:"有人打你。你打返佢。\n\n佢喊咗，全校話你唔應該。",
+    narr:"訓導主任企喺你面前，等你解釋。",
+    sys:"提示：你冇做錯，但你會被罰。",
+    opts:[
+      {label:"認，唔解釋", tag:"硬淨", res:"你被記咗大過。之後冇人再敢打你。", e:{fame:6, family:-2, sanity:2}, f:"dragon_big"},
+      {label:"解釋返全部經過", tag:"講理", res:"你講咗十五分鐘。主任聽完，罰咗佢，唔係罰你。", e:{fame:4, sanity:6}, f:"dragon_clear"},
+      {label:"再打多次", tag:"失控", res:"你打多咗一下。全場嘩然。你阿爸被叫嚟學校。", e:{fame:8, family:-8, chaos:10}, f:"dragon_rage"}
+    ]},
+  { id:"sig_fakeheir", band:[14,21], sig:"fakeheir", title:"又到驗 DNA", where:"醫院", scene:"hospital",
+    text:"又到驗 DNA 嗰日。\n\n你阿媽握實你隻手，握到痛。",
+    narr:"護士叫咗你個名三次。",
+    sys:"提示：呢次結果會公開。",
+    opts:[
+      {label:"照驗", tag:"認命", res:"你抽咗血。你阿媽喺走廊坐咗兩個鐘。", e:{family:6, fame:-2, sanity:-4}, f:"fake_verify"},
+      {label:"換樣本", tag:"心機", res:"你換咗。結果出嚟嗰日，你阿媽哭得好開心。你冇講。", e:{family:8, sanity:-8, chaos:6}, f:"fake_swap"},
+      {label:"公開拒絕驗", tag:"反抗", res:"你開咗個記招。全城第一次討論「身份係唔係要驗」。", e:{fame:10, family:-6}, f:"fake_refuse"}
+    ]},
+  { id:"sig_trueheir", band:[16,23], sig:"trueheir", title:"返到嚟", where:"大宅門口", scene:"hall",
+    text:"你返到家族大宅。門口個看更問你係邊個。\n\n你講咗自己個名。佢查咗五分鐘名單。",
+    narr:"大門開咗一半。",
+    sys:"提示：裡面所有人都知你係邊個。",
+    opts:[
+      {label:"等佢查完，唔出聲", tag:"忍", res:"你等咗五分鐘。入到去，全廳人停低筷子。", e:{family:2, fame:4, sanity:4}, f:"true_wait"},
+      {label:"自己推門入去", tag:"硬", res:"你推開門。你阿媽企起身，跌咗隻筷子。", e:{family:-4, fame:8, chaos:6}, f:"true_push"},
+      {label:"轉身走，唔入去", tag:"走", res:"你走咗。看更追出嚟，話「小姐你唔好走」。", e:{family:-8, fame:2, sanity:6}, f:"true_leave"}
+    ]},
+  { id:"sig_alt", band:[18,26], sig:"alt", title:"實習生", where:"自己公司", scene:"office",
+    text:"你以實習生身份入自己間公司。\n\n你上司，係你請嘅人。",
+    narr:"佢叫你斟咖啡。",
+    sys:"提示：你個名喺股東名冊第一頁。",
+    opts:[
+      {label:"斟", tag:"藏", res:"你斟咗。佢同你講咗好多真話，關於公司。", e:{fame:-2, money:200, sanity:4}, f:"alt_serve"},
+      {label:"唔斟，講你係邊個", tag:"攤牌", res:"全層靜咗。佢面色由紅變白，再由白變灰。", e:{fame:10, family:-4, chaos:8}, f:"alt_reveal"},
+      {label:"斟，但寫低佢講嘅每一句", tag:"心機", res:"你寫咗三頁。三個月後你炒咗佢。", e:{money:400, fame:4, sanity:-4}, f:"alt_notes"}
+    ]},
+  { id:"sig_idol", band:[16,23], sig:"idol", title:"合約第七條", where:"宿舍", scene:"room",
+    text:"合約第七條：不准拍拖。\n\n你簽嗰陣二十三歲。",
+    narr:"經理人遞支筆過嚟，冇解釋第七條。",
+    sys:"提示：呢一條會跟你十年。",
+    opts:[
+      {label:"簽", tag:"出道", res:"你簽咗。第一年你紅咗，第二年你開始數日子。", e:{fame:12, money:400, sanity:-8}, f:"idol_signed"},
+      {label:"要求刪走第七條", tag:"談判", res:"經理人笑咗，然後攞走份約。你等咗兩年。", e:{fame:-6, sanity:6, money:-200}, f:"idol_refuse"},
+      {label:"簽，但偷偷留一份副本", tag:"心機", res:"你把副本收喺一個冇人知嘅地方。", e:{fame:8, money:200, chaos:4}, f:"idol_copy"}
+    ]},
+  { id:"sig_lawyer", band:[18,26], sig:"lawyer", title:"第一個客人", where:"律師樓", scene:"office",
+    text:"第一個客人問你：「你信我嗎？」\n\n你答：「我信證據。」",
+    narr:"佢望住你，然後笑咗。",
+    sys:"提示：佢其實有罪。",
+    opts:[
+      {label:"照接，打贏先算", tag:"冷", res:"你打贏咗。佢走出法院嗰刻，你唔敢望佢。", e:{money:600, fame:6, sanity:-6}, f:"lawyer_won"},
+      {label:"接，但同佢講清楚", tag:"原則", res:"你講咗三條規矩。佢簽咗。你之後接咗佢三個案。", e:{money:300, family:2, sanity:4}, f:"lawyer_rules"},
+      {label:"唔接，轉介同行", tag:"底線", res:"你轉介咗。同行贏咗，之後多謝你。", e:{money:-100, fame:2, sanity:6}, f:"lawyer_passed"}
+    ]},
+  { id:"sig_fengshui", band:[16,24], sig:"fengshui", title:"死位", where:"客戶屋企", scene:"hall",
+    text:"你睇到客戶間屋有死位。\n\n佢問你：「有冇得救？」",
+    narr:"你手上嘅羅盤針，指住佢睡房。",
+    sys:"提示：呢個位，救唔到。",
+    opts:[
+      {label:"照直講", tag:"直", res:"你講完，佢面色變咗。三個月後佢真係出事。", e:{fame:8, money:400, sanity:-4}, f:"feng_truth"},
+      {label:"講可以救，收錢", tag:"生意", res:"你收咗錢，做咗場法事。佢好安心。", e:{money:800, fame:2, sanity:-6}, f:"feng_sell"},
+      {label:"唔收錢，教佢點搬", tag:"仁", res:"你教佢搬床。佢之後介紹咗三十個客人畀你。", e:{money:200, fame:8, family:4}, f:"feng_free"}
+    ]},
+  { id:"sig_anchor", band:[18,26], sig:"anchor", title:"直播失稿", where:"直播室", scene:"office",
+    text:"直播途中，稿件被抽走。\n\n你要自己講三分鐘。",
+    narr:"耳機入面有人叫你「隨便講」。",
+    sys:"提示：全城都在睇。",
+    opts:[
+      {label:"照稿嘅方向自己講", tag:"穩", res:"你講咗三分鐘，冇人發現。你之後每次直播都自己寫稿。", e:{fame:6, sanity:4}, f:"anchor_safe"},
+      {label:"講真話，講你唔知", tag:"真", res:"你講咗「我唔知」。片段爆紅，你被調去主持新節目。", e:{fame:10, chaos:6}, f:"anchor_honest"},
+      {label:"停咗三十秒，等稿返嚟", tag:"死場", res:"三十秒冇聲。第二日報紙寫「直播事故」。", e:{fame:-8, sanity:-4}, f:"anchor_dead"}
+    ]},
+  { id:"sig_bodyguard", band:[18,27], sig:"bodyguard", title:"擋", where:"後巷", scene:"alley",
+    text:"有人向你老闆開槍。\n\n你擋咗。",
+    narr:"你听到嘅第一聲，係自己嘅心跳。",
+    sys:"提示：呢粒子彈會跟你一世。",
+    opts:[
+      {label:"擋完，繼續做", tag:"專業", res:"你留咗喺醫院三日。你老闆冇嚟，派人送咗個花籃。", e:{family:-4, money:600, fame:6}, f:"guard_serve"},
+      {label:"擋完，辭職", tag:"醒", res:"你收咗錢，走咗。三年後你開咗間保安公司。", e:{money:400, family:4, sanity:6}, f:"guard_quit"},
+      {label:"擋完，要佢加人工", tag:"現實", res:"佢加咗三倍。你之後擋咗第二次。", e:{money:1000, fame:4, sanity:-6}, f:"guard_raise"}
+    ]},
+  { id:"sig_student", band:[12,19], sig:"student", title:"考第一", where:"學校", scene:"school",
+    text:"你考第一。\n\n你阿爸問：「為什麼唔係滿分？」",
+    narr:"成績表放喺檯面，兩個人都冇動。",
+    sys:"提示：呢個問題你答唔到。",
+    opts:[
+      {label:"考返滿分畀佢睇", tag:"證明", res:"你考到滿分。佢望咗一眼，講：「下次都係咁。」", e:{fame:8, family:2, sanity:-8}, f:"student_perfect"},
+      {label:"問佢：你當年考幾多", tag:"反問", res:"佢沉默咗好耐，然後離開房間。你之後冇再畀成績表佢睇。", e:{family:-6, sanity:6, fame:2}, f:"student_ask"},
+      {label:"話：我唔係為你考", tag:"切割", res:"你講完，佢拍咗一下檯。你冇縮。", e:{family:-8, sanity:8, fame:4}, f:"student_cut"}
+    ]},
+  { id:"sig_sister", band:[18,27], sig:"sister", title:"細佬", where:"屋企", scene:"dining",
+    text:"你細佬要錢讀第三個學位。\n\n你戶口只剩兩個月租。",
+    narr:"佢坐喺對面，唔敢望你。",
+    sys:"提示：你供咗佢十年。",
+    opts:[
+      {label:"照畀", tag:"扶弟", res:"你畀咗。佢讀完之後，去咗外國，一年打三次電話。", e:{money:-800, family:8, sanity:-6}, f:"sister_pay"},
+      {label:"唔畀，講你嘅情況", tag:"界線", res:"你講完，佢呆咗。佢第一次問你：「你家陣夠唔夠？」", e:{money:200, family:2, sanity:6}, f:"sister_line"},
+      {label:"借，要佢簽借據", tag:"規矩", res:"佢簽咗，然後笑住講：「你真係我阿姐。」", e:{money:-400, family:6, fame:2}, f:"sister_loan"}
+    ]},
+  { id:"sig_taoist", band:[16,25], sig:"taoist", title:"第一次見鬼", where:"舊樓", scene:"alley",
+    text:"你第一次見到嗰樣嘢。\n\n佢問你：「你睇到我？」",
+    narr:"樓梯燈一閃一閃。",
+    sys:"提示：你答錯，佢會跟你返屋企。",
+    opts:[
+      {label:"答：睇到", tag:"坦白", res:"佢笑咗，然後講咗個地址。你去到，搵到一單失蹤案。", e:{fame:8, money:200, sanity:-6}, f:"tao_seen"},
+      {label:"扮睇唔到", tag:"避", res:"你行過佢身邊。佢喺你耳邊講咗一句，你聽唔清。", e:{sanity:-4, chaos:4}, f:"tao_ignore"},
+      {label:"問佢想點", tag:"談判", res:"佢講咗一個名。你查咗三個月。", e:{sanity:-2, fame:6, money:400}, f:"tao_deal"}
+    ]},
+  { id:"sig_revenge", band:[16,25], sig:"revenge", title:"名單", where:"房間", scene:"study",
+    text:"你寫低咗一份名單。\n\n第一個名，係你識咗十年嘅人。",
+    narr:"你隻手停喺第二個名上面。",
+    sys:"提示：呢張紙會決定你之後十年。",
+    opts:[
+      {label:"撕咗佢", tag:"放過", res:"你撕咗。三年後你喺街上見到第一個名，你點頭，佢點頭。", e:{sanity:8, family:4, fame:-2}, f:"rev_burn"},
+      {label:"寫埋第二個名", tag:"決心", res:"你寫到第七個名。你之後每一步都係照住呢張紙行。", e:{fame:8, chaos:8, sanity:-6}, f:"rev_list"},
+      {label:"寄一份畀每個人", tag:"宣戰", res:"你寄咗。第二日，全城都知你要還。", e:{fame:12, family:-6, chaos:10}, f:"rev_war"}
     ]}
+
 ];
 
 /* ---------- 出身：按開局，四種講法 ---------- */
