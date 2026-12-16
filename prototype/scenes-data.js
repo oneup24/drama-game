@@ -146,7 +146,7 @@ window.SD_SCENES = [
       {label:"捐晒出去，唔留名", tag:"怪", res:"報紙寫「神秘善長」。你阿媽話：「你係咪傻？」", e:{fame:10, money:-600, sanity:6}, f:"anon"}
     ]},
   { id:"reunion", band:[21,27], req:{items:["tissue"]}, title:"舊同學聚會", where:"會所", scene:"banquet",
-    text:"中學同學聚會。當年撞跌你杯咖啡嗰個，而家坐你對面。\n\n佢話：「我其實想同你講對唔住。」",
+    text:"中學同學聚會。當年撞跌你杯咖啡嗰個，而家坐你對面。\n\n佢話：「我其實想同你講對唔住。」\n\n{回想}",
     narr:"全檯靜咗。",
     sys:"提示：呢個人會記住你點答。",
     opts:[
@@ -196,7 +196,7 @@ window.SD_SCENES = [
       {label:"叫醫生幫你寫一份假報告", tag:"心機", res:"報告寫你失憶。你自己睇咗三次，笑咗。", e:{fame:2, chaos:8}, f:"fakeReport"}
     ]},
   { id:"interview", band:[25,31], req:{tags:["rich"]}, title:"專訪", where:"直播室", scene:"office",
-    text:"記者問：「你覺得你成功，靠实力定靠屋企？」\n\n鏡頭對住你，直播。",
+    text:"記者問：「你覺得你成功，靠实力定靠屋企？」\n\n鏡頭對住你，直播。\n\n{回想}",
     narr:"鏡頭紅燈亮住。",
     sys:"提示：呢條片會掛熱搜一整日。",
     opts:[

@@ -307,6 +307,38 @@ const clamp = (n,lo,hi) => Math.max(lo, Math.min(hi, Math.round(n)));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pct = n => clamp(n, 0, 100);
 
+// 你揀過嘅事，後面會提返
+const MEMO = {
+  tea_true: "你記得嗰年喺天台，你講咗一個真嘅秘密。",
+  tea_listen: "你記得你聽咗好多秘密，一個都冇講過。",
+  tissue: "你記得嗰張紙巾。你一直冇還。",
+  fired_old: "你記得第一個簽名，係炒一個跟咗你阿爸三十年嘅人。",
+  kept_old: "你記得你冇炒嗰個人。佢之後幫你擋過一次。",
+  card_gentle: "你記得你喺名店買咗最平嗰件。你仲戴住。",
+  card_memory: "你記得嗰個店員嘅名。你一直冇用過。",
+  shop_vow: "你記得你企喺名店門口，講過要買起佢。",
+  lotus_awake: "你記得你簽錯過一份文件，之後追返嚟。",
+  lotus_burned: "你記得你幫過一個人，佢用完你就走。",
+  true_wait: "你記得你喺大宅門口等咗五分鐘。",
+  true_leave: "你記得你轉身走咗，冇入去。",
+  sister_line: "你記得你第一次同細佬講：「我唔夠。」",
+  sister_pay: "你記得你又畀咗錢。",
+  rev_burn: "你記得你撕咗嗰張名單。",
+  rev_list: "你記得你寫到第七個名。",
+  student_cut: "你記得你同你阿爸講：「我唔係為你考。」",
+  student_ask: "你記得你問過佢當年考幾多。",
+  guard_quit: "你記得你辭職嗰日，傷口仲未埋口。",
+  livein_stand: "你記得你洗到一半停手，行咗出廳。",
+  altar: "你記得你幫佢起過一個位。"
+};
+
+function memoLine(){
+  if(!state || !state.flags) return "";
+  const keys = Object.keys(state.flags).filter(function(k){ return MEMO[k] && state.flags[k]; });
+  if(!keys.length) return "";
+  return MEMO[keys[keys.length - 1]];
+}
+
 const CHARS = {
   loyal_assistant:{name:"忠實助理"}, toxic_bestie:{name:"綠茶閨蜜"}, rude_colleague:{name:"刁難同事"},
   gossipy_neighbor:{name:"八卦鄰居"}, cunning_butler:{name:"老狐狸管家"}, spirit_neighbor:{name:"通靈鄰居"},
@@ -764,10 +796,11 @@ function renderEp(){
       '<div class="frame"><canvas id="fx" width="'+W+'" height="'+H+'"></canvas><div class="fscan"></div>'+
         '<span class="fcap">'+esc(SCENE_FOR[b.scene]||"")+' · 第 '+b.ep+' 集</span></div>'+
       itemsHtml(S)+
+      (memoLine() ? '<div class="stats" style="border-bottom:none;padding-bottom:0;margin-bottom:6px"><span style="color:var(--muted)">記得：'+esc(memoLine())+'</span></div>' : '')+
       '<div class="kicker">第 '+b.ep+' 集 · '+b.age+' 歲'+(b.stage?' · '+b.stage:'')+(isFinal?' · 大結局':'')+'</div>'+
       '<h1 style="font-size:24px;margin-bottom:10px">'+esc(b.title)+'</h1>'+
       statsHtml()+
-      '<p class="scene">'+esc(fill(b.text, id))+'</p>'+
+      '<p class="scene">'+esc(fill(b.text, id).replace("{回想}", memoLine()))+'</p>'+
       '<div class="'+(id.mode.id==="system"?"sys":"narr")+'">'+esc(fill(id.mode.id==="system"?b.sys:(b.narr||b.sys), id))+'</div>'+
       '<div id="opts" style="margin-top:14px">'+
         b.opts.map((o,i)=>'<button class="opt" data-i="'+i+'"><span class="tag">'+esc(o.tag)+'</span><span>'+esc(fill(o.label, id))+'</span></button>').join('')+
@@ -856,10 +889,15 @@ const FLAG_LABEL = {
 };
 const flagLabel = f => FLAG_LABEL[f] || "";
 
+// 原始 CSV 嘅年齡帶有錯（例如「孩子的隱藏天賦」寫 5–15 歲），用主題下限修正
+const THEME_FLOOR = { "家庭育兒": 26, "職場逆襲": 18, "感情糾葛": 18, "身份反轉": 14, "配角專屬": 16, "超自然烏龍": 12, "時間類": 0 };
+const EVENT_FLOOR = { EVT_060: 26, EVT_061: 26, EVT_062: 26, EVT_053: 20, EVT_090: 22, EVT_091: 24, EVT_092: 28 };
+
 function eventAvailable(e){
   if(!e || state.usedEv[e.id]) return false;
   if(e.mode && e.mode !== state.id.mode.id) return false;
-  if(state.age < e.a[0] || state.age > e.a[1]) return false;
+  const floor = EVENT_FLOOR[e.id] || THEME_FLOOR[e.t] || 0;
+  if(state.age < Math.max(e.a[0], floor) || state.age > e.a[1]) return false;
   if(e.flag && !state.flags[e.flag]) return false;
   if(e.pre && !state.flags[e.pre]) return false;
   const need = e.need || {};
